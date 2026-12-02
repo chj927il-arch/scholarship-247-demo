@@ -119,7 +119,7 @@ h2{font-size:34px!important;font-weight:800!important;letter-spacing:-.04em!impo
 .kpi.ok b{color:var(--ink)!important}.kpi.warn b{color:var(--red)!important}
 .kpi small{font-size:14.5px!important}
 .spark{display:block;margin-top:8px;width:100%;height:36px}
-.kchg{position:absolute;top:20px;right:20px;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 9px}
+.kchg{font-style:normal;position:static;display:inline-block;vertical-align:1px;margin-left:8px;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 9px}
 .kchg.u{background:var(--greenl);color:#0E9F6E}.kchg.d{background:var(--redl);color:var(--red)}
 .flow div{padding:16px 20px!important;font-size:13.5px!important}.flow b{font-size:16px!important}
 .flow div.now{background:linear-gradient(135deg,rgba(79,107,255,.14),rgba(123,97,255,.06))!important}
@@ -590,7 +590,7 @@ function addSpark(){var b=U.branch,ms=[[2026,6],[2026,7],[2026,8],[2026,9],[2026
     var mx=Math.max.apply(null,v),mn=Math.min.apply(null,v),W=200,H=36,rg=(mx-mn)||1;var pts=v.map(function(x,j){return [Math.round(j*(W/(v.length-1))),Math.round(H-4-(x-mn)/rg*(H-8))];});
     var col=k==='fail'?'#F0435A':'#4F6BFF',id='g'+i;
     el.insertAdjacentHTML('beforeend','<svg class="spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".28"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs><path d="M'+pts.map(function(p){return p.join(',');}).join(' L')+' L'+W+','+H+' L0,'+H+' Z" fill="url(#'+id+')"/><polyline points="'+pts.map(function(p){return p.join(',');}).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>');
-    var d=Math.round((v[v.length-1]-v[v.length-2])*1000)/10;if(!isNaN(d)){var good=k==='fail'?d<=0:d>=0;el.insertAdjacentHTML('beforeend','<span class="kchg '+(good?'u':'d')+'">'+(d>=0?'▲ ':'▼ ')+Math.abs(d)+'%p</span>');}});}
+    var d=Math.round((v[v.length-1]-v[v.length-2])*1000)/10;if(!isNaN(d)){var good=k==='fail'?d<=0:d>=0;el.querySelector('span').insertAdjacentHTML('beforeend','<em class="kchg '+(good?'u':'d')+'">'+(d>=0?'▲ ':'▼ ')+Math.abs(d)+'%p</em>');}});}
 function dl(node,name){if(!window.htmlToImage){toast('이미지 모듈을 불러오는 중입니다. 잠시 후 다시 시도하세요.');return;}htmlToImage.toPng(node,{pixelRatio:3,cacheBust:true}).then(function(d){var a=document.createElement('a');a.href=d;a.download=name+'.png';document.body.appendChild(a);a.click();a.remove();toast('이미지 저장 완료');}).catch(function(){toast('이미지 저장에 실패했습니다.');});}
 function copyTxt(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('복사 완료 · 붙여넣기 하세요');}).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('복사 완료 · 붙여넣기 하세요');});}
 function blogVisual(o){var s=o.s,x=o.x,m=o.m,sec=[['d','진단','무엇이 문제였나'],['p','설계','어떻게 계획했나'],['l','학습','실제로 이렇게 공부했다'],['f','피드백','선생님과 멘토의 한마디'],['g','성장','달라진 점'],['r','재설계','다음 달 계획']];
