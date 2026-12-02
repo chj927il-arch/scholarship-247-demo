@@ -226,7 +226,7 @@ details.raw{margin-top:14px}details.raw summary{cursor:pointer;font-weight:700;f
 .tip:hover{background:var(--o);color:#fff}
 .tip:hover:after{content:attr(data-tip);position:absolute;left:50%;top:24px;transform:translateX(-50%);width:260px;background:rgba(15,23,42,.94);color:#fff;font-size:13px;font-weight:500;line-height:1.55;padding:10px 12px;border-radius:12px;z-index:200;white-space:normal;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 th .tip:hover:after{left:0;transform:none}
-@media(max-width:1100px){.nt small{display:none}.hb2{grid-template-columns:1fr}}.kpi{overflow:visible!important}.kpi .tip:hover:after{left:auto;right:-10px;transform:none}</style>
+@media(max-width:1100px){.nt small{display:none}.hb2{grid-template-columns:1fr}}.kpi{overflow:visible!important}.kpi .tip:hover:after{left:auto;right:-10px;transform:none}.auto{grid-template-columns:repeat(3,1fr)!important}</style>
 </head>
 <body>
 <div class="top"><div class="in"><div class="brand">ETOOS<span>247</span><small>장학유지 통합 관리</small></div>
@@ -374,9 +374,9 @@ function vReview(){
   var mo=U.month,f=U.f,L=scope().filter(function(s){var x=s.m[mo].sub;return f.st==='ALL'?x.status!=='NONE'&&x.status!=='DRAFT':x.status===f.st;});
   var cnt=function(st){return scope().filter(function(s){return s.m[mo].sub.status===st;}).length;};
   var h='<h2>수기 검수</h2><p class="sub">익월 1~3일 · 왼쪽 목록에서 학생을 고르고 오른쪽에서 승인 또는 반려합니다. 반려 시 재제출 기한(+2일)과 학생 알림이 자동 처리됩니다.</p>';
-  h+='<div class="filters">'+[['SUBMITTED','검수 대기'],['REJECTED','반려 · 재제출 대기'],['APPROVED','승인'],['ALL','전체 제출']].map(function(x){return '<button class="chip'+(f.st===x[0]?' on':'')+'" data-st="'+x[0]+'">'+x[1]+(x[0]!=='ALL'?' '+cnt(x[0]):'')+'</button>';}).join('')+'<span style="margin-left:auto;font-size:12px;color:var(--mute)">자동 점검: 지난달 유사도 · AI 문장 의심도 · 사진 수 · 작성 시간</span></div>';
+  h+='<div class="filters">'+[['SUBMITTED','검수 대기'],['REJECTED','반려 · 재제출 대기'],['APPROVED','승인'],['ALL','전체 제출']].map(function(x){return '<button class="chip'+(f.st===x[0]?' on':'')+'" data-st="'+x[0]+'">'+x[1]+(x[0]!=='ALL'?' '+cnt(x[0]):'')+'</button>';}).join('')+'<span style="margin-left:auto;font-size:12px;color:var(--mute)">자동 점검: 지난달 유사도 · 사진 수 · 작성 시간</span></div>';
   if(!U.sel&&L.length)U.sel=L[0].id;
-  h+='<div class="split"><div class="list">'+(L.length?L.map(function(s){var x=s.m[mo].sub,flag=x.sim>=50||x.ai>=60;return '<div class="li'+(U.sel===s.id?' sel':'')+'" data-s="'+s.id+'"><div><b>'+esc(s.name)+(x.star?' <span style="color:var(--o)">★</span>':'')+'</b><span>'+s.branch+' · '+s.teacher+' · '+esc(x.at||'')+'</span></div><div style="text-align:right">'+(flag?'<span class="badge b-rej" style="margin-bottom:3px">점검 필요</span><br>':'')+'<span class="badge '+SUBST[x.status][1]+'">'+SUBST[x.status][0]+'</span></div></div>';}).join(''):'<div class="li"><span>해당 상태의 제출물이 없습니다.</span></div>')+'</div>';
+  h+='<div class="split"><div class="list">'+(L.length?L.map(function(s){var x=s.m[mo].sub,flag=x.sim>=50;return '<div class="li'+(U.sel===s.id?' sel':'')+'" data-s="'+s.id+'"><div><b>'+esc(s.name)+(x.star?' <span style="color:var(--o)">★</span>':'')+'</b><span>'+s.branch+' · '+s.teacher+' · '+esc(x.at||'')+'</span></div><div style="text-align:right">'+(flag?'<span class="badge b-rej" style="margin-bottom:3px">점검 필요</span><br>':'')+'<span class="badge '+SUBST[x.status][1]+'">'+SUBST[x.status][0]+'</span></div></div>';}).join(''):'<div class="li"><span>해당 상태의 제출물이 없습니다.</span></div>')+'</div>';
   var s=STU.filter(function(x){return x.id===U.sel;})[0];
   h+='<div>'+(s&&L.indexOf(s)>=0?detail(s,mo):'<div class="det"><p class="sub">학생을 선택하세요.</p></div>')+'</div></div>';
   return h;
@@ -385,7 +385,7 @@ function detail(s,mo){
   var x=s.m[mo].sub,a=s.m[mo].app;
   var h='<div class="det"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">'+esc(s.name)+' · '+mo+'월 학습 수기</h2><button class="btn sm" data-stu="'+s.id+'" style="margin-left:auto;margin-right:10px">학생 상세</button><span class="badge '+SUBST[x.status][1]+'">'+SUBST[x.status][0]+'</span></div>';
   h+='<div class="info"><div><span>지점</span><b>'+s.branch+'</b></div><div><span>장학 구분</span><b>'+s.pass+'</b></div><div><span>담당자</span><b>'+s.teacher+'</b></div><div><span>제출</span><b>'+esc(x.at)+'</b></div><div><span>앱 필수항목</span><b class="'+(appOk(a)?'v':'x')+'">'+(appOk(a)?'충족':'미충족')+'</b></div></div>';
-  h+='<div class="auto"><div class="'+(x.sim>=50?'bad':'good')+'"><span>지난달 대비 유사도</span><b>'+x.sim+'%</b></div><div class="'+(x.ai>=60?'bad':'good')+'"><span>AI 문장 의심도</span><b>'+x.ai+'%</b></div><div class="good"><span>학습 기록 사진</span><b>'+x.photos+'장</b></div><div><span>작성 시간</span><b>'+x.min+'분</b></div></div>';
+  h+='<div class="auto"><div class="'+(x.sim>=50?'bad':'good')+'"><span>지난달 대비 유사도</span><b>'+x.sim+'%</b></div><div class="good"><span>학습 기록 사진</span><b>'+x.photos+'장</b></div><div><span>작성 시간</span><b>'+x.min+'분</b></div></div>';
   h+='<div class="note"><b>공통 항목</b> · 키워드 '+x.tags.join(', ')+' · 실천율 '+x.rate+' · 도움된 관리 '+x.help.join(', ')+' · 성적 흐름 '+x.trend+'<br><b>앱 기록</b> · 시간표 '+a.weeks+'/4주 · 출결 누락 '+a.miss+'회 · 하루 순공 '+a.hours+'시간 (my247 자동 연동)<br><b>한 줄 요약</b> · '+esc(x.summary)+'</div>';
   var lastCard='';
   STG.forEach(function(g){var k=g[0];if(CARD[k]!==lastCard){if(lastCard)h+=phHtml(s);lastCard=CARD[k];h+='<div style="font-size:12px;font-weight:800;margin-top:10px;color:var(--mute)">카드 · '+mo+'월 '+lastCard+'</div>';}
@@ -818,7 +818,7 @@ var HELP={
  roi:['장학금을 쓴 만큼 무엇을 얻었는지(유지율 · 성적 · 소개 입학 · 합격)를 숫자로 봅니다.','분기 · 연말, 다음 해 장학 기준을 정할 때','장학 등급(프리 · 스페셜 · 골드)별로 비교하고, 각 숫자 옆 계산식을 확인하세요.'],
  weekly:['담당 학생의 앱 입력(시간표 · 출결)과 수기 작성 상태를 확인합니다.','매주 월요일','누락된 학생은 자동 체크되어 있으니, 버튼 한 번으로 안내 문자를 보내면 됩니다.'],
  risk:['장학 조건을 못 지킬 가능성이 높은 학생을 판정 전에 미리 알려줍니다.','매주 · 월말 마감 전','"위험" 학생부터 연락하세요. 오른쪽 "권장 조치"를 참고하면 됩니다.'],
- review:['학생이 제출한 월간 수기를 읽고 승인하거나 반려합니다.','매월 1~3일','왼쪽에서 학생을 고르고, 위 자동 점검 수치(복사 · AI 의심)를 참고해 승인 또는 반려하세요. 반려 시 학생에게 자동 안내됩니다.'],
+ review:['학생이 제출한 월간 수기를 읽고 승인하거나 반려합니다.','매월 1~3일','왼쪽에서 학생을 고르고, 위 자동 점검 수치(지난달 글과 유사도 · 사진 · 작성 시간)를 참고해 승인 또는 반려하세요. 반려 시 학생에게 자동 안내됩니다.'],
  judge:['앱 사용과 수기 승인 결과로 이번 달 장학 유지 여부를 자동 계산합니다.','매월 5일 (원장 확정)','담당자는 결과를 확인하고, 원장이 "확정"을 누르면 학생 · 보호자 안내 문자가 만들어집니다.'],
  post:['승인된 수기로 블로그 · 인스타 · 홈페이지 게시물을 이미지와 함께 자동으로 만듭니다.','매월 둘째 주 홍보 게시 전','수기를 고르고 [복사] · [저장]만 누르면 됩니다. 이름 · 사진 공개 범위는 자동 적용됩니다.'],
  lib:['홍보에 쓸 수 있는 승인된 수기만 모아 둔 곳입니다.','홍보 소재를 찾을 때','키워드 · 성적 흐름으로 골라 보고, 내려받을 때 학생 동의 범위가 자동 적용됩니다.'],
@@ -839,7 +839,6 @@ var GLOSS={
  '소개 입학':'장학생이 소개해서 새로 등록한 학생 수.',
  '합격 1명당 장학금':'쓴 장학금 총액을 목표대학 합격자 수로 나눈 값. 낮을수록 효율적.',
  '유사도':'지난달 제출한 글과 얼마나 비슷한지. 50% 이상이면 복사 의심.',
- 'AI 문장 의심도':'AI가 쓴 문장일 가능성. 60% 이상이면 확인 필요(참고용).',
  '우수 수기':'홍보에 쓰기 좋은 수기로 담당자가 별표(★)를 준 것.',
  '동의 범위':'학생이 허락한 공개 범위(이름 표기 · 얼굴 · 성적 · 출신고교).',
  '반려':'수기를 다시 쓰라고 돌려보내는 것. 2일 안에 다시 내면 인정됩니다.',
