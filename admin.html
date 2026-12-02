@@ -217,7 +217,16 @@ body:not(:has(.nav)) .wrap>h2{font-size:24px!important;border-bottom:0!important
 .ig .rk{background:rgba(255,255,255,.07);border-radius:18px;padding:16px 18px}.ig .rk div{display:grid;grid-template-columns:26px 1fr 52px;align-items:center;gap:8px;margin:8px 0;font-size:15px}.ig .rk i{display:block;height:8px;border-radius:999px;background:linear-gradient(90deg,#818CF8,#C4B5FD)}.ig .rk em{font-style:normal;text-align:right;font-weight:800}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 details.raw{margin-top:14px}details.raw summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--mute)}
-.stu{cursor:pointer;border-bottom:1px dashed rgba(79,107,255,.5)}.stu:hover{color:var(--o)}.roi .kpi b{font-size:30px!important;white-space:nowrap}.roi .kpi small{display:block;margin-top:2px}.roi .kpi span{white-space:nowrap}.drill{cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}.kpi.drill:hover,.card.drill:hover,.lc.drill:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(79,107,255,.18)!important}td.drill:hover,tr.drill:hover td{background:rgba(79,107,255,.07)!important}.hb.drill{border-radius:10px;padding:3px 6px;margin-left:-6px;margin-right:-6px}.hb.drill:hover{background:rgba(79,107,255,.07)}.kpi.drill:after{content:"자세히 ›";position:absolute;right:16px;bottom:12px;font-size:12px;color:var(--o);font-weight:700;opacity:0;transition:opacity .15s}.kpi.drill:hover:after{opacity:1}.nav .in:before{display:none!important}.ng{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:#94A3B8;padding:14px 14px 6px}.ng:first-child{padding-top:4px}.nav button{height:44px!important}@media(max-width:1100px){.ng{display:none}}</style>
+.stu{cursor:pointer;border-bottom:1px dashed rgba(79,107,255,.5)}.stu:hover{color:var(--o)}.roi .kpi b{font-size:30px!important;white-space:nowrap}.roi .kpi small{display:block;margin-top:2px}.roi .kpi span{white-space:nowrap}.drill{cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}.kpi.drill:hover,.card.drill:hover,.lc.drill:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(79,107,255,.18)!important}td.drill:hover,tr.drill:hover td{background:rgba(79,107,255,.07)!important}.hb.drill{border-radius:10px;padding:3px 6px;margin-left:-6px;margin-right:-6px}.hb.drill:hover{background:rgba(79,107,255,.07)}.kpi.drill:after{content:"자세히 ›";position:absolute;right:16px;bottom:12px;font-size:12px;color:var(--o);font-weight:700;opacity:0;transition:opacity .15s}.kpi.drill:hover:after{opacity:1}.nav .in:before{display:none!important}.ng{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:#94A3B8;padding:14px 14px 6px}.ng:first-child{padding-top:4px}.nav button{height:44px!important}@media(max-width:1100px){.ng{display:none}}.nt{display:flex;flex-direction:column;line-height:1.25;text-align:left}.nt b{font-size:15px;font-weight:700}.nt small{font-size:12px;font-weight:500;opacity:.65;margin-top:2px}.nav button{height:auto!important;min-height:54px;padding:8px 14px!important}
+.helpbox{background:rgba(255,255,255,.72);border:1px solid rgba(79,107,255,.22);border-radius:18px;padding:14px 18px;margin:-4px 0 20px;font-size:15px;box-shadow:0 4px 18px rgba(79,107,255,.08)}
+.helpbox .hh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.helpbox .hh b{color:var(--o)}.hx{margin-left:auto;border:0;background:none;color:var(--mute);font:600 13px Pretendard,sans-serif;cursor:pointer}
+.hb2{display:grid;grid-template-columns:1fr 2fr;gap:16px;margin-top:10px;font-size:14.5px;color:#334155}.hb2 span{display:inline-block;font-size:12px;font-weight:800;color:var(--o);background:var(--ol);border-radius:999px;padding:2px 9px;margin-right:8px}
+.helpbox.cl .hb2{display:none}
+.tip{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:rgba(15,23,42,.08);color:var(--mute);font:700 11px Pretendard,sans-serif;font-style:normal;margin-left:6px;cursor:help;position:relative;vertical-align:1px;letter-spacing:0}
+.tip:hover{background:var(--o);color:#fff}
+.tip:hover:after{content:attr(data-tip);position:absolute;left:50%;top:24px;transform:translateX(-50%);width:260px;background:rgba(15,23,42,.94);color:#fff;font-size:13px;font-weight:500;line-height:1.55;padding:10px 12px;border-radius:12px;z-index:200;white-space:normal;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+th .tip:hover:after{left:0;transform:none}
+@media(max-width:1100px){.nt small{display:none}.hb2{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <div class="top"><div class="in"><div class="brand">ETOOS<span>247</span><small>장학유지 통합 관리</small></div>
@@ -294,7 +303,8 @@ var JUD={OK:['충족','b-ok'],FAIL:['미충족 1회','b-rej'],END:['누적 2회 
 
 /* ============ 상태 / 권한 ============ */
 var ROLES=[{k:'hq',nm:'본사 기획팀',tabs:['dash','insight','roi','risk','review','judge','post','lib','report','consent','qs']},{k:'dir',nm:'지점 원장',tabs:['judge','dash','insight','roi','risk','review','lib','report']},{k:'mgr',nm:'지점 장학관리 담당',tabs:['review','dash','insight','weekly','risk','judge','post','lib','report','consent','qs']},{k:'tch',nm:'학생별 담당자',tabs:['weekly','risk','review']}];
-var TABN={dash:'대시보드',review:'수기 검수',judge:'월별 판정 · 통보',weekly:'주간 점검',lib:'마케팅 라이브러리',qs:'질문 관리',post:'콘텐츠 스튜디오',report:'결과보고서',roi:'장학 ROI',insight:'수기 인사이트',risk:'위험 학생',consent:'동의 관리'};
+var TABN={dash:'전체 현황',insight:'학생 수기 분석',roi:'장학 효과 분석',weekly:'주간 점검',risk:'관리 필요 학생',review:'수기 검수',judge:'장학 유지 판정',post:'홍보 콘텐츠 만들기',lib:'우수 수기 모음',report:'월간 결과보고서',consent:'자료 활용 동의',qs:'수기 질문 관리'};
+var TDESC={dash:'지점별 제출 · 판정 한눈에',insight:'학생 글에서 고민 · 효과 찾기',roi:'장학금이 무엇을 남겼나',weekly:'매주 월요일 누락 확인',risk:'판정 전에 미리 챙길 학생',review:'제출된 수기 승인 · 반려',judge:'매월 유지 · 해제 결정',post:'블로그 · 인스타 글과 이미지',lib:'홍보에 쓸 수 있는 수기',report:'인쇄용 보고서 자동 작성',consent:'사진 · 이름 공개 범위',qs:'학생에게 낼 질문 편집'};
 var U={role:'hq',branch:'전체',month:CUR,tab:'dash',sel:null,f:{st:'SUBMITTED',kw:'',stage:'',trend:'',star:false,cons:false},teacher:null};
 function $(s,r){return (r||document).querySelector(s);}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -313,7 +323,7 @@ function header(){
   $('#mo').innerHTML=MONTHS.map(function(m){return '<option value="'+m+'"'+(m===U.month?' selected':'')+'>2026년 '+m+'월</option>';}).join('');
   var pend=scope().filter(function(s){return s.m[U.month].sub.status==='SUBMITTED';}).length;
   var GRP=[['현황',['dash','insight','roi']],['운영',['weekly','risk','review','judge']],['마케팅',['post','lib']],['보고 · 관리',['report','consent','qs']]],rt=role().tabs;
-  $('#nav').innerHTML=GRP.map(function(g){var its=g[1].filter(function(t){return rt.indexOf(t)>=0;});if(!its.length)return '';return '<div class="ng">'+g[0]+'</div>'+its.map(function(t){return '<button data-t="'+t+'" class="'+(t===U.tab?'on':'')+'">'+TABN[t]+(t==='review'&&pend?'<span class="n">'+pend+'</span>':'')+(t==='risk'&&riskN()?'<span class="n">'+riskN()+'</span>':'')+'</button>';}).join('');}).join('');
+  $('#nav').innerHTML=GRP.map(function(g){var its=g[1].filter(function(t){return rt.indexOf(t)>=0;});if(!its.length)return '';return '<div class="ng">'+g[0]+'</div>'+its.map(function(t){return '<button data-t="'+t+'" class="'+(t===U.tab?'on':'')+'"><span class="nt"><b>'+TABN[t]+'</b><small>'+TDESC[t]+'</small></span>'+(t==='review'&&pend?'<span class="n">'+pend+'</span>':'')+(t==='risk'&&riskN()?'<span class="n">'+riskN()+'</span>':'')+'</button>';}).join('');}).join('');
   $$('#nav button').forEach(function(b){b.onclick=function(){U.tab=b.dataset.t;U.sel=null;render();};});
 }
 $('#role').onchange=function(e){U.role=e.target.value;U.tab=role().tabs[0];U.branch=U.role==='hq'?'전체':BR[0];U.teacher=U.role==='tch'?TEACH[U.branch][0]:null;U.sel=null;render();};
@@ -332,8 +342,8 @@ function vDash(){
   var fail=L.filter(function(s){var j=judge(s,mo);return j==='FAIL'||j==='END';}).length;
   var end=L.filter(function(s){return judge(s,mo)==='END';}).length;
   var star=L.filter(function(s){return s.m[mo].sub.star;}).length;
-  var h='<h2>통합 대시보드</h2><p class="sub">'+(U.branch==='전체'?'직영 4개 지점':U.branch+'점')+' · '+mo+'월 기준 · 매월 7일 본사 보고 양식이 이 화면에서 자동 생성됩니다.</p>'+flow();
-  h+='<div class="kpis"><div class="kpi"><span>장학생</span><b>'+n+'</b><small>명</small></div><div class="kpi ok"><span>수기 제출률</span><b>'+pct(sub,n)+'%</b><small>'+sub+'명</small></div><div class="kpi"><span>수기 승인</span><b>'+ap+'</b><small>명</small></div><div class="kpi ok"><span>앱 필수항목 충족</span><b>'+pct(aok,n)+'%</b><small>'+aok+'명</small></div><div class="kpi warn"><span>미충족 · 해제</span><b>'+fail+'</b><small>해제 '+end+'명</small></div><div class="kpi"><span>우수 수기 ★</span><b>'+star+'</b><small>건</small></div></div>';
+  var h='<h2>전체 현황</h2><p class="sub">'+(U.branch==='전체'?'직영 4개 지점':U.branch+'점')+' · '+mo+'월 기준 · 매월 7일 본사 보고 양식이 이 화면에서 자동 생성됩니다.</p>'+flow();
+  h+='<div class="kpis"><div class="kpi"><span>장학생</span><b>'+n+'</b><small>명</small></div><div class="kpi ok"><span>수기 제출률</span><b>'+pct(sub,n)+'%</b><small>'+sub+'명</small></div><div class="kpi"><span>수기 승인</span><b>'+ap+'</b><small>명</small></div><div class="kpi ok"><span>앱 사용 조건 충족</span><b>'+pct(aok,n)+'%</b><small>'+aok+'명</small></div><div class="kpi warn"><span>조건 미달 · 장학 중단</span><b>'+fail+'</b><small>해제 '+end+'명</small></div><div class="kpi"><span>우수 수기(★)</span><b>'+star+'</b><small>건</small></div></div>';
   // 지점 보고표
   h+='<div class="card"><h3>지점별 이행 현황 (본사 보고 양식)</h3><p class="cs">운영안 본사 보고 양식과 동일 항목 · CSV로 내려받아 보고에 그대로 사용</p><table><tr><th>지점</th><th>장학관리 담당</th><th class="r">장학생</th><th class="r">수기 제출</th><th class="r">앱 충족</th><th class="r">수기 승인</th><th class="r">미충족 1회</th><th class="r">누적 2회 · 해제</th><th class="r">우수 추천</th><th class="c">원장 확정</th></tr>';
   BR.forEach(function(b){if(U.branch!=='전체'&&b!==U.branch)return;var B=STU.filter(function(s){return s.branch===b;});
@@ -408,7 +418,7 @@ function sheet(s,mo){var x=s.m[mo].sub,a=s.m[mo].app;var m=document.createElemen
 function vJudge(){
   var mo=U.month,L=scope(),key=(U.branch==='전체'?'':U.branch)+'_'+mo,conf=U.branch!=='전체'&&CONF[U.branch+'_'+mo];
   var pend=L.filter(function(s){return judge(s,mo)==='PENDING';}).length;
-  var h='<h2>월별 판정 · 통보</h2><p class="sub">앱 기록(자동 연동)과 수기 승인 결과로 충족 여부와 누적 횟수가 자동 계산됩니다. 담당자는 확인만 하고, 원장이 확정하면 통보 문자가 생성됩니다.</p>';
+  var h='<h2>장학 유지 판정</h2><p class="sub">앱 기록(자동 연동)과 수기 승인 결과로 충족 여부와 누적 횟수가 자동 계산됩니다. 담당자는 확인만 하고, 원장이 확정하면 통보 문자가 생성됩니다.</p>';
   if(conf)h+='<div class="lock">'+U.branch+'점 '+mo+'월 판정은 원장 확정 완료 상태입니다. 수정이 필요하면 본사 기획팀에 요청하세요.</div>';
   h+='<div class="filters"><span class="badge b-ok">충족 '+L.filter(function(s){return judge(s,mo)==='OK';}).length+'</span><span class="badge b-rej">미충족 1회 '+L.filter(function(s){return judge(s,mo)==='FAIL';}).length+'</span><span class="badge b-dark">누적 2회 · 해제 '+L.filter(function(s){return judge(s,mo)==='END';}).length+'</span><span class="badge b-sub">검수 진행 중 '+pend+'</span><span style="margin-left:auto"></span>'
    +(U.branch!=='전체'&&!conf?'<button class="btn" id="msg">통보 문자 미리보기</button>'+(U.role==='dir'?'<button class="btn primary" id="cf"'+(pend?' disabled title="검수 진행 중인 학생이 있습니다"':'')+'>원장 확정</button>':'<button class="btn primary" id="cf" disabled title="원장 권한">원장 확정 (원장 권한)</button>'):'')+'</div>';
@@ -453,7 +463,7 @@ function bindWeekly(){if($('#tc'))$('#tc').onchange=function(e){U.teacher=e.targ
 function vLib(){
   var f=U.f,L=[];STU.forEach(function(s){if(s.consent.withdrawn)return;if(U.branch!=='전체'&&s.branch!==U.branch)return;MONTHS.forEach(function(m){var x=s.m[m].sub;if(x.status!=='APPROVED')return;if(f.star&&!x.star)return;if(!f.star&&!x.star&&R()>2)return;if(f.kw&&x.tags.indexOf(f.kw)<0)return;if(f.trend&&x.trend!==f.trend)return;if(f.cons&&!(s.consent.face&&s.consent.name==='실명'))return;L.push({s:s,m:m,x:x});});});
   L.sort(function(a,b){return (b.x.star?1:0)-(a.x.star?1:0)||b.m-a.m;});
-  var h='<h2>마케팅 라이브러리</h2><p class="sub">승인된 수기만 모입니다. 학생별 활용 동의 범위가 자동 적용되어, 이름 · 성적 · 얼굴은 동의한 만큼만 보이고 내려받아집니다.</p>';
+  var h='<h2>우수 수기 모음</h2><p class="sub">승인된 수기만 모입니다. 학생별 활용 동의 범위가 자동 적용되어, 이름 · 성적 · 얼굴은 동의한 만큼만 보이고 내려받아집니다.</p>';
   h+='<div class="filters"><button class="chip'+(f.star?' on':'')+'" id="fs">★ 우수 수기만</button><button class="chip'+(f.cons?' on':'')+'" id="fc">실명 · 얼굴 동의만</button><span style="color:var(--mute);font-size:12px;margin-left:8px">성적 흐름</span>'+['','상승','유지','하락'].map(function(t){return '<button class="chip'+(f.trend===t?' on':'')+'" data-tr="'+t+'">'+(t||'전체')+'</button>';}).join('')+'</div>';
   h+='<div class="filters"><span style="color:var(--mute);font-size:12px">학습 키워드</span><button class="chip'+(!f.kw?' on':'')+'" data-kw="">전체</button>'+TAGS.map(function(t){return '<button class="chip'+(f.kw===t?' on':'')+'" data-kw="'+t+'">'+t+'</button>';}).join('')+'</div>';
   h+='<p class="sub">'+L.length+'건</p><div class="lib">'+L.slice(0,30).map(function(o){var s=o.s,x=o.x;return '<div class="lc"><img class="lci" src="'+phOf(s,o.m)+'" alt=""><div style="display:flex;justify-content:space-between;align-items:center"><b>'+esc(dispName(s))+' <span style="font-weight:500;color:var(--mute);font-size:12px">'+s.branch+' · '+o.m+'월</span></b>'+(x.star?'<span style="color:var(--o);font-weight:800">★</span>':'')+'</div><div class="qt">'+esc(x.summary)+'</div><div>'+x.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join('')+'</div><p>'+esc(x.ans.g)+'</p><div style="font-size:11.5px;margin-bottom:8px">'+(s.consent.score?'성적 흐름 <b>'+x.trend+'</b> · 국 '+x.score['국어']+' 수 '+x.score['수학']+' 영 '+x.score['영어']:'<span class="pill no">성적 비공개</span>')+'</div><div style="margin-bottom:10px"><span class="pill">'+s.consent.name+'</span><span class="pill '+(s.consent.face?'yes':'no')+'">얼굴 '+(s.consent.face?'노출 가능':'모자이크 · 후면')+'</span><span class="pill">사진 '+x.photos+'장</span></div><div style="display:flex;gap:6px"><button class="btn sm" data-sh="'+s.id+'|'+o.m+'">결과지</button><button class="btn sm" data-dl="'+s.id+'">동의 범위로 내려받기</button></div></div>';}).join('')+'</div>';
@@ -466,7 +476,7 @@ function bindLib(){var f=U.f;$('#fs').onclick=function(){f.star=!f.star;render()
 
 /* ============ 6. 질문 관리 ============ */
 function vQs(){
-  var h='<h2>질문 관리</h2><p class="sub">기본 질문 36개 + 시기별 추가 질문. 질문별 평균 글자 수와 우수 수기 선정률로 학생이 잘 쓰는 질문과 막히는 질문을 구분해 교체합니다.</p>';
+  var h='<h2>수기 질문 관리</h2><p class="sub">기본 질문 36개 + 시기별 추가 질문. 질문별 평균 글자 수와 우수 수기 선정률로 학생이 잘 쓰는 질문과 막히는 질문을 구분해 교체합니다.</p>';
   h+='<div class="note">질문 제시 규칙: 단계별 1문항 · 6개월 내 같은 질문 미제시 · 적용 월이 지정된 추가 질문을 우선 제시 · 학생 화면에는 단계명 미표시 · <b>20일까지 다음 달 질문 확정</b></div>';
   h+='<div class="card" style="padding:0"><table><tr><th>단계</th><th>질문</th><th class="r">제시 횟수</th><th class="r">평균 글자</th><th class="r">★ 선정률</th><th class="c">상태</th></tr>';
   STG.forEach(function(g){Q[g[0]].forEach(function(q,i){var seed=(g[0].charCodeAt(0)*7+i*13)%40;var avg=150+seed*3+(i===4&&g[0]==='p'?-40:0),star=Math.round(seed/3);
@@ -610,7 +620,7 @@ function themeVisual(){var mo=U.month,L=scope().filter(function(s){return s.m[mo
   return '<div class="ig" id="igv"><span class="br">ETOOS247 · '+mo+'월 장학생 리포트</span><h3>'+mo+'월, 장학생 '+n+'명은<br>무엇에 집중했을까?</h3><div class="st"><div><b>'+n+'</b><span>학습 수기 제출</span></div><div><b>'+pct(up,T.length)+'%</b><span>모의고사 성적 상승</span></div></div><div class="rk"><div style="opacity:.7;font-size:12.5px;letter-spacing:.1em;display:block">학습 키워드 TOP</div>'+tk.map(function(t,i){return '<div><span>'+(i+1)+'</span><span>'+esc(t)+'<i style="width:'+Math.round(tg[t]/mx*100)+'%;margin-top:6px"></i></span><em>'+pct(tg[t],n)+'%</em></div>';}).join('')+'</div><p style="font-size:14px;opacity:.8;margin:16px 0 0">가장 도움된 관리 · <b>'+esc(hk[0]||'-')+'</b> ('+pct(hp[hk[0]]||0,n)+'%)</p></div>';}
 function vPost(){
   var L=stars();if(!P.sel&&L.length)P.sel=L[0].s.id+'|'+L[0].m;
-  var h='<h2>콘텐츠 스튜디오</h2><p class="sub">승인된 수기를 고르면 채널별 게시물이 <b>이미지와 함께</b> 완성됩니다. 텍스트는 [복사], 이미지는 [저장]으로 바로 게시하세요. 이름 · 성적 · 얼굴은 학생 동의 범위가 자동 적용됩니다.</p>';
+  var h='<h2>홍보 콘텐츠 만들기</h2><p class="sub">승인된 수기를 고르면 채널별 게시물이 <b>이미지와 함께</b> 완성됩니다. 텍스트는 [복사], 이미지는 [저장]으로 바로 게시하세요. 이름 · 성적 · 얼굴은 학생 동의 범위가 자동 적용됩니다.</p>';
   h+='<div class="filters">'+CH.map(function(c){return '<button class="chip'+(P.ch===c[0]?' on':'')+'" data-ch="'+c[0]+'">'+c[1]+'</button>';}).join('')+'</div>';
   if(P.ch==='theme'){h+='<div class="tools"><button class="btn primary" data-dl="igv">인포그래픽 이미지 저장</button><button class="btn" data-cp="t0">본문 텍스트 복사</button></div>'+themeVisual()+'<details class="raw" open><summary>게시용 본문 텍스트</summary><div class="out" style="margin-top:10px"><pre id="t0">'+esc(genTheme())+'</pre></div></details>';return h;}
   h+='<div class="studio"><div class="list">'+L.map(function(o){var k=o.s.id+'|'+o.m;return '<div class="li'+(P.sel===k?' sel':'')+'" data-pk="'+k+'" style="gap:14px;justify-content:flex-start"><img src="'+phOf(o.s,0)+'" style="width:54px;height:54px;border-radius:14px;object-fit:cover;flex:none"><div><b>'+esc(who(o.s))+(o.x.star?' <span style="color:#F59E0B">★</span>':'')+'</b><span>'+o.s.branch+' · '+o.m+'월</span><span style="display:block;color:var(--ink);margin-top:3px;font-size:13.5px">'+esc(o.x.summary)+'</span></div></div>';}).join('')+'</div><div>';
@@ -652,7 +662,7 @@ function vRisk(){var L=scope().map(function(s){return {s:s,r:riskSig(s),lv:riskL
   var hi=L.filter(function(o){return o.lv===2;}),mid=L.filter(function(o){return o.lv===1;});
   var show=RK.lv==='hi'?hi:RK.lv==='mid'?mid:L;show.sort(function(a,b){return b.lv-a.lv||b.r.length-a.r.length;});
   var cnt={};L.forEach(function(o){o.r.forEach(function(z){cnt[z[1]]=(cnt[z[1]]||0)+1;});});
-  var h='<h2>위험 학생 조기 경보</h2><p class="sub">미충족 판정이 나오기 <b>전에</b> 개입할 학생을 자동으로 골라냅니다. 신호 2개 이상이면 주의, 3개 이상이거나 이전 미충족이 있으면 위험입니다. 이미 해제된 학생은 제외합니다.</p>';
+  var h='<h2>관리 필요 학생</h2><p class="sub">미충족 판정이 나오기 <b>전에</b> 개입할 학생을 자동으로 골라냅니다. 신호 2개 이상이면 주의, 3개 이상이거나 이전 미충족이 있으면 위험입니다. 이미 해제된 학생은 제외합니다.</p>';
   h+='<div class="kpis" style="grid-template-columns:repeat(4,1fr)"><div class="kpi warn"><span>위험</span><b>'+hi.length+'</b><small>명 · 이번 주 개입</small></div><div class="kpi"><span>주의</span><b>'+mid.length+'</b><small>명 · 관찰</small></div><div class="kpi"><span>대상 학생</span><b>'+scope().length+'</b><small>명</small></div><div class="kpi"><span>가장 많은 신호</span><b style="font-size:26px!important">'+(Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0]||'-')+'</b><small>'+(cnt[Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0]]||0)+'명</small></div></div>';
   h+='<div class="filters">'+[['all','전체 '+L.length],['hi','위험 '+hi.length],['mid','주의 '+mid.length]].map(function(z){return '<button class="chip'+(RK.lv===z[0]?' on':'')+'" data-rk="'+z[0]+'">'+z[1]+'</button>';}).join('')+'<span style="margin-left:auto"></span><button class="btn primary" id="rksend">위험 학생 담당자에게 알림</button></div>';
   h+='<div class="card" style="padding:8px"><table><tr><th>등급</th><th>학생</th><th>지점 · 담당</th><th>감지된 신호</th><th>권장 조치</th><th class="c">누적</th></tr>'+show.map(function(o){var s=o.s;return '<tr><td>'+(o.lv===2?'<span class="badge b-rej">위험</span>':'<span class="badge b-sub">주의</span>')+'</td><td><b class="stu" data-stu="'+s.id+'">'+esc(s.name)+'</b></td><td style="color:var(--mute);font-size:14px">'+s.branch+' · '+s.teacher+'</td><td>'+o.r.map(function(z){return '<span class="pill no" style="margin:2px 4px 2px 0;display:inline-block">'+z[0]+'</span>';}).join('')+'</td><td style="font-size:14px">'+riskAct(o.r)+'</td><td class="c"><b>'+cum(s,U.month)+'회</b></td></tr>';}).join('')+'</table></div><p class="legend">학생 이름을 누르면 월별 이력(타임라인)이 열립니다 · 신호 기준: 시간표 3주 미만, 출결 누락 3회 이상, 수기 미제출 · 작성 중 · 반려, 성적 하락, 실천율 50% 미만, 진단 · 목표대학 미입력, 이전 미충족</p>';
@@ -685,7 +695,7 @@ function cStat(s){var c=s.consent;if(c.withdrawn)return ['철회','b-rej'];var d
 function useN(s){return MONTHS.filter(function(m){return s.m[m].sub.star;}).length;}
 function vConsent(){var L=scope();var f=CS.f,show=L.filter(function(s){var st=cStat(s)[0];return f==='all'||(f==='wd'&&st==='철회')||(f==='exp'&&(st==='만료 임박'||st==='만료'))||(f==='face'&&!s.consent.face)||(f==='name'&&s.consent.name==='익명');});
   var c=function(fn){return L.filter(fn).length;};
-  var h='<h2>동의 관리</h2><p class="sub">학생별 활용 동의 범위 · 동의일 · 만료일(3년)을 관리합니다. <b>철회 처리하면 마케팅 라이브러리와 콘텐츠 스튜디오에서 즉시 제외</b>되고, 게시된 콘텐츠 목록이 함께 표시되어 삭제 · 비공개 처리를 안내합니다.</p>';
+  var h='<h2>자료 활용 동의</h2><p class="sub">학생별 활용 동의 범위 · 동의일 · 만료일(3년)을 관리합니다. <b>철회 처리하면 마케팅 라이브러리와 콘텐츠 스튜디오에서 즉시 제외</b>되고, 게시된 콘텐츠 목록이 함께 표시되어 삭제 · 비공개 처리를 안내합니다.</p>';
   h+='<div class="kpis" style="grid-template-columns:repeat(5,1fr)"><div class="kpi ok"><span>유효 동의</span><b>'+c(function(s){return cStat(s)[0]==='유효';})+'</b><small>명</small></div><div class="kpi"><span>만료 임박 (90일)</span><b>'+c(function(s){return cStat(s)[0]==='만료 임박';})+'</b><small>명 · 재동의 필요</small></div><div class="kpi warn"><span>철회</span><b>'+c(function(s){return s.consent.withdrawn;})+'</b><small>명</small></div><div class="kpi"><span>얼굴 비공개</span><b>'+c(function(s){return !s.consent.face;})+'</b><small>명</small></div><div class="kpi"><span>성적 비공개</span><b>'+c(function(s){return !s.consent.score;})+'</b><small>명</small></div></div>';
   h+='<div class="filters">'+[['all','전체'],['exp','만료 · 임박'],['wd','철회'],['face','얼굴 비공개'],['name','익명']].map(function(z){return '<button class="chip'+(f===z[0]?' on':'')+'" data-cf="'+z[0]+'">'+z[1]+'</button>';}).join('')+'</div>';
   var can=U.role==='hq'||U.role==='mgr';
@@ -702,7 +712,7 @@ var GEN={drop:.14,up:.18,miss:2.4,rise:.31};
 function vRoi(){var L=scope(),bs=U.branch==='전체'?BR:[U.branch],tot=L.reduce(function(a,s){return a+s.x.total;},0),keep=L.filter(function(s){return !s.x.drop;}).length,rise=L.reduce(function(a,s){return a+(s.x.entry-s.x.now);},0)/L.length,ref=L.reduce(function(a,s){return a+s.x.ref;},0);
   var avgT=bs.reduce(function(a,b){return a+TUI[b];},0)/bs.length,refRev=Math.round(ref*avgT*6);
   var ly=[];bs.forEach(function(b){['프리패스','스페셜패스','골드패스'].forEach(function(p){ly.push(LY[b+p]);});});var lyN=ly.reduce(function(a,o){return a+o.n;},0),lyP=ly.reduce(function(a,o){return a+o.pass;},0),lyC=ly.reduce(function(a,o){return a+o.cost;},0);
-  var h='<h2>장학 ROI 리포트</h2><p class="sub">장학금이 <b>무엇을 남겼는지</b>를 숫자로 봅니다. 2026 기수(현재 재원)는 진행 지표로, 2025 기수는 최종 합격 실적으로 비교합니다. 모든 수치 옆에 계산식을 표시합니다.</p>';
+  var h='<h2>장학 효과 분석</h2><p class="sub">장학금이 <b>무엇을 남겼는지</b>를 숫자로 봅니다. 2026 기수(현재 재원)는 진행 지표로, 2025 기수는 최종 합격 실적으로 비교합니다. 모든 수치 옆에 계산식을 표시합니다.</p>';
   h+='<div class="kpis roi"><div class="kpi"><span>장학금 누적 · 2026</span><b>'+man(tot)+'</b><small>원</small></div><div class="kpi ok"><span>장학생 유지율</span><b>'+pct(keep,L.length)+'%</b><small>'+keep+'/'+L.length+'명</small></div><div class="kpi ok"><span>평균 등급 변화</span><b>'+(rise>=0?'▲':'▼')+Math.abs(Math.round(rise*100)/100)+'</b><small>등급</small></div><div class="kpi"><span>소개 입학</span><b>'+ref+'</b><small>명 · 약 '+man(refRev)+'원</small></div><div class="kpi"><span>목표대 합격 · 2025</span><b>'+pct(lyP,lyN)+'%</b><small>'+lyP+'/'+lyN+'명</small></div><div class="kpi"><span>합격 1명당 장학금</span><b>'+man(Math.round(lyC/Math.max(lyP,1)))+'</b><small>원 · 2025</small></div></div>';
   h+='<div class="card"><h3>장학 등급별 효과 비교</h3><p class="cs">같은 장학금으로 어느 등급이 더 많은 성과를 냈는가 · 다음 해 장학 기준 조정의 근거</p><table><tr><th>장학 구분</th><th class="r">장학률</th><th class="r">인원</th><th class="r">누적 장학금</th><th class="r">1인 월 장학금</th><th class="r">유지율</th><th class="r">등급 변화</th><th class="r">소개 입학</th><th class="r">★ 콘텐츠</th><th class="r">2025 합격률</th><th class="r">합격 1명당 장학금</th></tr>';
   var rows=['프리패스','스페셜패스','골드패스'].map(function(p){var G=L.filter(function(s){return s.pass===p;}),n=G.length||1,t=G.reduce(function(a,s){return a+s.x.total;},0),ly2=bs.map(function(b){return LY[b+p];}),lN=ly2.reduce(function(a,o){return a+o.n;},0),lP=ly2.reduce(function(a,o){return a+o.pass;},0),lC=ly2.reduce(function(a,o){return a+o.cost;},0);
@@ -761,7 +771,7 @@ function insData(){var mo=U.month,pm=mo-1,P=insPool(),PP=scope().filter(function
 function upR(L,mo){var T=L.filter(function(s){var t=s.m[mo].sub.trend;return t&&t!=='응시 없음';});return T.length?Math.round(T.filter(function(s){return s.m[mo].sub.trend==='상승';}).length/T.length*100):0;}
 function quotes(P,mo){var q=[];P.forEach(function(s){var x=s.m[mo].sub;['g','l'].forEach(function(k){var sen=x.ans[k].split(/(?<=다\.)\s/);sen.forEach(function(t){var n=(t.match(NUMRE)||[]).length;if(n>=2&&t.length<110)q.push({s:s,k:k,t:t,n:n});});});});var seen={};return q.filter(function(o){if(seen[o.t])return false;seen[o.t]=1;return true;}).sort(function(a,b){return b.n-a.n;});}
 function vInsight(){var D=insData(),mo=D.mo,P=D.P,n=P.length||1;
-  var h='<h2>수기 인사이트</h2><p class="sub">학생이 직접 쓴 수기 <b>'+P.length+'건</b>('+mo+'월)의 본문을 분석해 무엇이 학생을 막고, 무엇이 실제로 효과가 있었는지 보여줍니다. <b>모든 항목을 누르면 해당 학생의 원문</b>이 열립니다.</p>';
+  var h='<h2>학생 수기 분석</h2><p class="sub">학생이 직접 쓴 수기 <b>'+P.length+'건</b>('+mo+'월)의 본문을 분석해 무엇이 학생을 막고, 무엇이 실제로 효과가 있었는지 보여줍니다. <b>모든 항목을 누르면 해당 학생의 원문</b>이 열립니다.</p>';
   h+='<div class="filters">'+[['all','전체'],['up','성적 상승 학생'],['down','성적 하락 학생'],['프리패스','프리패스'],['스페셜패스','스페셜패스'],['골드패스','골드패스']].map(function(z){return '<button class="chip'+(IN.seg===z[0]?' on':'')+'" data-seg="'+z[0]+'">'+z[1]+'</button>';}).join('')+'</div>';
   // headline insights
   var pk=Object.keys(D.prob).sort(function(a,b){return D.prob[b].length-D.prob[a].length;}),top=pk[0];
@@ -800,9 +810,58 @@ function insDrill(){var mo=U.month,D=insData();
     var g=new RegExp(re.source,'g');openList(mo+'월 수기 · '+k,(L||[]).map(function(s){var x=s.m[mo].sub;return {s:s,m:mo,v:x.trend,t:hl(x.ans[stg],g)};}),{col:'성적 흐름',txt:{d:'진단',l:'학습 실행',f:'피드백 · 코칭'}[stg]+' 서술 (해당 표현 강조)',sub:'학생이 직접 쓴 원문'});});});
   $$('[data-q]').forEach(function(el){clk(el,function(){P.ch='blog';P.sel=el.dataset.q+'|'+mo;U.tab='post';render();});});}
 function bindInsight(){$$('[data-seg]').forEach(function(b){b.onclick=function(){IN.seg=b.dataset.seg;render();};});}
+
+/* ============ v6: 도움말 · 용어 ============ */
+var HELP={
+ dash:['직영 4개 지점의 이번 달 장학 운영 상태를 한 화면에서 봅니다.','매월 7일 본사 보고 전, 수시로 현황 확인할 때','숫자 · 표 · 막대를 누르면 해당 학생 명단이 열리고, 학생 이름을 누르면 개인 이력이 나옵니다.'],
+ insight:['학생들이 직접 쓴 수기 글을 분석해 "무엇이 어려운지, 무엇이 효과 있었는지"를 보여줍니다.','월초 검수가 끝난 뒤, 상담 주제 · 특강 · 홍보 소재를 정할 때','막대나 표를 누르면 해당 학생이 쓴 원문이 열립니다. 위 버튼으로 성적 상승 학생만 따로 볼 수 있습니다.'],
+ roi:['장학금을 쓴 만큼 무엇을 얻었는지(유지율 · 성적 · 소개 입학 · 합격)를 숫자로 봅니다.','분기 · 연말, 다음 해 장학 기준을 정할 때','장학 등급(프리 · 스페셜 · 골드)별로 비교하고, 각 숫자 옆 계산식을 확인하세요.'],
+ weekly:['담당 학생의 앱 입력(시간표 · 출결)과 수기 작성 상태를 확인합니다.','매주 월요일','누락된 학생은 자동 체크되어 있으니, 버튼 한 번으로 안내 문자를 보내면 됩니다.'],
+ risk:['장학 조건을 못 지킬 가능성이 높은 학생을 판정 전에 미리 알려줍니다.','매주 · 월말 마감 전','"위험" 학생부터 연락하세요. 오른쪽 "권장 조치"를 참고하면 됩니다.'],
+ review:['학생이 제출한 월간 수기를 읽고 승인하거나 반려합니다.','매월 1~3일','왼쪽에서 학생을 고르고, 위 자동 점검 수치(복사 · AI 의심)를 참고해 승인 또는 반려하세요. 반려 시 학생에게 자동 안내됩니다.'],
+ judge:['앱 사용과 수기 승인 결과로 이번 달 장학 유지 여부를 자동 계산합니다.','매월 5일 (원장 확정)','담당자는 결과를 확인하고, 원장이 "확정"을 누르면 학생 · 보호자 안내 문자가 만들어집니다.'],
+ post:['승인된 수기로 블로그 · 인스타 · 홈페이지 게시물을 이미지와 함께 자동으로 만듭니다.','매월 둘째 주 홍보 게시 전','수기를 고르고 [복사] · [저장]만 누르면 됩니다. 이름 · 사진 공개 범위는 자동 적용됩니다.'],
+ lib:['홍보에 쓸 수 있는 승인된 수기만 모아 둔 곳입니다.','홍보 소재를 찾을 때','키워드 · 성적 흐름으로 골라 보고, 내려받을 때 학생 동의 범위가 자동 적용됩니다.'],
+ report:['이번 달 운영 결과를 인쇄용 보고서로 자동 작성합니다.','매월 7일 본사 보고 · 내부 결재','위에서 지점 · 월을 고르면 바로 바뀝니다. [인쇄 · PDF 저장]으로 내보내세요.'],
+ consent:['학생별로 이름 · 얼굴 · 성적을 어디까지 공개해도 되는지 관리합니다.','홍보 전, 동의 만료가 다가올 때','철회 처리하면 그 학생 자료는 홍보 화면에서 바로 빠집니다.'],
+ qs:['학생에게 매월 낼 질문을 관리합니다.','매월 20일 (다음 달 질문 확정)','글자 수가 적게 나오는 질문은 "교체 검토"로 표시되니 바꿔 주세요.']};
+var GLOSS={
+ '미충족':'이번 달 장학 조건(앱 사용 · 수기 제출) 중 하나라도 못 지킨 상태. 1회로 셉니다.',
+ '누적 2회':'조건 미달이 두 번 쌓이면 다음 달 수강료부터 장학이 중단됩니다.',
+ '장학 중단':'조건 미달 누적 2회로 장학 혜택이 끊기는 것(운영안상 "해제").',
+ '해제':'조건 미달 누적 2회로 장학 혜택이 끊기는 것.',
+ '앱 사용 조건':'my247 앱에 진단 응시 · 목표대학 입력 · 시간표 월 3주 이상 등록 · 출결 누락 2회 이하를 지켰는지.',
+ '앱 충족':'my247 앱 사용 조건을 지킨 학생 수.',
+ '실천율':'학생이 스스로 답한 "계획한 시간표를 얼마나 지켰는가" 비율.',
+ '성적 흐름':'학생이 고른 이번 달 모의고사 결과: 상승 · 유지 · 하락.',
+ '등급 변화':'입학 때 평균 등급과 지금 평균 등급의 차이. ▲는 등급이 좋아졌다는 뜻.',
+ '유지율':'장학생 중 중간에 그만두지 않고 계속 다니는 비율.',
+ '소개 입학':'장학생이 소개해서 새로 등록한 학생 수.',
+ '합격 1명당 장학금':'쓴 장학금 총액을 목표대학 합격자 수로 나눈 값. 낮을수록 효율적.',
+ '유사도':'지난달 제출한 글과 얼마나 비슷한지. 50% 이상이면 복사 의심.',
+ 'AI 문장 의심도':'AI가 쓴 문장일 가능성. 60% 이상이면 확인 필요(참고용).',
+ '우수 수기':'홍보에 쓰기 좋은 수기로 담당자가 별표(★)를 준 것.',
+ '동의 범위':'학생이 허락한 공개 범위(이름 표기 · 얼굴 · 성적 · 출신고교).',
+ '반려':'수기를 다시 쓰라고 돌려보내는 것. 2일 안에 다시 내면 인정됩니다.',
+ '검수':'제출된 수기를 담당자가 읽고 승인 또는 반려하는 일.',
+ '원장 확정':'이번 달 판정 결과를 원장이 최종 승인하는 것. 확정 후에는 수정이 잠깁니다.',
+ '6단계':'진단 → 설계 → 학습 → 피드백 → 성장 확인 → 재설계. 학생은 매월 6개 질문으로 한 달을 돌아봅니다.',
+ '위험':'조건 미달 신호가 3개 이상이거나 이미 미달이 1회 있는 학생.',
+ '주의':'조건 미달 신호가 2개이거나 이미 미달이 1회 있는 학생.',
+ '%p':'퍼센트포인트. 50%에서 55%가 되면 +5%p.',
+ 'ROI':'투자 대비 효과. 여기서는 장학금 대비 얻은 성과.'};
+function helpBox(t){var h=HELP[t];if(!h)return '';var closed=false;try{closed=sessionStorage.getItem('hp_'+t)==='1';}catch(e){}
+  return '<div class="helpbox'+(closed?' cl':'')+'"><div class="hh"><b>이 화면은?</b> '+h[0]+'<button class="hx" data-hx="'+t+'">'+(closed?'도움말 보기':'접기')+'</button></div><div class="hb2"><div><span>언제</span>'+h[1]+'</div><div><span>사용법</span>'+h[2]+'</div></div></div>';}
+function addTips(){var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;}),used={};
+  $$('#app .kpi > span:first-child, #app th, #app .card h3, #app .filters .badge, #app .flow b, #app .helpbox b').forEach(function(el){if(el.querySelector('.tip'))return;var tx=el.textContent;for(var i=0;i<keys.length;i++){if(tx.indexOf(keys[i])>=0){if(used[keys[i]])break;used[keys[i]]=1;el.insertAdjacentHTML('beforeend','<i class="tip" data-tip="'+esc(keys[i]+': '+GLOSS[keys[i]])+'">?</i>');break;}}});}
+function glossary(){var w=document.createElement('div');w.className='mask';w.innerHTML='<div class="modal" style="max-width:820px"><div style="display:flex;align-items:center"><h3 style="font-size:24px;margin:0">용어 사전</h3><button class="btn sm" data-x style="margin-left:auto">닫기</button></div><p class="sub" style="margin:6px 0 14px">화면에 나오는 용어를 쉽게 풀었습니다. 화면에서도 ? 표시에 마우스를 올리면 볼 수 있습니다.</p><div style="max-height:62vh;overflow:auto"><table>'+Object.keys(GLOSS).map(function(k){return '<tr><td style="width:170px"><b>'+esc(k)+'</b></td><td style="font-size:15px">'+esc(GLOSS[k])+'</td></tr>';}).join('')+'</table><h3 style="margin:22px 0 8px;font-size:18px">메뉴 안내</h3><table>'+Object.keys(TABN).map(function(k){return '<tr><td style="width:170px"><b>'+TABN[k]+'</b></td><td style="font-size:15px">'+(HELP[k]?HELP[k][0]:TDESC[k])+'</td></tr>';}).join('')+'</table></div></div>';document.body.appendChild(w);$('[data-x]',w).onclick=function(){w.remove();};w.onclick=function(e){if(e.target===w)w.remove();};}
+function helpPost(t){var h2=$('#app h2');if(!h2&&t==='report'&&!$('#app .helpbox')){$('#app').insertAdjacentHTML('afterbegin',helpBox(t));}if(h2&&HELP[t]&&!$('#app .helpbox')){var sub=h2.nextElementSibling&&h2.nextElementSibling.classList.contains('sub')?h2.nextElementSibling:h2;sub.insertAdjacentHTML('afterend',helpBox(t));}
+  $$('[data-hx]').forEach(function(b){b.onclick=function(){var k=b.dataset.hx,box=b.closest('.helpbox'),c=box.classList.toggle('cl');try{sessionStorage.setItem('hp_'+k,c?'1':'0');}catch(e){}b.textContent=c?'도움말 보기':'접기';};});
+  addTips();
+  if(!$('#gls')){var rl=$('#role').parentNode;rl.insertAdjacentHTML('afterbegin','<button class="btn sm" id="gls" style="margin-right:6px">용어 사전</button>');$('#gls').onclick=glossary;}}
 /* ============ 렌더 ============ */
 function render(){header();var t=U.tab,v={dash:vDash,review:vReview,judge:vJudge,weekly:vWeekly,lib:vLib,qs:vQs,post:vPost,report:vReport,risk:vRisk,roi:vRoi,consent:vConsent,insight:vInsight}[t]();$('#app').innerHTML=v;
-  if(t==='post')bindPost();if(t==='insight')bindInsight();setTimeout(function(){drillBind(t);},0);if(t==='risk')bindRisk();if(t==='consent')bindConsent();if(t==='dash')addSpark();if(t==='report')bindReport();
+  if(t==='post')bindPost();if(t==='insight')bindInsight();setTimeout(function(){drillBind(t);helpPost(t);},0);if(t==='risk')bindRisk();if(t==='consent')bindConsent();if(t==='dash')addSpark();if(t==='report')bindReport();
   if(t==='review')bindReview();if(t==='judge')bindJudge();if(t==='weekly')bindWeekly();if(t==='lib')bindLib();
   if($('#csv'))$('#csv').onclick=function(){toast('본사 보고 CSV 내려받기');};if($('#addq'))$('#addq').onclick=function(){toast('질문 시트에 단계 · 카테고리 · 적용 월 지정 후 등록');};}
 (function(){var id=null;try{id=sessionStorage.getItem('adm_id');}catch(e){}var a=id&&ACC[id];if(a){ME={id:id,nm:a[0]};U.role=a[1];U.branch=a[2];U.tab=role().tabs[0];U.teacher=a[1]==='tch'?TEACH[a[2]][0]:null;render();}else login();})();
