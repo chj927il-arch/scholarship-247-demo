@@ -217,7 +217,7 @@ body:not(:has(.nav)) .wrap>h2{font-size:24px!important;border-bottom:0!important
 .ig .rk{background:rgba(255,255,255,.07);border-radius:18px;padding:16px 18px}.ig .rk div{display:grid;grid-template-columns:26px 1fr 52px;align-items:center;gap:8px;margin:8px 0;font-size:15px}.ig .rk i{display:block;height:8px;border-radius:999px;background:linear-gradient(90deg,#818CF8,#C4B5FD)}.ig .rk em{font-style:normal;text-align:right;font-weight:800}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 details.raw{margin-top:14px}details.raw summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--mute)}
-</style>
+.stu{cursor:pointer;border-bottom:1px dashed rgba(79,107,255,.5)}.stu:hover{color:var(--o)}</style>
 </head>
 <body>
 <div class="top"><div class="in"><div class="brand">ETOOS<span>247</span><small>장학유지 통합 관리</small></div>
@@ -293,8 +293,8 @@ var SUBST={NONE:['미제출','b-rej'],DRAFT:['작성 중','b-blue'],SUBMITTED:['
 var JUD={OK:['충족','b-ok'],FAIL:['미충족 1회','b-rej'],END:['누적 2회 · 해제','b-dark'],PENDING:['검수 진행 중','b-sub']};
 
 /* ============ 상태 / 권한 ============ */
-var ROLES=[{k:'hq',nm:'본사 기획팀',tabs:['dash','post','report','lib','judge','review','qs']},{k:'dir',nm:'지점 원장',tabs:['judge','report','dash','review','lib']},{k:'mgr',nm:'지점 장학관리 담당',tabs:['review','judge','weekly','post','report','qs','lib']},{k:'tch',nm:'학생별 담당자',tabs:['weekly','review']}];
-var TABN={dash:'통합 대시보드',review:'수기 검수',judge:'월별 판정 · 통보',weekly:'주간 점검',lib:'마케팅 라이브러리',qs:'질문 관리',post:'콘텐츠 스튜디오',report:'결과보고서'};
+var ROLES=[{k:'hq',nm:'본사 기획팀',tabs:['dash','roi','risk','post','report','lib','consent','judge','review','qs']},{k:'dir',nm:'지점 원장',tabs:['judge','risk','roi','report','dash','review','lib']},{k:'mgr',nm:'지점 장학관리 담당',tabs:['review','risk','judge','weekly','consent','post','report','qs','lib']},{k:'tch',nm:'학생별 담당자',tabs:['weekly','risk','review']}];
+var TABN={dash:'통합 대시보드',review:'수기 검수',judge:'월별 판정 · 통보',weekly:'주간 점검',lib:'마케팅 라이브러리',qs:'질문 관리',post:'콘텐츠 스튜디오',report:'결과보고서',roi:'장학 ROI',risk:'위험 학생 경보',consent:'동의 관리'};
 var U={role:'hq',branch:'전체',month:CUR,tab:'dash',sel:null,f:{st:'SUBMITTED',kw:'',stage:'',trend:'',star:false,cons:false},teacher:null};
 function $(s,r){return (r||document).querySelector(s);}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -312,7 +312,7 @@ function header(){
   $('#br').innerHTML=brs.map(function(b){return '<option'+(b===U.branch?' selected':'')+'>'+b+'</option>';}).join('');
   $('#mo').innerHTML=MONTHS.map(function(m){return '<option value="'+m+'"'+(m===U.month?' selected':'')+'>2026년 '+m+'월</option>';}).join('');
   var pend=scope().filter(function(s){return s.m[U.month].sub.status==='SUBMITTED';}).length;
-  $('#nav').innerHTML=role().tabs.map(function(t){return '<button data-t="'+t+'" class="'+(t===U.tab?'on':'')+'">'+TABN[t]+(t==='review'&&pend?'<span class="n">'+pend+'</span>':'')+'</button>';}).join('');
+  $('#nav').innerHTML=role().tabs.map(function(t){return '<button data-t="'+t+'" class="'+(t===U.tab?'on':'')+'">'+TABN[t]+(t==='review'&&pend?'<span class="n">'+pend+'</span>':'')+(t==='risk'&&riskN()?'<span class="n">'+riskN()+'</span>':'')+'</button>';}).join('');
   $$('#nav button').forEach(function(b){b.onclick=function(){U.tab=b.dataset.t;U.sel=null;render();};});
 }
 $('#role').onchange=function(e){U.role=e.target.value;U.tab=role().tabs[0];U.branch=U.role==='hq'?'전체':BR[0];U.teacher=U.role==='tch'?TEACH[U.branch][0]:null;U.sel=null;render();};
@@ -372,7 +372,7 @@ function vReview(){
 }
 function detail(s,mo){
   var x=s.m[mo].sub,a=s.m[mo].app;
-  var h='<div class="det"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">'+esc(s.name)+' · '+mo+'월 학습 수기</h2><span class="badge '+SUBST[x.status][1]+'">'+SUBST[x.status][0]+'</span></div>';
+  var h='<div class="det"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">'+esc(s.name)+' · '+mo+'월 학습 수기</h2><button class="btn sm" data-stu="'+s.id+'" style="margin-left:auto;margin-right:10px">학생 상세</button><span class="badge '+SUBST[x.status][1]+'">'+SUBST[x.status][0]+'</span></div>';
   h+='<div class="info"><div><span>지점</span><b>'+s.branch+'</b></div><div><span>장학 구분</span><b>'+s.pass+'</b></div><div><span>담당자</span><b>'+s.teacher+'</b></div><div><span>제출</span><b>'+esc(x.at)+'</b></div><div><span>앱 필수항목</span><b class="'+(appOk(a)?'v':'x')+'">'+(appOk(a)?'충족':'미충족')+'</b></div></div>';
   h+='<div class="auto"><div class="'+(x.sim>=50?'bad':'good')+'"><span>지난달 대비 유사도</span><b>'+x.sim+'%</b></div><div class="'+(x.ai>=60?'bad':'good')+'"><span>AI 문장 의심도</span><b>'+x.ai+'%</b></div><div class="good"><span>학습 기록 사진</span><b>'+x.photos+'장</b></div><div><span>작성 시간</span><b>'+x.min+'분</b></div></div>';
   h+='<div class="note"><b>공통 항목</b> · 키워드 '+x.tags.join(', ')+' · 실천율 '+x.rate+' · 도움된 관리 '+x.help.join(', ')+' · 성적 흐름 '+x.trend+'<br><b>앱 기록</b> · 시간표 '+a.weeks+'/4주 · 출결 누락 '+a.miss+'회 · 하루 순공 '+a.hours+'시간 (my247 자동 연동)<br><b>한 줄 요약</b> · '+esc(x.summary)+'</div>';
@@ -413,7 +413,7 @@ function vJudge(){
    +(U.branch!=='전체'&&!conf?'<button class="btn" id="msg">통보 문자 미리보기</button>'+(U.role==='dir'?'<button class="btn primary" id="cf"'+(pend?' disabled title="검수 진행 중인 학생이 있습니다"':'')+'>원장 확정</button>':'<button class="btn primary" id="cf" disabled title="원장 권한">원장 확정 (원장 권한)</button>'):'')+'</div>';
   h+='<div class="card" style="padding:0;overflow:auto"><table><tr><th>학생</th><th>지점 · 담당</th><th class="c">시간표<br>(3주↑)</th><th class="c">출결 누락<br>(2회↓)</th><th class="c">진단</th><th class="c">목표대학</th><th class="c">앱 판정</th><th class="c">수기</th>'+MONTHS.filter(function(m){return m<mo;}).map(function(m){return '<th class="c">'+m+'월</th>';}).join('')+'<th class="c">'+mo+'월 판정</th><th class="c">누적</th></tr>';
   L.slice().sort(function(a,b){var o={END:0,FAIL:1,PENDING:2,OK:3};return o[judge(a,mo)]-o[judge(b,mo)];}).forEach(function(s){var x=s.m[mo],a=x.app,j=judge(s,mo);
-    h+='<tr><td><b>'+esc(s.name)+'</b></td><td style="font-size:12px;color:var(--mute)">'+s.branch+' · '+s.teacher+'</td><td class="c '+(a.weeks>=3?'':'x')+'">'+a.weeks+'주</td><td class="c '+(a.miss<=2?'':'x')+'">'+a.miss+'회</td><td class="c">'+(a.diag?'<span class="v">✓</span>':'<span class="x">✕</span>')+'</td><td class="c">'+(a.goal?'<span class="v">✓</span>':'<span class="x">✕</span>')+'</td><td class="c">'+(appOk(a)?'<span class="badge b-ok">충족</span>':'<span class="badge b-rej">미충족</span>')+'</td><td class="c"><span class="badge '+SUBST[x.sub.status][1]+'">'+SUBST[x.sub.status][0]+'</span></td>'
+    h+='<tr><td><b class="stu" data-stu="'+s.id+'">'+esc(s.name)+'</b></td><td style="font-size:12px;color:var(--mute)">'+s.branch+' · '+s.teacher+'</td><td class="c '+(a.weeks>=3?'':'x')+'">'+a.weeks+'주</td><td class="c '+(a.miss<=2?'':'x')+'">'+a.miss+'회</td><td class="c">'+(a.diag?'<span class="v">✓</span>':'<span class="x">✕</span>')+'</td><td class="c">'+(a.goal?'<span class="v">✓</span>':'<span class="x">✕</span>')+'</td><td class="c">'+(appOk(a)?'<span class="badge b-ok">충족</span>':'<span class="badge b-rej">미충족</span>')+'</td><td class="c"><span class="badge '+SUBST[x.sub.status][1]+'">'+SUBST[x.sub.status][0]+'</span></td>'
      +MONTHS.filter(function(m){return m<mo;}).map(function(m){return '<td class="c">'+(monthFail(s,m)?'<span class="x">✕</span>':'<span class="v">○</span>')+'</td>';}).join('')
      +'<td class="c"><span class="badge '+JUD[j][1]+'">'+JUD[j][0]+'</span></td><td class="c"><b>'+(j==='PENDING'?'-':cum(s,mo)+'회')+'</b></td></tr>';});
   h+='</table></div><p class="legend">판정 기준: 운영안 월별 판정 기준 · 같은 달 여러 조건 미충족도 1회 산정 · 누적 2회 시 익월 수강료부터 해제 · 서약서 미제출은 장학 적용 보류(횟수 산정 없음)</p>';
@@ -440,7 +440,7 @@ function vWeekly(){
   h+='<div class="card" style="padding:0;overflow:auto"><table><tr><th style="width:30px"><input type="checkbox" id="all"></th><th>학생</th><th>담당</th><th class="c">시간표 주간 등록</th><th class="c">출결 누락</th><th class="c">수기</th><th>안내 사유</th></tr>';
   L.forEach(function(s){var x=s.m[mo],r=[];if(x.app.weeks<3)r.push('시간표 등록');if(x.app.miss>2)r.push('출결 태그');if(x.sub.status==='NONE')r.push('수기 미작성');if(x.sub.status==='DRAFT')r.push('수기 마무리');if(x.sub.status==='REJECTED')r.push('수기 재제출');
     var wk=[0,1,2,3].map(function(i){return '<span style="display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 1px;background:'+(i<x.app.weeks?'var(--o)':'var(--hair)')+'"></span>';}).join('');
-    h+='<tr><td><input type="checkbox" class="wk" value="'+s.id+'"'+(r.length?' checked':'')+'></td><td><b>'+esc(s.name)+'</b></td><td style="font-size:12px;color:var(--mute)">'+s.teacher+'</td><td class="c">'+wk+'</td><td class="c '+(x.app.miss>2?'x':'')+'">'+x.app.miss+'회</td><td class="c"><span class="badge '+SUBST[x.sub.status][1]+'">'+SUBST[x.sub.status][0]+'</span></td><td>'+(r.length?r.map(function(t){return '<span class="pill no">'+t+'</span>';}).join(''):'<span class="v" style="font-size:12px">이상 없음</span>')+'</td></tr>';});
+    h+='<tr><td><input type="checkbox" class="wk" value="'+s.id+'"'+(r.length?' checked':'')+'></td><td><b class="stu" data-stu="'+s.id+'">'+esc(s.name)+'</b></td><td style="font-size:12px;color:var(--mute)">'+s.teacher+'</td><td class="c">'+wk+'</td><td class="c '+(x.app.miss>2?'x':'')+'">'+x.app.miss+'회</td><td class="c"><span class="badge '+SUBST[x.sub.status][1]+'">'+SUBST[x.sub.status][0]+'</span></td><td>'+(r.length?r.map(function(t){return '<span class="pill no">'+t+'</span>';}).join(''):'<span class="v" style="font-size:12px">이상 없음</span>')+'</td></tr>';});
   h+='</table></div><div class="acts"><button class="btn primary" id="send">선택 학생에게 앱 알림 · 문자 안내</button></div><p class="legend">안내 문구는 사유별 템플릿으로 자동 작성 (예: "OO 학생, 이번 주 나만의 시간표가 아직 등록되지 않았어요. 일요일까지 등록해 주세요.")</p>';
   return h;
 }
@@ -450,7 +450,7 @@ function bindWeekly(){if($('#tc'))$('#tc').onchange=function(e){U.teacher=e.targ
 
 /* ============ 5. 마케팅 라이브러리 ============ */
 function vLib(){
-  var f=U.f,L=[];STU.forEach(function(s){if(U.branch!=='전체'&&s.branch!==U.branch)return;MONTHS.forEach(function(m){var x=s.m[m].sub;if(x.status!=='APPROVED')return;if(f.star&&!x.star)return;if(!f.star&&!x.star&&R()>2)return;if(f.kw&&x.tags.indexOf(f.kw)<0)return;if(f.trend&&x.trend!==f.trend)return;if(f.cons&&!(s.consent.face&&s.consent.name==='실명'))return;L.push({s:s,m:m,x:x});});});
+  var f=U.f,L=[];STU.forEach(function(s){if(s.consent.withdrawn)return;if(U.branch!=='전체'&&s.branch!==U.branch)return;MONTHS.forEach(function(m){var x=s.m[m].sub;if(x.status!=='APPROVED')return;if(f.star&&!x.star)return;if(!f.star&&!x.star&&R()>2)return;if(f.kw&&x.tags.indexOf(f.kw)<0)return;if(f.trend&&x.trend!==f.trend)return;if(f.cons&&!(s.consent.face&&s.consent.name==='실명'))return;L.push({s:s,m:m,x:x});});});
   L.sort(function(a,b){return (b.x.star?1:0)-(a.x.star?1:0)||b.m-a.m;});
   var h='<h2>마케팅 라이브러리</h2><p class="sub">승인된 수기만 모입니다. 학생별 활용 동의 범위가 자동 적용되어, 이름 · 성적 · 얼굴은 동의한 만큼만 보이고 내려받아집니다.</p>';
   h+='<div class="filters"><button class="chip'+(f.star?' on':'')+'" id="fs">★ 우수 수기만</button><button class="chip'+(f.cons?' on':'')+'" id="fc">실명 · 얼굴 동의만</button><span style="color:var(--mute);font-size:12px;margin-left:8px">성적 흐름</span>'+['','상승','유지','하락'].map(function(t){return '<button class="chip'+(f.trend===t?' on':'')+'" data-tr="'+t+'">'+(t||'전체')+'</button>';}).join('')+'</div>';
@@ -478,8 +478,8 @@ function vQs(){
 /* ============ 7. 콘텐츠 자동 생성 ============ */
 var CH=[['blog','네이버 블로그'],['insta','인스타그램'],['home','홈페이지 사례'],['theme','월간 테마 포스팅']];
 var P={ch:'blog',sel:null};
-function stars(){var L=[];STU.forEach(function(s){if(U.branch!=='전체'&&s.branch!==U.branch)return;MONTHS.forEach(function(m){var x=s.m[m].sub;if(x.status==='APPROVED'&&x.star)L.push({s:s,m:m,x:x});});});
-  if(L.length<6)STU.forEach(function(s){if(U.branch!=='전체'&&s.branch!==U.branch)return;var x=s.m[U.month].sub;if(x.status==='APPROVED'&&!x.star&&L.length<12)L.push({s:s,m:U.month,x:x});});return L;}
+function stars(){var L=[];STU.forEach(function(s){if(s.consent.withdrawn)return;if(U.branch!=='전체'&&s.branch!==U.branch)return;MONTHS.forEach(function(m){var x=s.m[m].sub;if(x.status==='APPROVED'&&x.star)L.push({s:s,m:m,x:x});});});
+  if(L.length<6)STU.forEach(function(s){if(s.consent.withdrawn)return;if(U.branch!=='전체'&&s.branch!==U.branch)return;var x=s.m[U.month].sub;if(x.status==='APPROVED'&&!x.star&&L.length<12)L.push({s:s,m:U.month,x:x});});return L;}
 function who(s){var n=dispName(s);return n==='익명'?s.branch+'점 장학생':n+' 학생';}
 function bname(s){return '이투스247학원 '+s.branch.replace(/\(기숙\)/,'')+(s.branch.indexOf('기숙')>=0?' 기숙학원':'점');}
 function scoreLine(s,x){return s.consent.score&&x.trend!=='응시 없음'?'성적 흐름: '+x.trend+' (국어 '+x.score['국어']+' · 수학 '+x.score['수학']+' · 영어 '+x.score['영어']+'등급)':'';}
@@ -624,9 +624,99 @@ function bindPost(){$$('[data-ch]').forEach(function(b){b.onclick=function(){P.c
   $$('[data-cp]').forEach(function(b){b.onclick=function(){copyTxt($('#'+b.dataset.cp).innerText);};});
   $$('[data-dl]').forEach(function(b){b.onclick=function(){dl($('#'+b.dataset.dl),'247_'+b.dataset.dl);};});
   if($('#slall'))$('#slall').onclick=function(){$$('#slw .sl').forEach(function(n,i){setTimeout(function(){dl(n,'247_cardnews_'+(i+1));},i*700);});};}
+
+/* ============ v4: 장학 ROI · 위험 경보 · 학생 상세 · 동의 관리 ============ */
+var R2=(function(s){return function(){s=(s*48271)%2147483647;return (s-1)/2147483646;};})(4021);
+var TUI={'대치':220,'분당':200,'이천(기숙)':340,'경기광주(기숙)':330},PRATE={'프리패스':1,'스페셜패스':.5,'골드패스':.3};
+function gAvg(sc){return (sc['국어']+sc['수학']+sc['영어'])/3;}
+STU.forEach(function(s,i){var drop=R2()<.07?6+Math.floor(R2()*5):null;var mo=(drop||12)-3;
+  var last=s.m[11].sub.score||s.m[10].sub.score||s.m[9].sub.score;var now=last?Math.round(gAvg(last)*10)/10:Math.round((1.6+R2()*1.6)*10)/10;var entry=Math.min(5,Math.round((now-.25+R2()*.95)*10)/10);
+  s.x={drop:drop,months:mo,entry:entry,now:now,ref:R2()<.12?(R2()<.15?2:1):0,monthly:Math.round(TUI[s.branch]*PRATE[s.pass]),total:Math.round(TUI[s.branch]*PRATE[s.pass]*mo)};
+  var d=new Date(2026,1,10+Math.floor(R2()*24));if(i%23===5)d=new Date(2023,11,10+Math.floor(R2()*20));
+  s.consent.date=d;s.consent.exp=new Date(d.getFullYear()+3,d.getMonth(),d.getDate());s.consent.withdrawn=false;});
+var TODAY=new Date(2026,11,2);
+function ymd(d){return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');}
+function man(v){return v>=10000?(Math.round(v/1000)/10)+'억':v.toLocaleString()+'만';}
+
+/* ---- 위험 학생 조기 경보 ---- */
+function riskSig(s){var mo=U.month,x=s.m[mo],r=[];if(x.app.weeks<3)r.push(['시간표 '+x.app.weeks+'주','시간표']);if(x.app.miss>2)r.push(['출결 누락 '+x.app.miss+'회','출결']);
+  if(x.sub.status==='NONE')r.push(['수기 미제출','수기']);if(x.sub.status==='DRAFT')r.push(['수기 작성 중 · 미제출','수기']);if(x.sub.status==='REJECTED')r.push(['반려 후 재제출 대기','수기']);
+  if(x.sub.trend==='하락')r.push(['성적 하락','성적']);if(x.sub.rate==='50% 미만')r.push(['실천율 50% 미만','실천']);if(!x.app.diag||!x.app.goal)r.push(['진단 · 목표대학 미입력','앱']);
+  var prev=MONTHS.filter(function(m){return m<mo&&monthFail(s,m);}).length;if(prev)r.push(['이전 미충족 '+prev+'회','이전 미충족']);return r;}
+function riskLv(s){var r=riskSig(s),n=r.length,prev=r.some(function(z){return z[1]==='이전 미충족';});if(judge(s,U.month)==='END'||MONTHS.filter(function(m){return m<U.month&&monthFail(s,m);}).length>=2)return 0;return n>=3||(prev&&n>=2)?2:(n>=2||prev)?1:0;}
+function riskN(){return scope().filter(function(s){return riskLv(s)===2;}).length;}
+function riskAct(r){var k=r.map(function(z){return z[1];});if(k.indexOf('이전 미충족')>=0)return '이번 달 미충족 시 해제 · 학생 · 보호자 상담 우선';if(k.indexOf('수기')>=0)return '마감 전 수기 작성 독려 (개별 연락)';if(k.indexOf('시간표')>=0||k.indexOf('출결')>=0)return '주간 점검 시 앱 입력 지도';if(k.indexOf('성적')>=0)return '담임 학습 상담 · 시간표 재설계';return '주간 점검 관찰';}
+var RK={lv:'all'};
+function vRisk(){var L=scope().map(function(s){return {s:s,r:riskSig(s),lv:riskLv(s)};}).filter(function(o){return o.lv>0;});
+  var hi=L.filter(function(o){return o.lv===2;}),mid=L.filter(function(o){return o.lv===1;});
+  var show=RK.lv==='hi'?hi:RK.lv==='mid'?mid:L;show.sort(function(a,b){return b.lv-a.lv||b.r.length-a.r.length;});
+  var cnt={};L.forEach(function(o){o.r.forEach(function(z){cnt[z[1]]=(cnt[z[1]]||0)+1;});});
+  var h='<h2>위험 학생 조기 경보</h2><p class="sub">미충족 판정이 나오기 <b>전에</b> 개입할 학생을 자동으로 골라냅니다. 신호 2개 이상이면 주의, 3개 이상이거나 이전 미충족이 있으면 위험입니다. 이미 해제된 학생은 제외합니다.</p>';
+  h+='<div class="kpis" style="grid-template-columns:repeat(4,1fr)"><div class="kpi warn"><span>위험</span><b>'+hi.length+'</b><small>명 · 이번 주 개입</small></div><div class="kpi"><span>주의</span><b>'+mid.length+'</b><small>명 · 관찰</small></div><div class="kpi"><span>대상 학생</span><b>'+scope().length+'</b><small>명</small></div><div class="kpi"><span>가장 많은 신호</span><b style="font-size:26px!important">'+(Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0]||'-')+'</b><small>'+(cnt[Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0]]||0)+'명</small></div></div>';
+  h+='<div class="filters">'+[['all','전체 '+L.length],['hi','위험 '+hi.length],['mid','주의 '+mid.length]].map(function(z){return '<button class="chip'+(RK.lv===z[0]?' on':'')+'" data-rk="'+z[0]+'">'+z[1]+'</button>';}).join('')+'<span style="margin-left:auto"></span><button class="btn primary" id="rksend">위험 학생 담당자에게 알림</button></div>';
+  h+='<div class="card" style="padding:8px"><table><tr><th>등급</th><th>학생</th><th>지점 · 담당</th><th>감지된 신호</th><th>권장 조치</th><th class="c">누적</th></tr>'+show.map(function(o){var s=o.s;return '<tr><td>'+(o.lv===2?'<span class="badge b-rej">위험</span>':'<span class="badge b-sub">주의</span>')+'</td><td><b class="stu" data-stu="'+s.id+'">'+esc(s.name)+'</b></td><td style="color:var(--mute);font-size:14px">'+s.branch+' · '+s.teacher+'</td><td>'+o.r.map(function(z){return '<span class="pill no" style="margin:2px 4px 2px 0;display:inline-block">'+z[0]+'</span>';}).join('')+'</td><td style="font-size:14px">'+riskAct(o.r)+'</td><td class="c"><b>'+cum(s,U.month)+'회</b></td></tr>';}).join('')+'</table></div><p class="legend">학생 이름을 누르면 월별 이력(타임라인)이 열립니다 · 신호 기준: 시간표 3주 미만, 출결 누락 3회 이상, 수기 미제출 · 작성 중 · 반려, 성적 하락, 실천율 50% 미만, 진단 · 목표대학 미입력, 이전 미충족</p>';
+  return h;}
+function bindRisk(){$$('[data-rk]').forEach(function(b){b.onclick=function(){RK.lv=b.dataset.rk;render();};});if($('#rksend'))$('#rksend').onclick=function(){toast('위험 학생 '+riskN()+'명 · 담당자에게 개입 요청 알림 발송');};}
+
+/* ---- 학생 상세 타임라인 ---- */
+function openStudent(id){var s=STU.filter(function(x){return x.id===id;})[0];if(!s)return;var c=s.consent;
+  var ev=[[ymd(c.date),'장학 확정 · 서약서 · 활용 동의서 제출','ok']];
+  MONTHS.forEach(function(m){var x=s.m[m],sb=x.sub,j=judge(s,m);if(sb.at)ev.push([m+'월 '+sb.at.split(' ')[1]+'일','수기 제출 · "'+(sb.summary||'')+'"','sub']);
+    if(sb.status==='APPROVED')ev.push([(m%12+1)+'월 2일',m+'월 수기 승인'+(sb.star?' · ★ 우수 수기 추천':''),'ok']);if(sb.status==='REJECTED'||sb.status==='REJ_FAIL')ev.push([(m%12+1)+'월 2일',m+'월 수기 반려 · '+((sb.reason||[]).join(', ')),'bad']);
+    if(sb.status==='NONE')ev.push([m+'월 말일',m+'월 수기 미제출','bad']);
+    if(j!=='PENDING')ev.push([(m%12+1)+'월 5일',m+'월 판정 · '+JUD[j][0]+(j!=='OK'?' · 학생 · 보호자 통보':''),j==='OK'?'ok':'bad']);});
+  var d=Math.round((s.x.entry-s.x.now)*10)/10;
+  var h='<div class="modal" style="max-width:980px"><div style="display:flex;gap:18px;align-items:center"><img src="'+phOf(s,0)+'" style="width:64px;height:64px;border-radius:18px;object-fit:cover"><div><h3 style="font-size:26px;margin:0">'+esc(s.name)+' <span class="badge b-sub" style="vertical-align:4px">'+s.pass+'</span></h3><div style="color:var(--mute)">'+s.branch+' · 담당 '+s.teacher+' · 동의 '+c.name+(c.face?' · 얼굴 노출 가능':' · 얼굴 비공개')+(c.withdrawn?' · <b style="color:var(--red)">활용 동의 철회</b>':'')+'</div></div><button class="btn sm" data-x style="margin-left:auto">닫기</button></div>';
+  h+='<div class="kpis" style="grid-template-columns:repeat(5,1fr);margin:20px 0 14px"><div class="kpi"><span>입학 → 현재 평균 등급</span><b style="font-size:28px!important">'+s.x.entry+' → '+s.x.now+'</b><small>'+(d>0?'▲'+d:d<0?'▼'+Math.abs(d):'유지')+'</small></div><div class="kpi"><span>누적 미충족</span><b style="font-size:28px!important">'+cum(s,U.month)+'회</b></div><div class="kpi"><span>장학금 누적</span><b style="font-size:28px!important">'+man(s.x.total)+'</b><small>원</small></div><div class="kpi"><span>평균 순공</span><b style="font-size:28px!important">'+(Math.round(MONTHS.reduce(function(a,m){return a+s.m[m].app.hours;},0)/3*10)/10)+'h</b></div><div class="kpi"><span>소개 입학</span><b style="font-size:28px!important">'+s.x.ref+'명</b></div></div>';
+  h+='<table><tr><th>항목</th>'+MONTHS.map(function(m){return '<th class="c">'+m+'월</th>';}).join('')+'</tr>'
+   +[['판정',function(x,m){var j=judge(s,m);return '<span class="badge '+JUD[j][1]+'">'+JUD[j][0]+'</span>';}],['수기',function(x){return '<span class="badge '+SUBST[x.sub.status][1]+'">'+SUBST[x.sub.status][0]+'</span>';}],['시간표 등록',function(x){return x.app.weeks+'/4주';}],['출결 누락',function(x){return x.app.miss+'회';}],['순공',function(x){return x.app.hours+'h';}],['실천율',function(x){return x.sub.rate||'-';}],['성적 흐름',function(x){return x.sub.trend||'-';}],['국 · 수 · 영',function(x){return x.sub.score?x.sub.score['국어']+' · '+x.sub.score['수학']+' · '+x.sub.score['영어']:'-';}],['학습 키워드',function(x){return x.sub.tags?x.sub.tags.join(', '):'-';}]]
+   .map(function(r){return '<tr><td><b>'+r[0]+'</b></td>'+MONTHS.map(function(m){return '<td class="c" style="font-size:14px">'+r[1](s.m[m],m)+'</td>';}).join('')+'</tr>';}).join('')+'</table>';
+  h+='<h3 style="margin:22px 0 10px;font-size:18px">이력 타임라인</h3><div style="border-left:2px solid var(--line);margin-left:8px;padding-left:20px">'+ev.map(function(e){return '<div style="position:relative;margin-bottom:12px"><span style="position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;background:'+(e[2]==='bad'?'var(--red)':e[2]==='sub'?'var(--o)':'var(--green)')+';box-shadow:0 0 0 3px #fff"></span><b style="font-size:13px;color:var(--mute);margin-right:10px">'+e[0]+'</b><span style="font-size:15px">'+esc(e[1])+'</span></div>';}).join('')+'</div>';
+  h+='<div class="acts">'+MONTHS.filter(function(m){return s.m[m].sub.status==='APPROVED';}).map(function(m){return '<button class="btn sm" data-sheet="'+m+'">'+m+'월 결과지</button>';}).join('')+'<button class="btn primary" data-x>확인</button></div></div>';
+  var w=document.createElement('div');w.className='mask';w.innerHTML=h;document.body.appendChild(w);
+  $$('[data-x]',w).forEach(function(b){b.onclick=function(){w.remove();};});w.onclick=function(e){if(e.target===w)w.remove();};
+  $$('[data-sheet]',w).forEach(function(b){b.onclick=function(){w.remove();sheet(s,Number(b.dataset.sheet));};});}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-stu]');if(t){e.stopPropagation();openStudent(t.dataset.stu);}},true);
+
+/* ---- 동의 관리 ---- */
+var CS={f:'all'};
+function cStat(s){var c=s.consent;if(c.withdrawn)return ['철회','b-rej'];var dd=(c.exp-TODAY)/864e5;if(dd<0)return ['만료','b-dark'];if(dd<=90)return ['만료 임박','b-sub'];return ['유효','b-ok'];}
+function useN(s){return MONTHS.filter(function(m){return s.m[m].sub.star;}).length;}
+function vConsent(){var L=scope();var f=CS.f,show=L.filter(function(s){var st=cStat(s)[0];return f==='all'||(f==='wd'&&st==='철회')||(f==='exp'&&(st==='만료 임박'||st==='만료'))||(f==='face'&&!s.consent.face)||(f==='name'&&s.consent.name==='익명');});
+  var c=function(fn){return L.filter(fn).length;};
+  var h='<h2>동의 관리</h2><p class="sub">학생별 활용 동의 범위 · 동의일 · 만료일(3년)을 관리합니다. <b>철회 처리하면 마케팅 라이브러리와 콘텐츠 스튜디오에서 즉시 제외</b>되고, 게시된 콘텐츠 목록이 함께 표시되어 삭제 · 비공개 처리를 안내합니다.</p>';
+  h+='<div class="kpis" style="grid-template-columns:repeat(5,1fr)"><div class="kpi ok"><span>유효 동의</span><b>'+c(function(s){return cStat(s)[0]==='유효';})+'</b><small>명</small></div><div class="kpi"><span>만료 임박 (90일)</span><b>'+c(function(s){return cStat(s)[0]==='만료 임박';})+'</b><small>명 · 재동의 필요</small></div><div class="kpi warn"><span>철회</span><b>'+c(function(s){return s.consent.withdrawn;})+'</b><small>명</small></div><div class="kpi"><span>얼굴 비공개</span><b>'+c(function(s){return !s.consent.face;})+'</b><small>명</small></div><div class="kpi"><span>성적 비공개</span><b>'+c(function(s){return !s.consent.score;})+'</b><small>명</small></div></div>';
+  h+='<div class="filters">'+[['all','전체'],['exp','만료 · 임박'],['wd','철회'],['face','얼굴 비공개'],['name','익명']].map(function(z){return '<button class="chip'+(f===z[0]?' on':'')+'" data-cf="'+z[0]+'">'+z[1]+'</button>';}).join('')+'</div>';
+  var can=U.role==='hq'||U.role==='mgr';
+  h+='<div class="card" style="padding:8px"><table><tr><th>학생</th><th>지점</th><th>동의일</th><th>만료일</th><th class="c">이름 표기</th><th class="c">얼굴</th><th class="c">성적</th><th class="c">출신고교</th><th class="c">활용 건수</th><th class="c">상태</th><th class="c">처리</th></tr>'+show.map(function(s){var cc=s.consent,st=cStat(s),yn=function(v){return v?'<span class="v">동의</span>':'<span class="x">부동의</span>';};
+    return '<tr><td><b class="stu" data-stu="'+s.id+'">'+esc(s.name)+'</b></td><td style="color:var(--mute);font-size:14px">'+s.branch+'</td><td>'+ymd(cc.date)+'</td><td>'+ymd(cc.exp)+'</td><td class="c">'+cc.name+'</td><td class="c">'+yn(cc.face)+'</td><td class="c">'+yn(cc.score)+'</td><td class="c">'+yn(cc.school)+'</td><td class="c">'+useN(s)+'건</td><td class="c"><span class="badge '+st[1]+'">'+st[0]+'</span></td><td class="c">'+(can?(cc.withdrawn?'<button class="btn sm" data-wd="'+s.id+'">철회 취소</button>':st[0]==='만료 임박'?'<button class="btn sm" data-re="'+s.id+'">재동의 요청</button>':'<button class="btn sm red" data-wd="'+s.id+'">철회 처리</button>'):'-')+'</td></tr>';}).join('')+'</table></div><p class="legend">근거: 장학유지조건 서약 및 학습자료 활용 동의서 제3조 (보유 · 활용 기간 동의일로부터 3년 또는 철회 시까지, 철회 시 온라인 게시물 지체 없이 삭제 · 비공개)</p>';
+  return h;}
+function bindConsent(){$$('[data-cf]').forEach(function(b){b.onclick=function(){CS.f=b.dataset.cf;render();};});
+  $$('[data-wd]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var s=STU.filter(function(x){return x.id===b.dataset.wd;})[0];s.consent.withdrawn=!s.consent.withdrawn;if(s.consent.withdrawn){var n=useN(s);toast(s.name+' 동의 철회 · 라이브러리 · 스튜디오에서 제외'+(n?' · 게시물 '+n+'건 삭제 요청 생성':''));}else toast(s.name+' 철회 취소');render();};});
+  $$('[data-re]').forEach(function(b){b.onclick=function(){toast('재동의 요청 알림 발송 (학생 · 보호자)');};});}
+
+/* ---- 장학 ROI ---- */
+var LY={};(function(){var r=(function(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646;};})(2025);BR.forEach(function(b){['프리패스','스페셜패스','골드패스'].forEach(function(p){var n=3+Math.floor(r()*5);var base=p==='프리패스'?.6:p==='스페셜패스'?.46:.36;LY[b+p]={n:n,pass:Math.round(n*(base+r()*.12)),cost:Math.round(n*TUI[b]*PRATE[p]*(8.2+r()*.8))};});});})();
+var GEN={drop:.14,up:.18,miss:2.4,rise:.31};
+function vRoi(){var L=scope(),bs=U.branch==='전체'?BR:[U.branch],tot=L.reduce(function(a,s){return a+s.x.total;},0),keep=L.filter(function(s){return !s.x.drop;}).length,rise=L.reduce(function(a,s){return a+(s.x.entry-s.x.now);},0)/L.length,ref=L.reduce(function(a,s){return a+s.x.ref;},0);
+  var avgT=bs.reduce(function(a,b){return a+TUI[b];},0)/bs.length,refRev=Math.round(ref*avgT*6);
+  var ly=[];bs.forEach(function(b){['프리패스','스페셜패스','골드패스'].forEach(function(p){ly.push(LY[b+p]);});});var lyN=ly.reduce(function(a,o){return a+o.n;},0),lyP=ly.reduce(function(a,o){return a+o.pass;},0),lyC=ly.reduce(function(a,o){return a+o.cost;},0);
+  var h='<h2>장학 ROI 리포트</h2><p class="sub">장학금이 <b>무엇을 남겼는지</b>를 숫자로 봅니다. 2026 기수(현재 재원)는 진행 지표로, 2025 기수는 최종 합격 실적으로 비교합니다. 모든 수치 옆에 계산식을 표시합니다.</p>';
+  h+='<div class="kpis"><div class="kpi"><span>장학금 누적 (2026 기수)</span><b>'+man(tot)+'</b><small>원</small></div><div class="kpi ok"><span>장학생 유지율</span><b>'+pct(keep,L.length)+'%</b><small>'+keep+'/'+L.length+'명</small></div><div class="kpi ok"><span>평균 등급 변화</span><b>'+(rise>=0?'▲':'▼')+Math.abs(Math.round(rise*100)/100)+'</b><small>등급</small></div><div class="kpi"><span>소개 입학</span><b>'+ref+'</b><small>명 · 약 '+man(refRev)+'원</small></div><div class="kpi"><span>2025 기수 목표대 합격</span><b>'+pct(lyP,lyN)+'%</b><small>'+lyP+'/'+lyN+'명</small></div><div class="kpi"><span>합격 1명당 장학금</span><b>'+man(Math.round(lyC/Math.max(lyP,1)))+'</b><small>원 · 2025</small></div></div>';
+  h+='<div class="card"><h3>장학 등급별 효과 비교</h3><p class="cs">같은 장학금으로 어느 등급이 더 많은 성과를 냈는가 · 다음 해 장학 기준 조정의 근거</p><table><tr><th>장학 구분</th><th class="r">장학률</th><th class="r">인원</th><th class="r">누적 장학금</th><th class="r">1인 월 장학금</th><th class="r">유지율</th><th class="r">등급 변화</th><th class="r">소개 입학</th><th class="r">★ 콘텐츠</th><th class="r">2025 합격률</th><th class="r">합격 1명당 장학금</th></tr>';
+  var rows=['프리패스','스페셜패스','골드패스'].map(function(p){var G=L.filter(function(s){return s.pass===p;}),n=G.length||1,t=G.reduce(function(a,s){return a+s.x.total;},0),ly2=bs.map(function(b){return LY[b+p];}),lN=ly2.reduce(function(a,o){return a+o.n;},0),lP=ly2.reduce(function(a,o){return a+o.pass;},0),lC=ly2.reduce(function(a,o){return a+o.cost;},0);
+    return {p:p,n:G.length,t:t,m:Math.round(G.reduce(function(a,s){return a+s.x.monthly;},0)/n),k:pct(G.filter(function(s){return !s.x.drop;}).length,n),r:Math.round(G.reduce(function(a,s){return a+(s.x.entry-s.x.now);},0)/n*100)/100,ref:G.reduce(function(a,s){return a+s.x.ref;},0),st:G.reduce(function(a,s){return a+useN(s);},0),lr:pct(lP,lN),lc:Math.round(lC/Math.max(lP,1))};});
+  h+=rows.map(function(o){return '<tr><td><b>'+o.p+'</b></td><td class="r">'+Math.round(PRATE[o.p]*100)+'%</td><td class="r">'+o.n+'명</td><td class="r">'+man(o.t)+'</td><td class="r">'+o.m+'만</td><td class="r">'+o.k+'%</td><td class="r">'+(o.r>=0?'▲':'▼')+Math.abs(o.r)+'</td><td class="r">'+o.ref+'명</td><td class="r">'+o.st+'건</td><td class="r"><b>'+o.lr+'%</b></td><td class="r"><b>'+man(o.lc)+'</b></td></tr>';}).join('')+'</table>';
+  var a=rows[0],c=rows[2];h+='<div class="note" style="margin:16px 0 0"><b>자동 해석</b> · 프리패스는 합격 1명당 장학금이 '+man(a.lc)+'원으로 골드패스('+man(c.lc)+'원)의 '+(Math.round(a.lc/c.lc*10)/10)+'배이고, 합격률은 '+a.lr+'% 대 '+c.lr+'%입니다. 장학금 대비 합격 효율은 '+(a.lc/a.lr<c.lc/c.lr?'프리패스가':'골드패스가')+' 높습니다. → 다음 해 등급별 인원 배분 검토 근거로 활용</div></div>';
+  // vs general
+  var sm=L.reduce(function(a2,s){return a2+s.m[U.month].app.miss;},0)/L.length,T=L.filter(function(s){var t=s.m[U.month].sub.trend;return t&&t!=='응시 없음';}),up=T.filter(function(s){return s.m[U.month].sub.trend==='상승';}).length/Math.max(T.length,1);
+  var cmp=[['중도 이탈률',(L.length-keep)/L.length,GEN.drop,1,'%'],['평균 등급 상승',rise,GEN.up,0,'등급'],['월 출결 누락',sm,GEN.miss,1,'회'],['성적 상승 학생 비율',up,GEN.rise,0,'%']];
+  h+='<div class="grid2"><div class="card"><h3>장학생 vs 일반 재원생</h3><p class="cs">장학생이 실제로 더 성실하고 더 오르는가</p>'+cmp.map(function(z){var a1=z[4]==='%'?Math.round(z[1]*1000)/10:Math.round(z[1]*100)/100,g=z[4]==='%'?Math.round(z[2]*1000)/10:z[2],better=z[3]?a1<g:a1>g,mx=Math.max(a1,g)||1;return '<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:6px"><b>'+z[0]+'</b><span class="'+(better?'v':'x')+'">'+(better?'장학생 우위':'일반 우위')+'</span></div><div class="hb" style="grid-template-columns:70px 1fr 70px"><span>장학생</span><div class="bar"><i style="width:'+Math.round(a1/mx*100)+'%"></i></div><em>'+a1+(z[4]==='%'?'%':'')+'</em></div><div class="hb" style="grid-template-columns:70px 1fr 70px"><span>일반</span><div class="bar"><i style="width:'+Math.round(g/mx*100)+'%;background:#CBD5E1!important"></i></div><em>'+g+(z[4]==='%'?'%':'')+'</em></div></div>';}).join('')+'</div>';
+  h+='<div class="card"><h3>장학금이 남긴 것 (2026 기수 · 현재까지)</h3><p class="cs">실적이 나오기 전에도 확인할 수 있는 회수 항목</p><table><tr><th>항목</th><th class="r">값</th><th>계산식</th></tr><tr><td>장학 후 실수납액</td><td class="r"><b>'+man(L.reduce(function(a2,s){return a2+(TUI[s.branch]-s.x.monthly)*s.x.months;},0))+'원</b></td><td style="font-size:13px;color:var(--mute)">(월 수강료 − 월 장학금) × 재원 개월</td></tr><tr><td>소개 입학 수강료</td><td class="r"><b>'+man(refRev)+'원</b></td><td style="font-size:13px;color:var(--mute)">소개 '+ref+'명 × 평균 월 수강료 '+Math.round(avgT)+'만 × 6개월(가정)</td></tr><tr><td>확보 콘텐츠</td><td class="r"><b>'+L.reduce(function(a2,s){return a2+MONTHS.filter(function(m){return s.m[m].sub.status==='APPROVED';}).length;},0)+'건</b></td><td style="font-size:13px;color:var(--mute)">승인 수기 수 (★ '+L.reduce(function(a2,s){return a2+useN(s);},0)+'건)</td></tr><tr><td>성적 상승 사례</td><td class="r"><b>'+L.filter(function(s){return s.x.entry-s.x.now>=.5;}).length+'명</b></td><td style="font-size:13px;color:var(--mute)">입학 대비 평균 0.5등급 이상 상승</td></tr></table></div></div>';
+  h+='<p class="legend">※ 시연용 가상 데이터 · 월 수강료(대치 220만, 분당 200만, 이천 340만, 경기광주 330만)와 장학률(프리 100%, 스페셜 50%, 골드 30%)은 예시입니다. 실제 운영 시 행정 · 수납 데이터와 연동합니다.</p>';return h;}
 /* ============ 렌더 ============ */
-function render(){header();var t=U.tab,v={dash:vDash,review:vReview,judge:vJudge,weekly:vWeekly,lib:vLib,qs:vQs,post:vPost,report:vReport}[t]();$('#app').innerHTML=v;
-  if(t==='post')bindPost();if(t==='dash')addSpark();if(t==='report')bindReport();
+function render(){header();var t=U.tab,v={dash:vDash,review:vReview,judge:vJudge,weekly:vWeekly,lib:vLib,qs:vQs,post:vPost,report:vReport,risk:vRisk,roi:vRoi,consent:vConsent}[t]();$('#app').innerHTML=v;
+  if(t==='post')bindPost();if(t==='risk')bindRisk();if(t==='consent')bindConsent();if(t==='dash')addSpark();if(t==='report')bindReport();
   if(t==='review')bindReview();if(t==='judge')bindJudge();if(t==='weekly')bindWeekly();if(t==='lib')bindLib();
   if($('#csv'))$('#csv').onclick=function(){toast('본사 보고 CSV 내려받기');};if($('#addq'))$('#addq').onclick=function(){toast('질문 시트에 단계 · 카테고리 · 적용 월 지정 후 등록');};}
 (function(){var id=null;try{id=sessionStorage.getItem('adm_id');}catch(e){}var a=id&&ACC[id];if(a){ME={id:id,nm:a[0]};U.role=a[1];U.branch=a[2];U.tab=role().tabs[0];U.teacher=a[1]==='tch'?TEACH[a[2]][0]:null;render();}else login();})();
