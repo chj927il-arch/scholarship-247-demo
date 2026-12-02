@@ -226,10 +226,10 @@ details.raw{margin-top:14px}details.raw summary{cursor:pointer;font-weight:700;f
 .tip:hover{background:var(--o);color:#fff}
 .tip:hover:after{content:attr(data-tip);position:absolute;left:50%;top:24px;transform:translateX(-50%);width:260px;background:rgba(15,23,42,.94);color:#fff;font-size:13px;font-weight:500;line-height:1.55;padding:10px 12px;border-radius:12px;z-index:200;white-space:normal;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 th .tip:hover:after{left:0;transform:none}
-@media(max-width:1100px){.nt small{display:none}.hb2{grid-template-columns:1fr}}.kpi{overflow:visible!important}.kpi .tip:hover:after{left:auto;right:-10px;transform:none}.auto{grid-template-columns:repeat(3,1fr)!important}</style>
+@media(max-width:1100px){.nt small{display:none}.hb2{grid-template-columns:1fr}}.kpi{overflow:visible!important}.kpi .tip:hover:after{left:auto;right:-10px;transform:none}.auto{grid-template-columns:repeat(3,1fr)!important}.homeb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:rgba(15,23,42,.06);color:var(--ink);font:700 13.5px Pretendard,sans-serif;text-decoration:none;margin-left:14px;white-space:nowrap}.homeb:hover{background:var(--ol);color:var(--o)}a.brandl{text-decoration:none;color:inherit}</style>
 </head>
 <body>
-<div class="top"><div class="in"><div class="brand">ETOOS<span>247</span><small>장학유지 통합 관리</small></div>
+<div class="top"><div class="in"><a class="brandl" href="index.html"><div class="brand">ETOOS<span>247</span><small>장학유지 통합 관리</small></div></a><a class="homeb" href="index.html">← 시연 홈</a>
 <div class="role">접속 권한 <select id="role"></select> <select id="br"></select> 대상 월 <select id="mo"></select></div></div></div>
 <div class="nav"><div class="in" id="nav"></div></div>
 <div class="wrap" id="app"></div>
@@ -583,7 +583,7 @@ var PW='247demo',ME=null;
 function login(){
   document.querySelector('.top').style.display='none';document.querySelector('.nav').style.display='none';
   var rows=Object.keys(ACC).map(function(k){return '<tr data-id="'+k+'"><td><b>'+k+'</b></td><td>'+ACC[k][0]+'</td></tr>';}).join('');
-  $('#app').innerHTML='<div class="lg"><p style="margin:0 0 6px;font-weight:800;color:var(--od)">ETOOS247 장학유지 통합 관리</p><h1>관리자 로그인</h1><p class="sub">지점 계정은 자기 지점만, 본사 계정은 전 지점을 조회합니다.</p><label>아이디</label><input id="uid" placeholder="예) daechi-mgr"><label>비밀번호</label><input id="upw" type="password" placeholder="시연용 비밀번호 247demo"><button class="btn primary" id="ulg">로그인</button><table class="acc"><tr><th>시연 계정</th><th>권한</th></tr>'+rows+'</table><p class="legend">시연 계정을 누르면 자동 입력됩니다 · 비밀번호 247demo</p></div>';
+  $('#app').innerHTML='<div class="lg"><p style="margin:0 0 6px;font-weight:800;color:var(--od)">ETOOS247 장학유지 통합 관리</p><h1>관리자 로그인</h1><p class="sub">지점 계정은 자기 지점만, 본사 계정은 전 지점을 조회합니다.</p><label>아이디</label><input id="uid" placeholder="예) daechi-mgr"><label>비밀번호</label><input id="upw" type="password" placeholder="시연용 비밀번호 247demo"><button class="btn primary" id="ulg">로그인</button><table class="acc"><tr><th>시연 계정</th><th>권한</th></tr>'+rows+'</table><p class="legend">시연 계정을 누르면 자동 입력됩니다 · 비밀번호 247demo</p><a class="homeb" href="index.html" style="margin:14px 0 0">← 시연 홈으로</a></div>';
   $$('.acc tr[data-id]').forEach(function(r){r.onclick=function(){$('#uid').value=r.dataset.id;$('#upw').value=PW;};});
   var go=function(){var id=$('#uid').value.trim(),a=ACC[id];if(!a||$('#upw').value!==PW){toast('아이디 또는 비밀번호가 올바르지 않습니다.');return;}
     ME={id:id,nm:a[0]};U.role=a[1];U.branch=a[2];U.tab=role().tabs[0];U.teacher=a[1]==='tch'?TEACH[a[2]][0]:null;U.sel=null;
