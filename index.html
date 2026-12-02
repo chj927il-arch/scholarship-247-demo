@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>247 장학유지 · 학습수기 관리 시스템 시연</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{--o:#F39C12;--od:#D9820A;--ol:#FFF6E8;--ink:#1d1d1f;--mute:#6b6f76;--line:#e3e5e8;--hair:#eef0f2}
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,'Malgun Gothic',sans-serif;color:var(--ink);background:#fafafa;font-size:14px;line-height:1.6;word-break:keep-all}
+.top{background:#fff;border-bottom:1px solid var(--line)}.top .in{max-width:1040px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center}
+.brand{font-weight:800;font-size:16px}.brand span{color:var(--o)}.brand small{font-weight:500;color:var(--mute);font-size:12px;margin-left:10px;padding-left:10px;border-left:1px solid var(--line)}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 24px 60px}
+.lbl{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--o);margin:0 0 4px}
+h1{font-size:26px;margin:0 0 6px}.sub{color:var(--mute);margin:0 0 22px}
+h2{font-size:17px;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.flow{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;align-items:stretch}
+.flow .ar{display:flex;align-items:center;justify-content:center;color:var(--mute);font-weight:800}
+.box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.box b{display:block;font-size:15px;margin-bottom:4px}.box .no{font-size:11px;font-weight:800;color:var(--o);letter-spacing:.12em}
+.box ul{margin:6px 0 0;padding-left:16px;font-size:13px;color:#33353a}.box li{margin:2px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+a.lk{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+a.lk:hover{border-color:var(--o);background:var(--ol)}a.lk b{display:block;font-size:15px}a.lk span{font-size:12px;color:var(--mute);word-break:break-all}
+a.big{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:8px;padding:18px 22px;text-decoration:none;font-weight:800;font-size:16px}
+a.big span{font-weight:500;font-size:13px;color:#ccc}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+th{text-align:left;font-size:12px;color:var(--mute);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:8px 10px}
+td{border-bottom:1px solid var(--hair);padding:8px 10px;vertical-align:top}
+code{background:#f2f2f2;border-radius:4px;padding:1px 6px;font-size:12.5px}
+ol.sc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px 16px 36px;margin:0}ol.sc li{margin:4px 0}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.flow .ar{transform:rotate(90deg);height:24px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><div class="brand">ETOOS<span>247</span><small>시스템 시연</small></div></div></div>
+<div class="wrap">
+<p class="lbl">247 SOLUTION · 장학유지 조건 운영</p>
+<h1>직영점 장학생 학습수기 수집 · 관리 시스템 (시연판)</h1>
+<p class="sub">학생은 매월 지점 링크에서 수기를 작성하고, 지점은 검수 · 판정하며, 본사는 전 지점을 한 화면에서 관리하고 콘텐츠와 보고서를 바로 만듭니다.</p>
+
+<h2>운영 흐름</h2>
+<div class="flow">
+ <div class="box"><span class="no">STEP 1 · 학생</span><b>월간 학습수기 작성</b><ul><li>지점별 링크 접속 (MY247 앱 알림 · 문자)</li><li>이름 + 휴대폰 뒷 4자리 로그인</li><li>공통 선택 항목 + 질문 6개 + 사진</li><li>작성 15분 내외 · 자동 임시저장</li></ul></div>
+ <div class="ar">→</div>
+ <div class="box"><span class="no">STEP 2 · 지점</span><b>검수 · 판정 · 통보</b><ul><li>주간 점검 (시간표 · 출결 누락 안내)</li><li>1~3일 수기 승인 / 반려</li><li>앱 기록 + 수기로 충족 여부 자동 판정</li><li>원장 확정 → 통보 문자 자동 생성</li></ul></div>
+ <div class="ar">→</div>
+ <div class="box"><span class="no">STEP 3 · 본사</span><b>통합 관리 · 활용</b><ul><li>전 지점 대시보드 · 지점 비교</li><li>블로그 · 인스타 · 홈페이지 글 자동 생성</li><li>결과보고서 (전월 · 전년 · 시기별 비교)</li><li>우수 수기 라이브러리 (동의 범위 자동 적용)</li></ul></div>
+</div>
+
+<h2>1. 학생 작성 화면 (지점별 링크)</h2>
+<div class="grid">
+ <a class="lk" href="student.html?b=daechi" target="_blank"><b>대치점</b><span>student.html?b=daechi</span></a>
+ <a class="lk" href="student.html?b=bundang" target="_blank"><b>분당점</b><span>student.html?b=bundang</span></a>
+ <a class="lk" href="student.html?b=icheon" target="_blank"><b>이천(기숙)</b><span>student.html?b=icheon</span></a>
+ <a class="lk" href="student.html?b=gwangju" target="_blank"><b>경기광주(기숙)</b><span>student.html?b=gwangju</span></a>
+</div>
+<p class="note">시연용: 아무 이름과 숫자 4자리로 접속됩니다. 휴대폰 화면 기준으로 설계되어 있습니다.</p>
+
+<h2>2. 관리자 어드민 (지점 · 본사 계정)</h2>
+<a class="big" href="admin.html" target="_blank">관리자 로그인 열기 <span>admin.html · 비밀번호 247demo</span></a>
+<table style="margin-top:12px">
+<tr><th>계정</th><th>아이디</th><th>보이는 범위</th><th>주요 메뉴</th></tr>
+<tr><td><b>본사 기획팀</b></td><td><code>hq</code></td><td>전 지점 (지점 전환 가능)</td><td>통합 대시보드, 콘텐츠 자동 생성, 결과보고서, 마케팅 라이브러리, 판정, 검수, 질문 관리</td></tr>
+<tr><td>지점 원장</td><td><code>daechi</code> <code>bundang</code> <code>icheon</code> <code>gwangju</code></td><td>자기 지점만</td><td>월별 판정 확정, 결과보고서, 대시보드</td></tr>
+<tr><td>지점 장학관리 담당</td><td><code>daechi-mgr</code> 등 (지점코드-mgr)</td><td>자기 지점만</td><td>수기 검수, 판정 · 통보, 주간 점검, 콘텐츠, 질문 관리</td></tr>
+<tr><td>학생별 담당자</td><td><code>daechi-t</code> 등 (지점코드-t)</td><td>자기 지점 · 담당 학생</td><td>주간 점검, 수기 열람</td></tr>
+</table>
+
+<h2>3. 보고 시연 순서 (약 5분)</h2>
+<ol class="sc">
+ <li><b>학생</b> · 대치점 링크 접속 → 11월 학습 수기 → 공통 항목(선택형) · 질문 6개 · 사진 구성 확인</li>
+ <li><b>지점 담당</b> · <code>daechi-mgr</code> 로그인 → 수기 검수(자동 점검 지표 · 승인 / 반려) → 월별 판정 · 통보 문자 미리보기</li>
+ <li><b>원장</b> · <code>daechi</code> 로그인 → 판정 확정 (확정 후 잠금)</li>
+ <li><b>본사</b> · <code>hq</code> 로그인 → 통합 대시보드(지점 비교) → 콘텐츠 자동 생성(블로그 · 인스타 · 월간 테마) → 결과보고서(인쇄 · PDF)</li>
+</ol>
+<p class="note">※ 시연판입니다. 학생 · 담당자 이름과 모든 수치는 가상 데이터이며, 입력 내용은 저장되지 않습니다. 실제 운영 시 구글 Apps Script + 구글시트로 연동하고, 계정은 본사가 계정 시트에서 일괄 관리합니다.</p>
+</div>
+</body>
+</html>

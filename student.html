@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>247 자기주도 학습 수기 제출</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<script>
+/* ───── 시연용 모의 서버 : Apps Script 배포 시 google.script.run 이 존재하므로 이 블록은 동작하지 않음 ───── */
+var BQ=(new URLSearchParams(location.search).get('b')||'daechi');var BMAP={daechi:['대치','박지훈'],bundang:['분당','정다은'],icheon:['이천(기숙)','오세진'],gwangju:['경기광주(기숙)','장민호']};var BINFO=BMAP[BQ]||BMAP.daechi;
+if(!window.google||!google.script){
+  var MOCK={
+    me:{name:'김하늘',branch:BINFO[0]+'점',pass:'프리패스',no:'1',teacher:BINFO[1]},
+    settings:{minChars:150,extraQs:[{id:'gx1',stage:'g',cat:'모평 분석',months:[7,9],q:'모의평가 결과를 직전 모의고사와 비교하면 가장 달라진 과목은 무엇이고, 그 원인은 무엇이었나요?',tip:'과목별 점수 · 백분위 변화와 원인이 된 학습 방식'}],notice:'제출 자료는 장학유지조건 서약서·학습자료 활용 동의서에서 동의한 범위 내에서 학습 관리 사례 및 홍보·상담 자료로 활용됩니다.'},
+    rounds:[
+      {id:'M2026-11',title:'11월 학습 수기',month:11,deadline:'2026-11-30 23:59',phase:'OPEN',status:'',reason:'',redoDeadline:'',requiredStage:'',history:['d1','p1','l2','f1','g2','r3'],data:null},
+      {id:'M2026-10',title:'10월 학습 수기',month:10,deadline:'2026-10-31 23:59',phase:'CLOSED',status:'APPROVED',submittedAt:'2026-10-30 21:14',requiredStage:'g',data:{picks:['l2','f1'],ans:{l2:'(10월 제출 내용)',f1:'(10월 제출 내용)'},summary:'오답 원인을 유형별로 나누자 수학 풀이 시간이 줄었습니다.'}},
+      {id:'M2026-09',title:'9월 학습 수기',month:9,deadline:'2026-09-30 23:59',phase:'CLOSED',status:'APPROVED',submittedAt:'2026-09-29 22:02',requiredStage:'',data:{picks:['d1','p1'],ans:{d1:'(9월 제출 내용)',p1:'(9월 제출 내용)'},summary:'8월 모평 이후 탐구 학습 순서를 다시 짰습니다.'}}
+    ]
+  };
+  window.google={script:{run:{withSuccessHandler:function(s){var o={};o.withFailureHandler=function(){return o;};
+    o.rpc=function(a,t,p){setTimeout(function(){var r={};
+      if(a==='login'){MOCK.me.name=(p.name||'').trim()||'김하늘';r={token:'demo'};}
+      else if(a==='home')r=MOCK;
+      else if(a==='submitMonthly'){var x=MOCK.rounds.filter(function(y){return y.id===p.roundId;})[0];x.status='SUBMITTED';x.submittedAt='2026-11-29 21:30';x.data=p.data;r={done:true};}
+      s({ok:true,data:r});},120);};return o;}}}};
+}
+</script>
+<style>
+:root{--o:#F39C12;--od:#D9820A;--ink:#1d1d1f;--mute:#6b6f76;--line:#e3e5e8;--grey:#f4f5f6;--warm:#f6f5f3;--red:#C0392B;--redl:#FDECEA;--green:#2E7D32;--greenl:#E8F5E9;--gap:16px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Pretendard,'Malgun Gothic',sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:15px;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+.top .in{max-width:760px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:16px;letter-spacing:.02em}
+.brand span{color:var(--o)}
+.brand small{font-weight:500;color:var(--mute);font-size:12px;margin-left:10px;padding-left:10px;border-left:1px solid var(--line)}
+.who{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 120px}
+h1{font-size:22px;margin:26px 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 var(--gap)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 20px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 14px Pretendard,sans-serif;cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--o);border-color:var(--o);color:#fff}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.badge{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:700;background:var(--grey);color:var(--mute);white-space:nowrap}
+.b-ok{background:var(--greenl);color:var(--green)}
+.b-sub{background:#fff;color:var(--od);border:1px solid var(--o)}
+.b-rej{background:var(--redl);color:var(--red)}
+.b-open{background:var(--o);color:#fff}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:8px;padding:0 20px;min-height:72px;margin-bottom:12px;cursor:pointer}
+.item.now{border:1.5px solid var(--o)}
+.item .t{font-weight:700}
+.item .d{color:var(--mute);font-size:13px}
+.login{max-width:380px;margin:64px auto 0;border:1px solid var(--line);border-radius:10px;padding:32px 28px}
+.login h1{text-align:center;margin:0 0 4px}.login .sub{text-align:center}
+label.f{display:block;font-weight:700;font-size:14px;margin:0 0 8px}
+label.f small{font-weight:500;color:var(--mute);margin-left:6px;font-size:12px}
+input[type=text],input[type=tel],input[type=number],textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:0 12px;height:44px;font:15px Pretendard,sans-serif;color:var(--ink);background:#fff}
+textarea{height:auto;min-height:170px;padding:12px;line-height:1.65;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--o)}
+.fld{margin-bottom:20px}
+.info{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:0 0 20px}
+.info div{padding:10px 0}.info span{display:block;font-size:11px;color:var(--mute);letter-spacing:.06em}.info b{font-size:15px}
+.note{background:var(--warm);border-radius:8px;padding:12px 16px;font-size:13px;color:#4a4a4a;margin-bottom:20px;line-height:1.7}
+.note b{color:var(--od)}
+.warn{background:var(--redl);border-radius:8px;padding:12px 16px;font-size:14px;color:var(--red);margin-bottom:20px}
+.part{border-top:1px solid var(--line);padding:24px 0 4px}
+.part .hd{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.part .no{font-size:12px;font-weight:800;color:var(--o);letter-spacing:.12em}
+.part .nm{font-size:18px;font-weight:800}
+.part .ds{color:var(--mute);font-size:13px;margin:0 0 16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{border:1px solid var(--line);border-radius:6px;min-height:38px;padding:6px 14px;display:inline-flex;align-items:center;font-size:14px;cursor:pointer;user-select:none}
+.opts label.on{border-color:var(--o);color:var(--od);font-weight:700}
+.opts label.dis{opacity:.4;cursor:not-allowed}
+.opts input{display:none}
+.tg{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}.tg>span{width:64px;flex:none;font-size:12px;font-weight:700;color:var(--mute);padding-top:9px}
+table.sc{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}
+table.sc th,table.sc td{border-bottom:1px solid var(--line);height:42px;text-align:center;padding:0 6px}
+table.sc th{font-size:12px;color:var(--mute);font-weight:700;border-top:1px solid var(--ink)}
+table.sc th:first-child{width:64px;white-space:nowrap}
+table.sc input{height:34px;text-align:center;padding:0 4px}
+.stg{margin-bottom:14px}
+.stg .sn{font-size:12px;font-weight:800;color:var(--mute);letter-spacing:.1em;margin:0 0 6px}
+.stg .sn b{color:var(--ink);letter-spacing:0;margin-left:6px;font-size:13px}
+.stg .sn em{font-style:normal;color:var(--red);margin-left:6px;letter-spacing:0}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.qc{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.5;cursor:pointer;position:relative;min-height:72px;background:#fff}
+.qc.on{border:1.5px solid var(--o);background:#fffdf8}
+.qc.on:after{content:'✓';position:absolute;right:8px;top:6px;color:var(--o);font-weight:800}
+.qc.dis{opacity:.38;cursor:not-allowed}
+.qc i{display:block;font-style:normal;font-size:11px;color:var(--red);margin-top:4px}
+.ans{border:1px solid var(--line);border-left:3px solid var(--o);border-radius:8px;padding:14px 16px;margin-bottom:14px}
+.ans .q{font-weight:700;margin-bottom:8px}
+.ans .q span{display:block;font-size:11px;color:var(--o);font-weight:800;letter-spacing:.1em;margin-bottom:2px}
+.sq{margin:12px 0 6px}.sq b{display:block;font-size:14.5px;margin-bottom:2px}.sq small{display:block;color:var(--mute);font-size:12px;margin-bottom:6px}.sq textarea{min-height:110px}
+.ans .tip{font-size:12px;color:var(--mute);margin:0 0 8px}
+.cnt{font-size:12px;margin-top:6px;color:var(--mute);text-align:right}
+.cnt .ok{color:var(--green);font-weight:700}.cnt .no{color:var(--red)}
+.empty{border:1px dashed #cfd2d6;border-radius:8px;padding:18px;text-align:center;color:var(--mute);font-size:13px;margin-bottom:14px}
+.ups{display:grid;grid-template-columns:minmax(0,340px);gap:12px}
+.pu{display:block;border:1px dashed #cfd2d6;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:13px;color:var(--mute);cursor:pointer}
+.pu.has{border-style:solid;border-color:var(--o)}
+.pt{margin-bottom:8px}.pg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pi{position:relative}.pi img{width:110px;height:82px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}.px{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:11px;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:22px;cursor:pointer;padding:0}
+.pu b{color:var(--ink);display:block}
+.pu .btn{cursor:pointer}
+.up{border:1px dashed #cfd2d6;border-radius:8px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px;font-size:13px;color:var(--mute);position:relative}
+.up b{color:var(--ink);font-size:13px}
+.up img{width:100%;height:110px;object-fit:contain;background:#fff;border-radius:6px;border:1px solid var(--line)}
+.up.has{border-style:solid;border-color:var(--o)}
+.req{color:var(--red);font-size:11px;font-weight:700}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:10px 0}
+.chk input{margin-top:4px;accent-color:var(--o)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:30}
+.bar .in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar .c{font-size:14px;font-weight:700}.bar .c em{font-style:normal;color:var(--od)}
+.steps{display:flex;gap:4px;margin-top:6px}.steps i{width:30px;height:4px;border-radius:2px;background:var(--line)}.steps i.on{background:var(--o)}
+.qa{border-top:1px solid var(--line);padding:16px 0}.qa b{display:block;font-size:13px;color:var(--od);margin-bottom:4px}.qa p{margin:0;white-space:pre-wrap}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:#fff;border-radius:10px;max-width:420px;width:100%;padding:24px}
+.modal h3{margin:0 0 10px}.modal .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:0 20px;height:44px;display:flex;align-items:center;border-radius:6px;z-index:99;font-size:14px}
+@media(max-width:600px){.info{grid-template-columns:repeat(2,1fr)}.ups,.qs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><div class="brand">ETOOS<span>247</span><small>자기주도 학습 수기</small></div><div class="who" id="who"></div></div></div>
+<div class="wrap" id="app"></div>
+<script>
+var TOKEN=null,S={me:null,settings:null,rounds:[],rid:null,draft:{}};
+/* 6단계 질문 묶음(관리용 분류) : 학생 화면에는 단계명 미표시, 매월 지난달 작성 영역을 제외한 질문만 제시 */
+var STAGES=[
+ {k:'d',no:'STEP 1',nm:'진단',qs:[
+  {id:'d1',q:'최근 모의고사에서 잃은 점수를 원인별로 나누면 어떤 결과였나요?',tip:'개념 · 계산 실수 · 시간 부족 · 고난도 등 원인별 문항 수와 그 판단 근거'},
+  {id:'d2',q:'지금 실력에서 1~2문항을 더 맞히려면 무엇이 가로막고 있다고 보나요?',tip:'과목 · 단원 · 문항 유형을 특정하여 작성'},
+  {id:'d3',q:'목표대학 기준으로 {M}월 가장 보완이 필요했던 과목과 이유는?',tip:'목표대학 · 학과와 현재 성적의 차이를 근거로 작성'},
+  {id:'d4',q:'개념 · 기출 · 실전 중 {M}월 비중을 높여야 한다고 판단한 영역과 근거는?',tip:'과목별 현재 단계와 그렇게 판단한 자료'},
+  {id:'d5',q:'최근 한 달간 가장 시간이 오래 걸린 문항 유형과 그 이유는?',tip:'과목 · 유형, 평균 소요 시간, 막히는 지점'},
+  {id:'d6',q:'과목별로 이미 안정된 부분과 아직 불안한 부분을 하나씩 꼽는다면?',tip:'과목 · 단원 단위로 구체적으로'}]},
+ {k:'p',no:'STEP 2',nm:'설계',qs:[
+  {id:'p1',q:'{M}월 개념서 · 기출 · N제 · 실전 모의고사 등 교재를 고른 기준과 순서는?',tip:'교재명, 고른 이유, 풀이 순서와 분량'},
+  {id:'p2',q:'나만의 시간표에서 {M}월 가장 크게 바꾼 시간 배치와 이유는?',tip:'바꾸기 전 · 후 시간 배치를 구체적으로'},
+  {id:'p3',q:'이미 잘하는 과목을 유지하기 위해 정한 최소 학습량은?',tip:'과목별 주간 학습 시간 · 문항 수 등 기준'},
+  {id:'p4',q:'기출 분석을 어떤 순서와 방식으로 진행하기로 정했나요?',tip:'연도 · 단원 순서, 회독 방식, 정리 방법'},
+  {id:'p5',q:'{M}월 과목별 목표를 수치로 정한다면 무엇이었고, 왜 그 수치였나요?',tip:'진도 · 문항 수 · 점수 등 목표와 근거'},
+  {id:'p6',q:'하루 학습 시간대를 과목별로 어떻게 나누었고, 그렇게 나눈 이유는?',tip:'오전 · 오후 · 저녁 배치와 집중도 고려 기준'}]},
+ {k:'l',no:'STEP 3',nm:'학습',qs:[
+  {id:'l1',q:'{M}월 처음 시도한 공부법 하나와 해 본 결과는?',tip:'방법, 적용 기간, 효과가 있었던 점과 아쉬운 점'},
+  {id:'l2',q:'실수를 줄이기 위해 매일 또는 매주 반복한 루틴은?',tip:'루틴 내용, 소요 시간, 실수 변화'},
+  {id:'l3',q:'집중이 흐트러졌던 시기를 어떻게 다시 회복했나요?',tip:'원인, 회복을 위해 바꾼 생활 · 학습 습관'},
+  {id:'l4',q:'개념을 다시 볼 때 사용한 정리 방법과 그 효과는?',tip:'백지 복습 · 개념 노트 · 질문 만들기 등 방법과 결과'},
+  {id:'l5',q:'기출이나 실전 모의고사를 푼 뒤 반드시 거치는 분석 과정은?',tip:'분석 순서, 기록 방법, 소요 시간'},
+  {id:'l6',q:'{M}월 가장 몰입했던 하루를 시간대별로 설명한다면?',tip:'시간대별 학습 내용과 몰입할 수 있었던 이유'}]},
+ {k:'f',no:'STEP 4',nm:'피드백 · 코칭',qs:[
+  {id:'f1',q:'담임 · 멘토에게 들은 말 중 실제로 행동을 바꾼 한마디와 그 이후 변화는?',tip:'들은 내용, 바꾼 행동, 이후 결과'},
+  {id:'f2',q:'질문으로 해결한 문제 하나와 해결 과정은?',tip:'과목 · 문항, 막혔던 지점, 해결 후 정리한 내용'},
+  {id:'f3',q:'실모데이 등 원내 프로그램에서 얻은 것과 바로 적용한 것은?',tip:'프로그램명, 얻은 점, 적용 결과'},
+  {id:'f4',q:'상담 후 시간표나 교재를 바꾼 경험과 그 결과는?',tip:'상담 내용, 바꾼 부분, 이후 변화'},
+  {id:'f5',q:'다른 풀이나 조언을 접하고 생각이 바뀐 문제가 있다면?',tip:'기존 접근, 바뀐 접근, 이후 적용'},
+  {id:'f6',q:'받은 피드백 중 아직 적용하지 못한 것과 앞으로의 적용 계획은?',tip:'피드백 내용, 어려웠던 점, 적용 계획'}]},
+ {k:'g',no:'STEP 5',nm:'성장 확인',qs:[
+  {id:'g1',q:'점수 외에 달라진 것 하나를 수치로 설명한다면?',tip:'풀이 시간 · 실수 횟수 · 순공시간 · 체감 난도 등 전후 비교'},
+  {id:'g2',q:'{M}월 성적이 오르거나 유지된 결정적 이유, 또는 떨어진 이유는?',tip:'과목 · 문항 단위로 원인 분석'},
+  {id:'g3',q:'한 달 전의 나와 비교해 가장 크게 달라진 학습 습관은?',tip:'습관의 전후 모습과 계기'},
+  {id:'g4',q:'한 달 전에는 어려웠지만 지금은 풀 수 있게 된 문항 유형은?',tip:'유형, 달라진 계기, 현재 정답률'},
+  {id:'g5',q:'기출 · 실전 모의고사의 정답률이나 소요 시간 변화를 비교한다면?',tip:'회차별 수치와 변화 원인'},
+  {id:'g6',q:'{M}월 가장 의미 있었던 작은 성공 하나는?',tip:'상황, 이전과 달라진 점, 그 의미'}]},
+ {k:'r',no:'STEP 6',nm:'재설계',qs:[
+  {id:'r1',q:'다음 달 그만둘 것 하나와 새로 시작할 것 하나는?',tip:'각각의 이유와 실행 방법'},
+  {id:'r2',q:'남은 기간을 기준으로 과목별 우선순위를 어떻게 다시 정했나요?',tip:'변경 전 · 후 우선순위와 판단 근거'},
+  {id:'r3',q:'목표대학을 유지 또는 조정한 판단 근거는?',tip:'최근 성적, 입시 정보, 상담 내용 등'},
+  {id:'r4',q:'{M}월 결과를 보고 교재나 학습량을 어떻게 조정했나요?',tip:'조정 전 · 후 교재 · 분량과 그 이유'},
+  {id:'r5',q:'다음 달 반드시 지킬 원칙 하나와 그 이유는?',tip:'원칙, 계기, 실천 방법'},
+  {id:'r6',q:'다음 모의고사까지 과목별로 무엇을 끝낼 계획인가요?',tip:'과목별 완료 목표와 일정'}]}
+];
+var QMAP={};STAGES.forEach(function(s){s.qs.forEach(function(q){q.st=s;QMAP[q.id]=q;});});
+// 담당자 추가 질문: 질문 시트에서 단계(stage) · 카테고리(cat) · 적용 월(months) 지정
+function addQs(list){(list||[]).forEach(function(q){if(QMAP[q.id])return;var s=STAGES.filter(function(x){return x.k===q.stage;})[0];if(!s)return;q.st=s;s.qs.push(q);QMAP[q.id]=q;});}
+var TAG_GROUPS=[
+ ['학습 단계',['개념 정리','기출 분석','N제 · 심화','실전 모의고사']],
+ ['보완',['취약 과목 보완','고난도 문항','실수 · 시간 관리','신규 · 개편 과목']],
+ ['관리',['학습 루틴','컨디션 · 멘탈','성적 유지','성적 정체 돌파']]];
+var TAGS=[].concat.apply([],TAG_GROUPS.map(function(g){return g[1];}));
+var HELPS=['담임 상담','메디컬 멘토','과목 Q&A','실모데이','원내 모의고사','나만의 시간표','자습 환경'];
+var RATE=['50% 미만','50~70%','70~90%','90% 이상'];
+var TREND=['상승','유지','하락','응시 없음'];
+var SUBJ=['국어','수학','영어','탐구1','탐구2'];
+var SHOW=['실명','성+OO','익명'];
+var UPS=[{k:'u1',t:'나만의 시간표',d:'월간 화면 캡처',req:true}];
+var STAT={SUBMITTED:['✓ 제출 완료','b-sub'],APPROVED:['승인','b-ok'],REJECTED:['반려','b-rej']};
+
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fmtDT(s){var m=/^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}))?/.exec(s||'');return m?Number(m[2])+'월 '+Number(m[3])+'일'+(m[4]?' '+m[4]+':'+m[5]:''):'-';}
+function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove();},2400);}
+function rpc(a,p){return new Promise(function(res,rej){google.script.run.withSuccessHandler(function(r){r&&r.ok?res(r.data):rej(new Error((r&&r.error)||'오류가 발생하였습니다.'));}).withFailureHandler(function(e){rej(e);}).rpc(a,TOKEN,p||{});});}
+function ask(msg,ok,fn){var m=document.createElement('div');m.className='mask';m.innerHTML='<div class="modal"><h3>제출 확인</h3><p style="margin:0;line-height:1.7">'+esc(msg)+'</p><div class="acts"><button class="btn" data-x>취소</button><button class="btn primary" data-ok>'+esc(ok)+'</button></div></div>';document.body.appendChild(m);m.querySelector('[data-x]').onclick=function(){m.remove();};m.querySelector('[data-ok]').onclick=function(){m.remove();fn();};}
+function resize(file){return new Promise(function(res,rej){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var r=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82));};img.onerror=function(){rej(new Error('이미지를 불러올 수 없습니다.'));};img.src=u;});}
+
+function renderLogin(){
+  $('#who').innerHTML='';
+  $('#app').innerHTML='<div class="login"><p class="sub" style="margin:0 0 6px;color:var(--od);font-weight:800">이투스247 '+esc(BINFO[0])+'점</p><h1>학습 수기 제출</h1><p class="sub">이름과 휴대폰 번호 뒷 4자리로 접속하여 주십시오.<br><small>시연용: 아무 이름과 숫자 4자리로 접속됩니다.</small></p>'
+  +'<div class="fld"><label class="f">이름</label><input type="text" id="ln" placeholder="이름"></div>'
+  +'<div class="fld"><label class="f">휴대폰 번호 뒷 4자리</label><input type="tel" id="lp" maxlength="4" inputmode="numeric" placeholder="예) 5678"></div>'
+  +'<button class="btn primary" style="width:100%" id="lb">접속</button></div>';
+  var go=function(){rpc('login',{name:$('#ln').value,last4:$('#lp').value}).then(function(d){TOKEN=d.token;try{localStorage.setItem('m247_tk',TOKEN);}catch(e){}loadHome();}).catch(function(e){toast(e.message);});};
+  $('#lb').onclick=go;$('#lp').onkeydown=function(e){if(e.key==='Enter')go();};
+}
+function loadHome(){return rpc('home').then(function(d){S.me=d.me;S.settings=d.settings;addQs(d.settings.extraQs);S.rounds=d.rounds;
+  $('#who').innerHTML='<span>'+esc(d.me.name)+'</span><button class="btn sm" id="lo">로그아웃</button>';
+  $('#lo').onclick=function(){try{localStorage.removeItem('m247_tk');}catch(e){}TOKEN=null;renderLogin();};
+  S.rid?renderRound():renderHome();});}
+function renderHome(){
+  S.rid=null;
+  var h='<h1>'+esc(S.me.name)+' 학생</h1><p class="sub">매월 말일까지 해당 월 학습 수기를 제출하여 주십시오. 공통 항목은 선택형이며, 월별 목표와 계획 · 실행 · 결과를 짧게 돌아보는 6개 질문에 답합니다.</p>';
+  S.rounds.forEach(function(r){
+    var b=r.status?STAT[r.status]:(r.phase==='OPEN'?['작성 필요','b-open']:['미제출','b-rej']);
+    h+='<div class="item'+(r.phase==='OPEN'?' now':'')+'" data-go="'+r.id+'"><div><div class="t">'+esc(r.title)+'</div><div class="d">마감 '+esc(fmtDT(r.deadline))+(r.submittedAt?' · 제출 '+esc(fmtDT(r.submittedAt)):'')+'</div></div><span class="badge '+b[1]+'">'+b[0]+'</span></div>';
+  });
+  h+='<p class="sub" style="margin-top:24px;font-size:12px">'+esc(S.settings.notice)+'</p>';
+  $('#app').innerHTML=h;
+  $$('[data-go]').forEach(function(b){b.onclick=function(){S.rid=b.dataset.go;renderRound();window.scrollTo(0,0);};});
+}
+function round(){return S.rounds.filter(function(r){return r.id===S.rid;})[0];}
+function key(){return 'm247_draft_'+S.me.name+'_'+S.rid;}
+function blank(){return {rate:'',hours:'',trend:'',help:[],tags:[],score:{},picks:[],ans:{},photo:{},img:{},summary:'',show:'',agree:false};}
+function loadDraft(r){var d=null;try{d=JSON.parse(localStorage.getItem(key())||'null');}catch(e){}if(!d&&r.status==='REJECTED'&&r.data)d=JSON.parse(JSON.stringify(r.data));d=d||{};var b=blank();Object.keys(b).forEach(function(k){if(d[k]==null)d[k]=b[k];});return d;}
+function save(){try{localStorage.setItem(key(),JSON.stringify(S.draft));}catch(e){}}
+function opts(name,list,sel,multi){return '<div class="opts" data-opt="'+name+'"'+(multi?' data-max="'+multi+'"':'')+'>'+list.map(function(x){var on=multi?sel.indexOf(x)>=0:sel===x;return '<label class="'+(on?'on':'')+'" data-v="'+esc(x)+'">'+esc(x)+'</label>';}).join('')+'</div>';}
+
+/* {M}월 질문 : 6단계 영역별 1문항씩 제시(학생 화면에는 3개 카드로 표시), 최근 6개월 내 작성한 질문 제외 */
+var CARDS=[{k:'c1',nm:'{M}월 목표와 계획',ds:'무엇을 보완하려 했고, 어떻게 계획했는지',st:['d','p']},{k:'c2',nm:'{M}월 학습과 피드백',ds:'실제로 어떻게 공부했고, 무엇을 바꾸었는지',st:['l','f']},{k:'c3',nm:'{M}월 결과와 {N}월 계획',ds:'무엇이 달라졌고, 다음 달에는 무엇을 바꿀지',st:['g','r']}];
+function monthTxt(h,r){var m=r.month,n=m%12+1;return h.replace(/\{M\}/g,m).replace(/\{N\}/g,n);}
+function monthQs(r){
+  var used=r.history||[];
+  return STAGES.map(function(s,i){
+    var timed=s.qs.filter(function(q){return q.months&&q.months.indexOf(r.month)>=0&&used.indexOf(q.id)<0;});
+    if(timed.length)return timed[0].id;
+    var base=s.qs.filter(function(q){return !q.months;}),pool=base.filter(function(q){return used.indexOf(q.id)<0;});
+    if(!pool.length)pool=base;return pool[(r.month+i)%pool.length].id;});
+}
+function qOf(r,k){var ids=monthQs(r);return ids.filter(function(id){return QMAP[id].st.k===k;})[0];}
+function phs(id){var v=S.draft.photo[id];return Array.isArray(v)?v.slice():(v?[v]:[]);}
+function totalPh(){return CARDS.reduce(function(n,c){return n+phs(c.k).length;},0);}
+function renderRound(){
+  var y=window.scrollY,r=round();if(!r){renderHome();return;}
+  var edit=r.phase==='OPEN'&&(!r.status||r.status==='REJECTED');
+  var h='<div style="margin-top:18px"><button class="btn sm" id="bk">← 목록</button></div><h1>'+esc(r.title)+'</h1>';
+  h+='<div class="info"><div><span>지점</span><b>'+esc(S.me.branch)+'</b></div><div><span>장학 구분</span><b>'+esc(S.me.pass)+'</b></div><div><span>담당자</span><b>'+esc(S.me.teacher)+'</b></div><div><span>제출 마감</span><b>'+esc(fmtDT(r.deadline))+'</b></div></div>';
+  if(r.status==='REJECTED')h+='<div class="warn"><b>반려 사유</b> '+esc(r.reason)+' · 재제출 기한 '+esc(fmtDT(r.redoDeadline))+'</div>';
+  if(!edit){
+    var b=r.status?STAT[r.status]:['미제출','b-rej'],d=r.data||{};
+    h+='<p><span class="badge '+b[1]+'">'+b[0]+'</span> '+(r.submittedAt?'<span class="sub">제출 '+esc(fmtDT(r.submittedAt))+'</span>':'')+'</p>';
+    (d.picks||[]).forEach(function(id){var q=QMAP[id];if(q&&(d.ans||{})[id])h+='<div class="qa"><b>'+esc(q.q)+'</b><p>'+esc(d.ans[id])+'</p></div>';});
+    if(d.summary)h+='<div class="qa"><b>한 줄 요약</b><p>'+esc(d.summary)+'</p></div>';
+    if(!r.data)h+='<div class="note">제출 기간이 종료되었습니다.</div>';
+    $('#app').innerHTML=monthTxt(h,r);$('#bk').onclick=renderHome;return;
+  }
+  var D=S.draft=loadDraft(r),min=S.settings.minChars;
+  h+='<div class="note">작성 시간은 <b>15분 내외</b>입니다.<br>① 공통 항목은 <b>선택형</b>으로 입력하고, ② {M}월 <b>목표와 계획 · 학습과 피드백 · 결과</b>를 돌아보며 질문마다 <b>'+min+'자 이상</b> 작성합니다.<br>카드마다 <b>학습 기록 사진</b>을 1장 이상, 합계 3장 이상 첨부하여 주십시오. 교재명 · 시간 · 점수 등 구체적인 숫자를 넣어 주십시오.</div>';
+  /* PART 1 공통 */
+  h+='<div class="part"><div class="hd"><span class="no">PART 1</span><span class="nm">{M}월 공통 항목</span></div><p class="ds">선택형 · 약 2분</p>';
+  h+='<div class="fld"><label class="f">{M}월 나의 학습 키워드<small>1~2개 선택</small></label><div data-opt="tags" data-max="2">'+TAG_GROUPS.map(function(g){return '<div class="tg"><span>'+g[0]+'</span><div class="opts">'+g[1].map(function(x){return '<label class="'+(D.tags.indexOf(x)>=0?'on':'')+'" data-v="'+esc(x)+'">'+esc(x)+'</label>';}).join('')+'</div></div>';}).join('')+'</div></div>';
+  h+='<div class="fld"><label class="f">계획 대비 실천율<small>나만의 시간표 기준</small></label>'+opts('rate',RATE,D.rate)+'</div>';
+  h+='<div class="fld"><label class="f">{M}월 가장 도움이 된 관리<small>최대 2개</small></label>'+opts('help',HELPS,D.help,2)+'</div>';
+  h+='<div class="fld"><label class="f">{M}월 모의고사 성적 흐름</label>'+opts('trend',TREND,D.trend)+'</div>';
+  if(D.trend&&D.trend!=='응시 없음'){
+    h+='<div class="fld"><label class="f">{M}월 모의고사 성적</label><table class="sc"><tr><th></th>'+SUBJ.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr>'
+    +['등급','백분위'].map(function(t){return '<tr><th style="border-top:0">'+t+'</th>'+SUBJ.map(function(x){return '<td><input type="text" data-sc="'+x+t+'" value="'+esc(D.score[x+t]||'')+'"></td>';}).join('')+'</tr>';}).join('')+'</table></div>';
+  }
+  h+='</div>';
+  /* PART 2 {M}월 돌아보기 : 3개 카드 × 2문항 = 6단계(학생 화면에는 단계명 미표시) */
+  h+='<div class="part"><div class="hd"><span class="no">PART 2</span><span class="nm">{M}월 돌아보기</span></div><p class="ds">질문별 '+min+'자 이상 · 카드마다 사진 1~3장</p><p class="ds" id="phc" style="margin-top:-10px"></p>';
+  CARDS.forEach(function(c,ci){
+    h+='<div class="ans"><div class="q" style="margin-bottom:2px"><span>'+(ci+1)+' / 3</span>'+c.nm+'</div><p class="tip">'+c.ds+'</p>';
+    c.st.forEach(function(k){var id=qOf(r,k),q=QMAP[id];
+      h+='<div class="sq"><b>'+esc(q.q)+'</b><small>'+esc(q.tip)+'</small><textarea data-a="'+id+'" placeholder="구체적인 숫자와 장면을 넣어 작성하여 주십시오.">'+esc(D.ans[id]||'')+'</textarea><div class="cnt" data-c="'+id+'"></div></div>';});
+    var ps=phs(c.k);
+    h+='<div class="pu'+(ps.length?' has':'')+'"><div class="pt"><b>학습 기록 사진 <span class="req" data-preq="'+c.k+'"></span></b>플래너 · 오답노트 · 실모 분석지 · 교재 풀이 흔적 등 해당 월 본인 기록 · 최대 3장</div><div class="pg">'
+      +ps.map(function(src,k){return '<span class="pi"><img src="'+src+'" alt=""><button type="button" class="px" data-px="'+c.k+'|'+k+'">×</button></span>';}).join('')
+      +(ps.length<3?'<label class="btn sm">사진 추가<input type="file" accept="image/*" multiple data-pu="'+c.k+'" style="display:none"></label>':'')+'</div></div></div>';
+  });
+  h+='</div>';
+  /* PART 3 앱 화면 · 마무리 */
+  h+='<div class="part"><div class="hd"><span class="no">PART 3</span><span class="nm">앱 화면 · 마무리</span></div><p class="ds">my247 화면 캡처 · 글씨와 날짜가 식별 가능하도록 첨부</p><div class="ups">'
+  +UPS.map(function(u){var src=D.img[u.k];return '<label class="up'+(src?' has':'')+'">'+(src?'<img src="'+src+'" alt="">':'')+'<b>'+u.t+'</b><span>'+u.d+'</span><span class="req" data-req="'+u.k+'"></span><span class="btn sm">'+(src?'다시 선택':'이미지 선택')+'</span><input type="file" accept="image/*" data-up="'+u.k+'" style="display:none"></label>';}).join('')+'</div>'
+  +'<div class="fld" style="margin-top:20px"><label class="f">{M}월 나의 공부를 한 문장으로</label><input type="text" id="sum" maxlength="60" value="'+esc(D.summary)+'" placeholder="예) 실수 원인을 기록하자 수학 마지막 3문항 시간이 확보되었습니다."></div>'
+  +'<div class="fld"><label class="f">활용 시 이름 표기</label>'+opts('show',SHOW,D.show)+'</div>'
+  +'<label class="chk"><input type="checkbox" id="agree"'+(D.agree?' checked':'')+'>본인이 직접 작성한 {M}월 실제 학습 기록임을 확인합니다.</label></div>';
+  h+='<div class="bar"><div class="in"><div><div class="c" id="bc"></div><div class="steps" id="bs"></div></div><button class="btn primary" id="sb" disabled>'+(r.status==='REJECTED'?'재제출':'제출')+'</button></div></div>';
+  $('#app').innerHTML=monthTxt(h,r);
+  $('#bk').onclick=renderHome;
+  $$('[data-opt]').forEach(function(g){var name=g.dataset.opt,max=Number(g.dataset.max||0);
+    $$('label',g).forEach(function(l){l.onclick=function(){var v=l.dataset.v;
+      if(max){var a=D[name],i=a.indexOf(v);if(i>=0)a.splice(i,1);else{if(a.length>=max){toast('최대 '+max+'개까지 선택할 수 있습니다.');return;}a.push(v);}}
+      else D[name]=D[name]===v?'':v;
+      save();if(name==='trend')renderRound();else{$$('label',g).forEach(function(x){x.classList.toggle('on',max?D[name].indexOf(x.dataset.v)>=0:D[name]===x.dataset.v);});check();}};});});
+  $$('[data-sc]').forEach(function(i){i.oninput=function(){D.score[i.dataset.sc]=i.value;save();};});
+  $$('textarea[data-a]').forEach(function(t){t.oninput=function(){D.ans[t.dataset.a]=t.value;save();check();};});
+  $('#sum').oninput=function(e){D.summary=e.target.value;save();check();};
+  $('#agree').onchange=function(e){D.agree=e.target.checked;save();check();};
+  $$('[data-pu]').forEach(function(i){i.onchange=function(){var id=i.dataset.pu,fs=Array.prototype.slice.call(i.files).slice(0,3-phs(id).length);if(!fs.length)return;Promise.all(fs.map(resize)).then(function(srcs){D.photo[id]=phs(id).concat(srcs).slice(0,3);save();renderRound();}).catch(function(e){toast(e.message);});};});
+  $$('[data-px]').forEach(function(b){b.onclick=function(){var p=b.dataset.px.split('|'),a=phs(p[0]);a.splice(Number(p[1]),1);D.photo[p[0]]=a;save();renderRound();};});
+  $$('[data-up]').forEach(function(i){i.onchange=function(){var f=i.files[0];if(!f)return;resize(f).then(function(src){D.img[i.dataset.up]=src;save();renderRound();}).catch(function(e){toast(e.message);});};});
+  $('#sb').onclick=function(){ask('제출 후에는 검수 결과가 나올 때까지 수정할 수 없습니다. 제출하시겠습니까?','제출',function(){
+    var ids=monthQs(r),out=JSON.parse(JSON.stringify(D));out.picks=ids;Object.keys(out.ans).forEach(function(k){if(ids.indexOf(k)<0)delete out.ans[k];});
+    rpc('submitMonthly',{roundId:r.id,data:out}).then(function(){try{localStorage.removeItem(key());}catch(e){}toast('제출이 완료되었습니다.');return loadHome();}).catch(function(e){toast(e.message);});});};
+  check();window.scrollTo(0,y);
+}
+function check(){
+  var D=S.draft,r=round(),min=S.settings.minChars;
+  var common=D.tags.length>0&&!!D.rate&&D.help.length>0&&!!D.trend;
+  monthQs(r).forEach(function(id){var n=(D.ans[id]||'').trim().length,c=$('[data-c="'+id+'"]');if(c)c.innerHTML='<span class="'+(n>=min?'ok':'no')+'">'+n+'자</span> / 최소 '+min+'자';});
+  var cardOk=CARDS.map(function(c){return c.st.every(function(k){return (D.ans[qOf(r,k)]||'').trim().length>=min;})&&phs(c.k).length>0;});
+  CARDS.forEach(function(c){var e=$('[data-preq="'+c.k+'"]');if(e)e.textContent=phs(c.k).length?'':'필수';});
+  var tp=totalPh(),phOk=tp>=3,pc=$('#phc');if(pc)pc.innerHTML='학습 기록 사진 <b style="color:'+(phOk?'var(--green)':'var(--red)')+'">'+tp+'장</b> / 최소 3장';
+  UPS.forEach(function(u){var e=$('[data-req="'+u.k+'"]');if(e)e.textContent=u.req&&!D.img[u.k]?'필수':'';});
+  var fin=!!D.img.u1&&!!D.summary.trim()&&!!D.show&&D.agree&&phOk;
+  var parts=[common].concat(cardOk).concat([fin]);
+  $('#bc').innerHTML='작성 완료 <em>'+parts.filter(Boolean).length+'</em> / 5';
+  $('#bs').innerHTML=parts.map(function(p){return '<i class="'+(p?'on':'')+'"></i>';}).join('');
+  $('#sb').disabled=parts.indexOf(false)>=0;
+}
+(function(){TOKEN=null;if(TOKEN)loadHome().catch(renderLogin);else renderLogin();})();
+</script>
+</body>
+</html>
