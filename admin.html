@@ -226,7 +226,7 @@ details.raw{margin-top:14px}details.raw summary{cursor:pointer;font-weight:700;f
 .tip:hover{background:var(--o);color:#fff}
 .tip:hover:after{content:attr(data-tip);position:absolute;left:50%;top:24px;transform:translateX(-50%);width:260px;background:rgba(15,23,42,.94);color:#fff;font-size:13px;font-weight:500;line-height:1.55;padding:10px 12px;border-radius:12px;z-index:200;white-space:normal;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 th .tip:hover:after{left:0;transform:none}
-@media(max-width:1100px){.nt small{display:none}.hb2{grid-template-columns:1fr}}.kpi{overflow:visible!important}.kpi .tip:hover:after{left:auto;right:-10px;transform:none}.auto{grid-template-columns:repeat(3,1fr)!important}.homeb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:rgba(15,23,42,.06);color:var(--ink);font:700 13.5px Pretendard,sans-serif;text-decoration:none;margin-left:14px;white-space:nowrap}.homeb:hover{background:var(--ol);color:var(--o)}a.brandl{text-decoration:none;color:inherit}</style>
+@media(max-width:1100px){.nt small{display:none}.hb2{grid-template-columns:1fr}}.kpi{overflow:visible!important}.kpi .tip:hover:after{left:auto;right:-10px;transform:none}.auto{grid-template-columns:repeat(3,1fr)!important}.homeb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:rgba(15,23,42,.06);color:var(--ink);font:700 13.5px Pretendard,sans-serif;text-decoration:none;margin-left:14px;white-space:nowrap}.homeb:hover{background:var(--ol);color:var(--o)}a.brandl{text-decoration:none;color:inherit}.rsub{display:flex;gap:8px;margin:0 0 18px}.rsub button{border:1px solid var(--line,#e5e7eb);background:#fff;border-radius:14px;padding:10px 16px;font:700 15px Pretendard,sans-serif;cursor:pointer;text-align:left;color:var(--ink)}.rsub button small{display:block;font-size:12px;font-weight:500;opacity:.6;margin-top:2px}.rsub button.on{background:var(--o);color:#fff;border-color:var(--o)}</style>
 </head>
 <body>
 <div class="top"><div class="in"><a class="brandl" href="index.html"><div class="brand">ETOOS<span>247</span><small>장학유지 통합 관리</small></div></a><a class="homeb" href="index.html">← 시연 홈</a>
@@ -259,7 +259,7 @@ r:['다음 달에는 국어 추가 지문을 줄이고 탐구2 개념 2회독을
 var TAGS=['개념 정리','기출 분석','N제 · 심화','실전 모의고사','취약 과목 보완','고난도 문항','실수 · 시간 관리','신규 · 개편 과목','학습 루틴','컨디션 · 멘탈','성적 유지','성적 정체 돌파'];
 var HELPS=['담임 상담','메디컬 멘토','과목 Q&A','실모데이','원내 모의고사','나만의 시간표','자습 환경'];
 var RATE=['50% 미만','50~70%','70~90%','90% 이상'],TREND=['상승','유지','하락','응시 없음'];
-var REJ=['해당 월 기록 아님','타인 자료','생성형 AI 문장','사진 식별 불가','지난 제출 내용 복사','분량 · 구체성 부족'];
+var REJ=['해당 월 기록 아님','타인 자료','본인 기록 확인 불가','사진 식별 불가','지난 제출 내용 복사','분량 · 구체성 부족'];
 var SUM=['실수 원인을 기록하자 수학 마지막 3문항에 쓸 시간이 확보되었습니다.','개념 백지 복습 3주 만에 탐구2 첫 만점을 받았습니다.','시간표를 바꾸니 국어 지문 분석량이 주 14세트로 늘었습니다.','멘토 조언 한마디로 확통 정답률이 6문항 중 5문항이 되었습니다.','순공 10시간을 지키면서 영어가 1등급으로 올랐습니다.','실모 직후 30분 기록 습관이 다음 주 계획을 바꿨습니다.'];
 var MONTHS=[9,10,11],CUR=11;
 var STU=[],id=0;
@@ -302,9 +302,9 @@ var SUBST={NONE:['미제출','b-rej'],DRAFT:['작성 중','b-blue'],SUBMITTED:['
 var JUD={OK:['충족','b-ok'],FAIL:['미충족 1회','b-rej'],END:['누적 2회 · 해제','b-dark'],PENDING:['검수 진행 중','b-sub']};
 
 /* ============ 상태 / 권한 ============ */
-var ROLES=[{k:'hq',nm:'본사 기획팀',tabs:['dash','insight','roi','risk','review','judge','post','lib','report','consent','qs']},{k:'dir',nm:'지점 원장',tabs:['judge','dash','insight','roi','risk','review','lib','report']},{k:'mgr',nm:'지점 장학관리 담당',tabs:['review','dash','insight','weekly','risk','judge','post','lib','report','consent','qs']},{k:'tch',nm:'학생별 담당자',tabs:['weekly','risk','review']}];
+var ROLES=[{k:'hq',nm:'본사 기획팀',tabs:['dash','insight','roi','risk','review','judge','post','lib','report','consent','qs']},{k:'dir',nm:'지점 원장',tabs:['judge','dash','insight','roi','risk','review','lib','report']},{k:'mgr',nm:'지점 장학관리 담당',tabs:['review','dash','insight','risk','judge','post','lib','report','consent','qs']},{k:'tch',nm:'학생별 담당자',tabs:['risk','review']}];
 var TABN={dash:'전체 현황',insight:'학생 수기 분석',roi:'장학 효과 분석',weekly:'주간 점검',risk:'관리 필요 학생',review:'수기 검수',judge:'장학 유지 판정',post:'홍보 콘텐츠 만들기',lib:'우수 수기 모음',report:'월간 결과보고서',consent:'자료 활용 동의',qs:'수기 질문 관리'};
-var TDESC={dash:'지점별 제출 · 판정 한눈에',insight:'학생 글에서 고민 · 효과 찾기',roi:'장학금이 무엇을 남겼나',weekly:'매주 월요일 누락 확인',risk:'판정 전에 미리 챙길 학생',review:'제출된 수기 승인 · 반려',judge:'매월 유지 · 해제 결정',post:'블로그 · 인스타 글과 이미지',lib:'홍보에 쓸 수 있는 수기',report:'인쇄용 보고서 자동 작성',consent:'사진 · 이름 공개 범위',qs:'학생에게 낼 질문 편집'};
+var TDESC={dash:'지점별 제출 · 판정 한눈에',insight:'학생 글에서 고민 · 효과 찾기',roi:'장학금이 무엇을 남겼나',weekly:'매주 월요일 누락 확인',risk:'주간 누락 · 위험 학생 한 번에',review:'제출된 수기 승인 · 반려',judge:'매월 유지 · 해제 결정',post:'블로그 · 인스타 글과 이미지',lib:'홍보에 쓸 수 있는 수기',report:'인쇄용 보고서 자동 작성',consent:'사진 · 이름 공개 범위',qs:'학생에게 낼 질문 편집'};
 var U={role:'hq',branch:'전체',month:CUR,tab:'dash',sel:null,f:{st:'SUBMITTED',kw:'',stage:'',trend:'',star:false,cons:false},teacher:null};
 function $(s,r){return (r||document).querySelector(s);}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -322,7 +322,7 @@ function header(){
   $('#br').innerHTML=brs.map(function(b){return '<option'+(b===U.branch?' selected':'')+'>'+b+'</option>';}).join('');
   $('#mo').innerHTML=MONTHS.map(function(m){return '<option value="'+m+'"'+(m===U.month?' selected':'')+'>2026년 '+m+'월</option>';}).join('');
   var pend=scope().filter(function(s){return s.m[U.month].sub.status==='SUBMITTED';}).length;
-  var GRP=[['현황',['dash','insight','roi']],['운영',['weekly','risk','review','judge']],['마케팅',['post','lib']],['보고 · 관리',['report','consent','qs']]],rt=role().tabs;
+  var GRP=[['현황',['dash','insight','roi']],['운영',['risk','review','judge']],['마케팅',['post','lib']],['보고 · 관리',['report','consent','qs']]],rt=role().tabs;
   $('#nav').innerHTML=GRP.map(function(g){var its=g[1].filter(function(t){return rt.indexOf(t)>=0;});if(!its.length)return '';return '<div class="ng">'+g[0]+'</div>'+its.map(function(t){return '<button data-t="'+t+'" class="'+(t===U.tab?'on':'')+'"><span class="nt"><b>'+TABN[t]+'</b><small>'+TDESC[t]+'</small></span>'+(t==='review'&&pend?'<span class="n">'+pend+'</span>':'')+(t==='risk'&&riskN()?'<span class="n">'+riskN()+'</span>':'')+'</button>';}).join('');}).join('');
   $$('#nav button').forEach(function(b){b.onclick=function(){U.tab=b.dataset.t;U.sel=null;render();};});
 }
@@ -817,7 +817,7 @@ var HELP={
  insight:['학생들이 직접 쓴 수기 글을 분석해 "무엇이 어려운지, 무엇이 효과 있었는지"를 보여줍니다.','월초 검수가 끝난 뒤, 상담 주제 · 특강 · 홍보 소재를 정할 때','막대나 표를 누르면 해당 학생이 쓴 원문이 열립니다. 위 버튼으로 성적 상승 학생만 따로 볼 수 있습니다.'],
  roi:['장학금을 쓴 만큼 무엇을 얻었는지(유지율 · 성적 · 소개 입학 · 합격)를 숫자로 봅니다.','분기 · 연말, 다음 해 장학 기준을 정할 때','장학 등급(프리 · 스페셜 · 골드)별로 비교하고, 각 숫자 옆 계산식을 확인하세요.'],
  weekly:['담당 학생의 앱 입력(시간표 · 출결)과 수기 작성 상태를 확인합니다.','매주 월요일','누락된 학생은 자동 체크되어 있으니, 버튼 한 번으로 안내 문자를 보내면 됩니다.'],
- risk:['장학 조건을 못 지킬 가능성이 높은 학생을 판정 전에 미리 알려줍니다.','매주 · 월말 마감 전','"위험" 학생부터 연락하세요. 오른쪽 "권장 조치"를 참고하면 됩니다.'],
+ risk:['조건을 못 지킬 가능성이 있는 학생과 이번 주 앱 입력 · 수기 작성이 빠진 학생을 한 곳에서 챙깁니다.','매주 월요일(누락 점검) · 월말 마감 전(위험 학생)','[위험 학생]에서는 "위험" 학생부터 연락하고, [이번 주 누락 점검]에서는 자동 체크된 학생에게 버튼 한 번으로 안내 문자를 보내세요.'],
  review:['학생이 제출한 월간 수기를 읽고 승인하거나 반려합니다.','매월 1~3일','왼쪽에서 학생을 고르고, 위 자동 점검 수치(지난달 글과 유사도 · 사진 · 작성 시간)를 참고해 승인 또는 반려하세요. 반려 시 학생에게 자동 안내됩니다.'],
  judge:['앱 사용과 수기 승인 결과로 이번 달 장학 유지 여부를 자동 계산합니다.','매월 5일 (원장 확정)','담당자는 결과를 확인하고, 원장이 "확정"을 누르면 학생 · 보호자 안내 문자가 만들어집니다.'],
  post:['승인된 수기로 블로그 · 인스타 · 홈페이지 게시물을 이미지와 함께 자동으로 만듭니다.','매월 둘째 주 홍보 게시 전','수기를 고르고 [복사] · [저장]만 누르면 됩니다. 이름 · 사진 공개 범위는 자동 적용됩니다.'],
@@ -858,10 +858,13 @@ function helpPost(t){var h2=$('#app h2');if(!h2&&t==='report'&&!$('#app .helpbox
   $$('[data-hx]').forEach(function(b){b.onclick=function(){var k=b.dataset.hx,box=b.closest('.helpbox'),c=box.classList.toggle('cl');try{sessionStorage.setItem('hp_'+k,c?'1':'0');}catch(e){}b.textContent=c?'도움말 보기':'접기';};});
   addTips();
   if(!$('#gls')){var rl=$('#role').parentNode;rl.insertAdjacentHTML('afterbegin','<button class="btn sm" id="gls" style="margin-right:6px">용어 사전</button>');$('#gls').onclick=glossary;}}
+function vCare(){var s=U.rsub||'risk',body=s==='weekly'?vWeekly():vRisk();
+ var bar='<div class="rsub"><button data-rs="risk" class="'+(s==='risk'?'on':'')+'">위험 학생 <small>판정 전 미리 챙기기</small></button><button data-rs="weekly" class="'+(s==='weekly'?'on':'')+'">이번 주 누락 점검 <small>매주 월요일 · 안내 발송</small></button></div>';
+ return body.replace(/(<h2>)[^<]*(<\/h2>)/,'$1관리 필요 학생$2').replace(/(<\/h2>(?:\s*<p class="sub">[\s\S]*?<\/p>)?)/,'$1'+bar);}
 /* ============ 렌더 ============ */
-function render(){header();var t=U.tab,v={dash:vDash,review:vReview,judge:vJudge,weekly:vWeekly,lib:vLib,qs:vQs,post:vPost,report:vReport,risk:vRisk,roi:vRoi,consent:vConsent,insight:vInsight}[t]();$('#app').innerHTML=v;
-  if(t==='post')bindPost();if(t==='insight')bindInsight();setTimeout(function(){drillBind(t);helpPost(t);},0);if(t==='risk')bindRisk();if(t==='consent')bindConsent();if(t==='dash')addSpark();if(t==='report')bindReport();
-  if(t==='review')bindReview();if(t==='judge')bindJudge();if(t==='weekly')bindWeekly();if(t==='lib')bindLib();
+function render(){header();if(U.tab==='weekly'){U.tab='risk';U.rsub='weekly';}var t=U.tab,v={dash:vDash,review:vReview,judge:vJudge,weekly:vWeekly,lib:vLib,qs:vQs,post:vPost,report:vReport,risk:vCare,roi:vRoi,consent:vConsent,insight:vInsight}[t]();$('#app').innerHTML=v;
+  if(t==='post')bindPost();if(t==='insight')bindInsight();setTimeout(function(){drillBind(t);helpPost(t);},0);if(t==='risk'){$$('[data-rs]').forEach(function(b){b.onclick=function(){U.rsub=b.dataset.rs;render();};});if(U.rsub==='weekly')bindWeekly();else bindRisk();}if(t==='consent')bindConsent();if(t==='dash')addSpark();if(t==='report')bindReport();
+  if(t==='review')bindReview();if(t==='judge')bindJudge();if(t==='lib')bindLib();
   if($('#csv'))$('#csv').onclick=function(){toast('본사 보고 CSV 내려받기');};if($('#addq'))$('#addq').onclick=function(){toast('질문 시트에 단계 · 카테고리 · 적용 월 지정 후 등록');};}
 (function(){var id=null;try{id=sessionStorage.getItem('adm_id');}catch(e){}var a=id&&ACC[id];if(a){ME={id:id,nm:a[0]};U.role=a[1];U.branch=a[2];U.tab=role().tabs[0];U.teacher=a[1]==='tch'?TEACH[a[2]][0]:null;render();}else login();})();
 </script>
