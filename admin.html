@@ -653,19 +653,19 @@ function man(v){return v>=10000?(Math.round(v/1000)/10)+'억':v.toLocaleString()
 function riskSig(s){var mo=U.month,x=s.m[mo],r=[];if(x.app.weeks<3)r.push(['시간표 '+x.app.weeks+'주','시간표']);if(x.app.miss>2)r.push(['출결 누락 '+x.app.miss+'회','출결']);
   if(x.sub.status==='NONE')r.push(['수기 미제출','수기']);if(x.sub.status==='DRAFT')r.push(['수기 작성 중 · 미제출','수기']);if(x.sub.status==='REJECTED')r.push(['반려 후 재제출 대기','수기']);
   if(x.sub.trend==='하락')r.push(['성적 하락','성적']);if(x.sub.rate==='50% 미만')r.push(['실천율 50% 미만','실천']);if(!x.app.diag||!x.app.goal)r.push(['진단 · 목표대학 미입력','앱']);
-  var prev=MONTHS.filter(function(m){return m<mo&&monthFail(s,m);}).length;if(prev)r.push(['이전 미충족 '+prev+'회','이전 미충족']);return r;}
-function riskLv(s){var r=riskSig(s),n=r.length,prev=r.some(function(z){return z[1]==='이전 미충족';});if(judge(s,U.month)==='END'||MONTHS.filter(function(m){return m<U.month&&monthFail(s,m);}).length>=2)return 0;return n>=3||(prev&&n>=2)?2:(n>=2||prev)?1:0;}
+  var prev=MONTHS.filter(function(m){return m<mo&&monthFail(s,m);}).length;if(prev)r.push(['장학 중단까지 1회 남음','중단 1회 전']);return r;}
+function riskLv(s){var r=riskSig(s),n=r.length,prev=r.some(function(z){return z[1]==='중단 1회 전';});if(judge(s,U.month)==='END'||MONTHS.filter(function(m){return m<U.month&&monthFail(s,m);}).length>=2)return 0;return n>=3||(prev&&n>=2)?2:(n>=2||prev)?1:0;}
 function riskN(){return scope().filter(function(s){return riskLv(s)===2;}).length;}
-function riskAct(r){var k=r.map(function(z){return z[1];});if(k.indexOf('이전 미충족')>=0)return '이번 달 미충족 시 해제 · 학생 · 보호자 상담 우선';if(k.indexOf('수기')>=0)return '마감 전 수기 작성 독려 (개별 연락)';if(k.indexOf('시간표')>=0||k.indexOf('출결')>=0)return '주간 점검 시 앱 입력 지도';if(k.indexOf('성적')>=0)return '담임 학습 상담 · 시간표 재설계';return '주간 점검 관찰';}
+function riskAct(r){var k=r.map(function(z){return z[1];});if(k.indexOf('중단 1회 전')>=0)return '이번 달 미충족 시 해제 · 학생 · 보호자 상담 우선';if(k.indexOf('수기')>=0)return '마감 전 수기 작성 독려 (개별 연락)';if(k.indexOf('시간표')>=0||k.indexOf('출결')>=0)return '주간 점검 시 앱 입력 지도';if(k.indexOf('성적')>=0)return '담임 학습 상담 · 시간표 재설계';return '주간 점검 관찰';}
 var RK={lv:'all'};
 function vRisk(){var L=scope().map(function(s){return {s:s,r:riskSig(s),lv:riskLv(s)};}).filter(function(o){return o.lv>0;});
   var hi=L.filter(function(o){return o.lv===2;}),mid=L.filter(function(o){return o.lv===1;});
   var show=RK.lv==='hi'?hi:RK.lv==='mid'?mid:L;show.sort(function(a,b){return b.lv-a.lv||b.r.length-a.r.length;});
   var cnt={};L.forEach(function(o){o.r.forEach(function(z){cnt[z[1]]=(cnt[z[1]]||0)+1;});});
-  var h='<h2>관리 필요 학생</h2><p class="sub">미충족 판정이 나오기 <b>전에</b> 개입할 학생을 자동으로 골라냅니다. 신호 2개 이상이면 주의, 3개 이상이거나 이전 미충족이 있으면 위험입니다. 이미 해제된 학생은 제외합니다.</p>';
+  var h='<h2>관리 필요 학생</h2><p class="sub">미충족 판정이 나오기 <b>전에</b> 개입할 학생을 자동으로 골라냅니다. 신호 2개 이상이면 주의, 3개 이상이거나 장학 중단까지 1회 남은 학생은 위험입니다. 이미 해제된 학생은 제외합니다.</p>';
   h+='<div class="kpis" style="grid-template-columns:repeat(4,1fr)"><div class="kpi warn"><span>위험</span><b>'+hi.length+'</b><small>명 · 이번 주 개입</small></div><div class="kpi"><span>주의</span><b>'+mid.length+'</b><small>명 · 관찰</small></div><div class="kpi"><span>대상 학생</span><b>'+scope().length+'</b><small>명</small></div><div class="kpi"><span>가장 많은 신호</span><b style="font-size:26px!important">'+(Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0]||'-')+'</b><small>'+(cnt[Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0]]||0)+'명</small></div></div>';
   h+='<div class="filters">'+[['all','전체 '+L.length],['hi','위험 '+hi.length],['mid','주의 '+mid.length]].map(function(z){return '<button class="chip'+(RK.lv===z[0]?' on':'')+'" data-rk="'+z[0]+'">'+z[1]+'</button>';}).join('')+'<span style="margin-left:auto"></span><button class="btn primary" id="rksend">위험 학생 담당자에게 알림</button></div>';
-  h+='<div class="card" style="padding:8px"><table><tr><th>등급</th><th>학생</th><th>지점 · 담당</th><th>감지된 신호</th><th>권장 조치</th><th class="c">누적</th></tr>'+show.map(function(o){var s=o.s;return '<tr><td>'+(o.lv===2?'<span class="badge b-rej">위험</span>':'<span class="badge b-sub">주의</span>')+'</td><td><b class="stu" data-stu="'+s.id+'">'+esc(s.name)+'</b></td><td style="color:var(--mute);font-size:14px">'+s.branch+' · '+s.teacher+'</td><td>'+o.r.map(function(z){return '<span class="pill no" style="margin:2px 4px 2px 0;display:inline-block">'+z[0]+'</span>';}).join('')+'</td><td style="font-size:14px">'+riskAct(o.r)+'</td><td class="c"><b>'+cum(s,U.month)+'회</b></td></tr>';}).join('')+'</table></div><p class="legend">학생 이름을 누르면 월별 이력(타임라인)이 열립니다 · 신호 기준: 시간표 3주 미만, 출결 누락 3회 이상, 수기 미제출 · 작성 중 · 반려, 성적 하락, 실천율 50% 미만, 진단 · 목표대학 미입력, 이전 미충족</p>';
+  h+='<div class="card" style="padding:8px"><table><tr><th>등급</th><th>학생</th><th>지점 · 담당</th><th>감지된 신호</th><th>권장 조치</th><th class="c">누적</th></tr>'+show.map(function(o){var s=o.s;return '<tr><td>'+(o.lv===2?'<span class="badge b-rej">위험</span>':'<span class="badge b-sub">주의</span>')+'</td><td><b class="stu" data-stu="'+s.id+'">'+esc(s.name)+'</b></td><td style="color:var(--mute);font-size:14px">'+s.branch+' · '+s.teacher+'</td><td>'+o.r.map(function(z){return '<span class="pill no" style="margin:2px 4px 2px 0;display:inline-block">'+z[0]+'</span>';}).join('')+'</td><td style="font-size:14px">'+riskAct(o.r)+'</td><td class="c"><b>'+cum(s,U.month)+'회</b></td></tr>';}).join('')+'</table></div><p class="legend">학생 이름을 누르면 월별 이력(타임라인)이 열립니다 · 신호 기준: 시간표 3주 미만, 출결 누락 3회 이상, 수기 미제출 · 작성 중 · 반려, 성적 하락, 실천율 50% 미만, 진단 · 목표대학 미입력, 장학 중단까지 1회 남음(이전 달 미충족 1회)</p>';
   return h;}
 function bindRisk(){$$('[data-rk]').forEach(function(b){b.onclick=function(){RK.lv=b.dataset.rk;render();};});if($('#rksend'))$('#rksend').onclick=function(){toast('위험 학생 '+riskN()+'명 · 담당자에게 개입 요청 알림 발송');};}
 
@@ -847,6 +847,7 @@ var GLOSS={
  '6단계':'진단 → 설계 → 학습 → 피드백 → 성장 확인 → 재설계. 학생은 매월 6개 질문으로 한 달을 돌아봅니다.',
  '위험':'조건 미달 신호가 3개 이상이거나 이미 미달이 1회 있는 학생.',
  '주의':'조건 미달 신호가 2개이거나 이미 미달이 1회 있는 학생.',
+ '장학 중단까지 1회 남음':'이전 달에 이미 조건 미달 1회가 쌓인 학생. 이번 달에 한 번 더 미달이면 다음 달부터 장학이 중단됩니다.',
  '%p':'퍼센트포인트. 50%에서 55%가 되면 +5%p.',
  'ROI':'투자 대비 효과. 여기서는 장학금 대비 얻은 성과.'};
 function helpBox(t){var h=HELP[t];if(!h)return '';var closed=false;try{closed=sessionStorage.getItem('hp_'+t)==='1';}catch(e){}
