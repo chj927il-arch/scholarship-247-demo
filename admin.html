@@ -403,9 +403,9 @@ function bindReview(){
   $$('[data-s]').forEach(function(b){b.onclick=function(){U.sel=b.dataset.s;render();};});
   var s=STU.filter(function(x){return x.id===U.sel;})[0];if(!s)return;var x=s.m[U.month].sub;
   var next=function(msg){toast(msg);U.sel=null;render();};
-  if($('#ap'))$('#ap').onclick=function(){x.status='APPROVED';next(s.name+' 승인 완료 · 학생 알림 발송');};
+  if($('#ap'))$('#ap').onclick=function(){x.status='APPROVED';next(s.name+' 승인 완료 · 학생 안내 대상 등록');};
   if($('#apst'))$('#apst').onclick=function(){x.status='APPROVED';x.star=true;next(s.name+' 승인 + 우수 수기 추천');};
-  if($('#rej'))$('#rej').onclick=function(){var r=$$('.rjc').filter(function(c){return c.checked;}).map(function(c){return c.value;});if(!r.length){toast('반려 사유를 1개 이상 선택하세요.');return;}x.status='REJECTED';x.reason=r;var m=$('#rjm').value;if(m)x.reason.push(m);x.redo=4;next('반려 처리 · 재제출 기한 '+(U.month%12+1)+'월 4일 · 학생 · 담당자 알림 발송');};
+  if($('#rej'))$('#rej').onclick=function(){var r=$$('.rjc').filter(function(c){return c.checked;}).map(function(c){return c.value;});if(!r.length){toast('반려 사유를 1개 이상 선택하세요.');return;}x.status='REJECTED';x.reason=r;var m=$('#rjm').value;if(m)x.reason.push(m);x.redo=4;next('반려 처리 · 재제출 기한 '+(U.month%12+1)+'월 4일 · 지점에서 학생 안내(문자 · 전화)');};
   if($('#star'))$('#star').onclick=function(){x.star=!x.star;render();};
   if($('#sheet'))$('#sheet').onclick=function(){sheet(s,U.month);};
 }
@@ -437,8 +437,8 @@ function smsList(){var mo=U.month,L=scope().filter(function(s){var j=judge(s,mo)
       :'[이투스247 '+s.branch+'점] '+s.name+' 학생의 '+mo+'월 장학유지 조건 중 \''+why.join(', ')+'\' 항목이 충족되지 않아 미충족 1회로 산정되었습니다. 누적 2회 시 익월부터 장학이 중단되니 '+(mo%12+1)+'월에는 기한 내 제출을 부탁드립니다.';
     return '<div style="font-size:12px;font-weight:700;margin:10px 0 4px">'+esc(s.name)+' · 학생 · 보호자 <span class="badge '+JUD[j][1]+'">'+JUD[j][0]+'</span></div><div class="sms">'+esc(t)+'</div>';}).join('')||'<p class="cs">통보 대상이 없습니다.</p>';}
 function bindJudge(){
-  if($('#msg'))$('#msg').onclick=function(){var m=document.createElement('div');m.className='mask';m.innerHTML='<div class="modal"><h3>'+U.branch+'점 '+U.month+'월 통보 문자 미리보기</h3><p class="cs">운영안 문자 예시 기준 자동 생성 · 원장 확정 후 일괄 발송</p>'+smsList()+'<div class="acts"><button class="btn" data-x>닫기</button></div></div>';document.body.appendChild(m);m.querySelector('[data-x]').onclick=function(){m.remove();};};
-  if($('#cf')&&!$('#cf').disabled)$('#cf').onclick=function(){CONF[U.branch+'_'+U.month]=true;toast(U.branch+'점 '+U.month+'월 판정 확정 · 통보 문자 발송 · 7일 본사 보고 자동 반영');render();};
+  if($('#msg'))$('#msg').onclick=function(){var m=document.createElement('div');m.className='mask';m.innerHTML='<div class="modal"><h3>'+U.branch+'점 '+U.month+'월 통보 문자 미리보기</h3><p class="cs">운영안 문자 예시 기준 자동 생성 · 원장 확정 후 지점에서 문자 · 유선전화로 안내</p>'+smsList()+'<div class="acts"><button class="btn" data-x>닫기</button></div></div>';document.body.appendChild(m);m.querySelector('[data-x]').onclick=function(){m.remove();};};
+  if($('#cf')&&!$('#cf').disabled)$('#cf').onclick=function(){CONF[U.branch+'_'+U.month]=true;toast(U.branch+'점 '+U.month+'월 판정 확정 · 통보 문구 생성(지점에서 문자 · 전화 안내) · 7일 본사 보고 자동 반영');render();};
 }
 
 /* ============ 4. 주간 점검 ============ */
@@ -452,12 +452,12 @@ function vWeekly(){
   L.forEach(function(s){var x=s.m[mo],r=[];if(x.app.weeks<3)r.push('시간표 등록');if(x.app.miss>2)r.push('출결 태그');if(x.sub.status==='NONE')r.push('수기 미작성');if(x.sub.status==='DRAFT')r.push('수기 마무리');if(x.sub.status==='REJECTED')r.push('수기 재제출');
     var wk=[0,1,2,3].map(function(i){return '<span style="display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 1px;background:'+(i<x.app.weeks?'var(--o)':'var(--hair)')+'"></span>';}).join('');
     h+='<tr><td><input type="checkbox" class="wk" value="'+s.id+'"'+(r.length?' checked':'')+'></td><td><b class="stu" data-stu="'+s.id+'">'+esc(s.name)+'</b></td><td style="font-size:12px;color:var(--mute)">'+s.teacher+'</td><td class="c">'+wk+'</td><td class="c '+(x.app.miss>2?'x':'')+'">'+x.app.miss+'회</td><td class="c"><span class="badge '+SUBST[x.sub.status][1]+'">'+SUBST[x.sub.status][0]+'</span></td><td>'+(r.length?r.map(function(t){return '<span class="pill no">'+t+'</span>';}).join(''):'<span class="v" style="font-size:12px">이상 없음</span>')+'</td></tr>';});
-  h+='</table></div><div class="acts"><button class="btn primary" id="send">선택 학생에게 앱 알림 · 문자 안내</button></div><p class="legend">안내 문구는 사유별 템플릿으로 자동 작성 (예: "OO 학생, 이번 주 나만의 시간표가 아직 등록되지 않았어요. 일요일까지 등록해 주세요.")</p>';
+  h+='</table></div><div class="acts"><button class="btn primary" id="send">선택 학생 안내 문구 만들기 (문자 · 전화용)</button></div><p class="legend">안내 문구는 사유별 템플릿으로 자동 작성 (예: "OO 학생, 이번 주 나만의 시간표가 아직 등록되지 않았어요. 일요일까지 등록해 주세요.")</p>';
   return h;
 }
 function bindWeekly(){if($('#tc'))$('#tc').onchange=function(e){U.teacher=e.target.value;render();};
   if($('#all'))$('#all').onchange=function(e){$$('.wk').forEach(function(c){c.checked=e.target.checked;});};
-  if($('#send'))$('#send').onclick=function(){var n=$$('.wk').filter(function(c){return c.checked;}).length;toast(n+'명에게 사유별 안내 발송 완료');};}
+  if($('#send'))$('#send').onclick=function(){var n=$$('.wk').filter(function(c){return c.checked;}).length;toast(n+'명 안내 문구 생성 · 지점에서 문자 · 전화로 안내하세요');};}
 
 /* ============ 5. 마케팅 라이브러리 ============ */
 function vLib(){
@@ -664,10 +664,10 @@ function vRisk(){var L=scope().map(function(s){return {s:s,r:riskSig(s),lv:riskL
   var cnt={};L.forEach(function(o){o.r.forEach(function(z){cnt[z[1]]=(cnt[z[1]]||0)+1;});});
   var h='<h2>관리 필요 학생</h2><p class="sub">미충족 판정이 나오기 <b>전에</b> 개입할 학생을 자동으로 골라냅니다. 신호 2개 이상이면 주의, 3개 이상이거나 장학 중단까지 1회 남은 학생은 위험입니다. 이전 미달 1회에 이번 달도 현재 미달 상태(누적 2회)면 <b>이번 달 중단 대상</b>으로 따로 표시합니다. 이미 해제가 확정된 학생은 제외합니다.</p>';
   h+='<div class="kpis" style="grid-template-columns:repeat(5,1fr)"><div class="kpi warn"><span>이번 달 중단 대상</span><b>'+ed.length+'</b><small>명 · 즉시 보완 확인</small></div><div class="kpi warn"><span>위험</span><b>'+hi.length+'</b><small>명 · 이번 주 개입</small></div><div class="kpi"><span>주의</span><b>'+mid.length+'</b><small>명 · 관찰</small></div><div class="kpi"><span>대상 학생</span><b>'+scope().length+'</b><small>명</small></div><div class="kpi"><span>가장 많은 신호</span><b style="font-size:26px!important">'+(Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0]||'-')+'</b><small>'+(cnt[Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0]]||0)+'명</small></div></div>';
-  h+='<div class="filters">'+[['all','전체 '+L.length],['ed','중단 대상 '+ed.length],['hi','위험 '+hi.length],['mid','주의 '+mid.length]].map(function(z){return '<button class="chip'+(RK.lv===z[0]?' on':'')+'" data-rk="'+z[0]+'">'+z[1]+'</button>';}).join('')+'<span style="margin-left:auto"></span><button class="btn primary" id="rksend">위험 학생 담당자에게 알림</button></div>';
+  h+='<div class="filters">'+[['all','전체 '+L.length],['ed','중단 대상 '+ed.length],['hi','위험 '+hi.length],['mid','주의 '+mid.length]].map(function(z){return '<button class="chip'+(RK.lv===z[0]?' on':'')+'" data-rk="'+z[0]+'">'+z[1]+'</button>';}).join('')+'<span style="margin-left:auto"></span><button class="btn primary" id="rksend">위험 학생 담당자 확인 요청</button></div>';
   h+='<div class="card" style="padding:8px"><table><tr><th>등급</th><th>학생</th><th>지점 · 담당</th><th>감지된 신호</th><th>권장 조치</th><th class="c">누적</th></tr>'+show.map(function(o){var s=o.s;return '<tr><td>'+(o.lv===3?'<span class="badge b-dark">이번 달 중단 대상</span>':o.lv===2?'<span class="badge b-rej">위험</span>':'<span class="badge b-sub">주의</span>')+'</td><td><b class="stu" data-stu="'+s.id+'">'+esc(s.name)+'</b></td><td style="color:var(--mute);font-size:14px">'+s.branch+' · '+s.teacher+'</td><td>'+o.r.map(function(z){return '<span class="pill no" style="margin:2px 4px 2px 0;display:inline-block">'+z[0]+'</span>';}).join('')+'</td><td style="font-size:14px">'+(o.lv===3?'<b>이번 달 미달이 확정되면 다음 달부터 장학 중단</b> · 재제출 · 보완 가능 여부 즉시 확인, 학생 · 보호자 사전 안내':riskAct(o.r))+'</td><td class="c"><b>'+cum(s,U.month)+'회</b>'+(o.lv===3?'<div style="font-size:12px;color:var(--mute)">이번 달 포함</div>':'')+'</td></tr>';}).join('')+'</table></div><p class="legend">학생 이름을 누르면 월별 이력(타임라인)이 열립니다 · 신호 기준: 시간표 3주 미만, 출결 누락 3회 이상, 수기 미제출 · 작성 중 · 반려, 성적 하락, 실천율 50% 미만, 진단 · 목표대학 미입력, 장학 중단까지 1회 남음(이전 달 미충족 1회)</p>';
   return h;}
-function bindRisk(){$$('[data-rk]').forEach(function(b){b.onclick=function(){RK.lv=b.dataset.rk;render();};});if($('#rksend'))$('#rksend').onclick=function(){toast('위험 학생 '+riskN()+'명 · 담당자에게 개입 요청 알림 발송');};}
+function bindRisk(){$$('[data-rk]').forEach(function(b){b.onclick=function(){RK.lv=b.dataset.rk;render();};});if($('#rksend'))$('#rksend').onclick=function(){toast('위험 학생 '+riskN()+'명 · 담당자 확인 목록에 등록');};}
 
 /* ---- 학생 상세 타임라인 ---- */
 function openStudent(id){var s=STU.filter(function(x){return x.id===id;})[0];if(!s)return;var c=s.consent;
@@ -700,11 +700,11 @@ function vConsent(){var L=scope();var f=CS.f,show=L.filter(function(s){var st=cS
   h+='<div class="filters">'+[['all','전체'],['exp','만료 · 임박'],['wd','철회'],['face','얼굴 비공개'],['name','익명']].map(function(z){return '<button class="chip'+(f===z[0]?' on':'')+'" data-cf="'+z[0]+'">'+z[1]+'</button>';}).join('')+'</div>';
   var can=U.role==='hq'||U.role==='mgr';
   h+='<div class="card" style="padding:8px"><table><tr><th>학생</th><th>지점</th><th>동의일</th><th>만료일</th><th class="c">이름 표기</th><th class="c">얼굴</th><th class="c">성적</th><th class="c">출신고교</th><th class="c">활용 건수</th><th class="c">상태</th><th class="c">처리</th></tr>'+show.map(function(s){var cc=s.consent,st=cStat(s),yn=function(v){return v?'<span class="v">동의</span>':'<span class="x">부동의</span>';};
-    return '<tr><td><b class="stu" data-stu="'+s.id+'">'+esc(s.name)+'</b></td><td style="color:var(--mute);font-size:14px">'+s.branch+'</td><td>'+ymd(cc.date)+'</td><td>'+ymd(cc.exp)+'</td><td class="c">'+cc.name+'</td><td class="c">'+yn(cc.face)+'</td><td class="c">'+yn(cc.score)+'</td><td class="c">'+yn(cc.school)+'</td><td class="c">'+useN(s)+'건</td><td class="c"><span class="badge '+st[1]+'">'+st[0]+'</span></td><td class="c">'+(can?(cc.withdrawn?'<button class="btn sm" data-wd="'+s.id+'">철회 취소</button>':st[0]==='만료 임박'?'<button class="btn sm" data-re="'+s.id+'">재동의 요청</button>':'<button class="btn sm red" data-wd="'+s.id+'">철회 처리</button>'):'-')+'</td></tr>';}).join('')+'</table></div><p class="legend">근거: 장학유지조건 서약 및 학습자료 활용 동의서 제3조 (보유 · 활용 기간 동의일로부터 3년 또는 철회 시까지, 철회 시 온라인 게시물 지체 없이 삭제 · 비공개)</p>';
+    return '<tr><td><b class="stu" data-stu="'+s.id+'">'+esc(s.name)+'</b></td><td style="color:var(--mute);font-size:14px">'+s.branch+'</td><td>'+ymd(cc.date)+'</td><td>'+ymd(cc.exp)+'</td><td class="c">'+cc.name+'</td><td class="c">'+yn(cc.face)+'</td><td class="c">'+yn(cc.score)+'</td><td class="c">'+yn(cc.school)+'</td><td class="c">'+useN(s)+'건</td><td class="c"><span class="badge '+st[1]+'">'+st[0]+'</span></td><td class="c">'+(can?(cc.withdrawn?'<button class="btn sm" data-wd="'+s.id+'">철회 취소</button>':st[0]==='만료 임박'?'<button class="btn sm" data-re="'+s.id+'">재동의 안내 문구</button>':'<button class="btn sm red" data-wd="'+s.id+'">철회 처리</button>'):'-')+'</td></tr>';}).join('')+'</table></div><p class="legend">근거: 장학유지조건 서약 및 학습자료 활용 동의서 제3조 (보유 · 활용 기간 동의일로부터 3년 또는 철회 시까지, 철회 시 온라인 게시물 지체 없이 삭제 · 비공개)</p>';
   return h;}
 function bindConsent(){$$('[data-cf]').forEach(function(b){b.onclick=function(){CS.f=b.dataset.cf;render();};});
   $$('[data-wd]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var s=STU.filter(function(x){return x.id===b.dataset.wd;})[0];s.consent.withdrawn=!s.consent.withdrawn;if(s.consent.withdrawn){var n=useN(s);toast(s.name+' 동의 철회 · 라이브러리 · 스튜디오에서 제외'+(n?' · 게시물 '+n+'건 삭제 요청 생성':''));}else toast(s.name+' 철회 취소');render();};});
-  $$('[data-re]').forEach(function(b){b.onclick=function(){toast('재동의 요청 알림 발송 (학생 · 보호자)');};});}
+  $$('[data-re]').forEach(function(b){b.onclick=function(){toast('재동의 요청 안내 문구 생성 (지점에서 학생 · 보호자에게 안내)');};});}
 
 /* ---- 장학 ROI ---- */
 var LY={};(function(){var r=(function(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646;};})(2025);BR.forEach(function(b){['프리패스','스페셜패스','골드패스'].forEach(function(p){var n=3+Math.floor(r()*5);var base=p==='프리패스'?.6:p==='스페셜패스'?.46:.36;LY[b+p]={n:n,pass:Math.round(n*(base+r()*.12)),cost:Math.round(n*TUI[b]*PRATE[p]*(8.2+r()*.8))};});});})();
@@ -816,8 +816,8 @@ var HELP={
  dash:['직영 4개 지점의 이번 달 장학 운영 상태를 한 화면에서 봅니다.','매월 7일 본사 보고 전, 수시로 현황 확인할 때','숫자 · 표 · 막대를 누르면 해당 학생 명단이 열리고, 학생 이름을 누르면 개인 이력이 나옵니다.'],
  insight:['학생들이 직접 쓴 수기 글을 분석해 "무엇이 어려운지, 무엇이 효과 있었는지"를 보여줍니다.','월초 검수가 끝난 뒤, 상담 주제 · 특강 · 홍보 소재를 정할 때','막대나 표를 누르면 해당 학생이 쓴 원문이 열립니다. 위 버튼으로 성적 상승 학생만 따로 볼 수 있습니다.'],
  roi:['장학금을 쓴 만큼 무엇을 얻었는지(유지율 · 성적 · 소개 입학 · 합격)를 숫자로 봅니다.','분기 · 연말, 다음 해 장학 기준을 정할 때','장학 등급(프리 · 스페셜 · 골드)별로 비교하고, 각 숫자 옆 계산식을 확인하세요.'],
- weekly:['담당 학생의 앱 입력(시간표 · 출결)과 수기 작성 상태를 확인합니다.','매주 월요일','누락된 학생은 자동 체크되어 있으니, 버튼 한 번으로 안내 문자를 보내면 됩니다.'],
- risk:['조건을 못 지킬 가능성이 있는 학생과 이번 주 앱 입력 · 수기 작성이 빠진 학생을 한 곳에서 챙깁니다.','매주 월요일(누락 점검) · 월말 마감 전(위험 학생)','[위험 학생]에서는 "위험" 학생부터 연락하고, [이번 주 누락 점검]에서는 자동 체크된 학생에게 버튼 한 번으로 안내 문자를 보내세요.'],
+ weekly:['담당 학생의 앱 입력(시간표 · 출결)과 수기 작성 상태를 확인합니다.','매주 월요일','누락된 학생은 자동 체크되어 있으니, 안내 문구를 확인해 문자 · 전화로 안내하면 됩니다.'],
+ risk:['조건을 못 지킬 가능성이 있는 학생과 이번 주 앱 입력 · 수기 작성이 빠진 학생을 한 곳에서 챙깁니다.','매주 월요일(누락 점검) · 월말 마감 전(위험 학생)','[위험 학생]에서는 "위험" 학생부터 연락하고, [이번 주 누락 점검]에서는 자동 체크된 학생에게 문자 · 전화로 안내하세요.'],
  review:['학생이 제출한 월간 수기를 읽고 승인하거나 반려합니다.','매월 1~3일','왼쪽에서 학생을 고르고, 위 자동 점검 수치(지난달 글과 유사도 · 사진 · 작성 시간)를 참고해 승인 또는 반려하세요. 반려 시 학생에게 자동 안내됩니다.'],
  judge:['앱 사용과 수기 승인 결과로 이번 달 장학 유지 여부를 자동 계산합니다.','매월 5일 (원장 확정)','담당자는 결과를 확인하고, 원장이 "확정"을 누르면 학생 · 보호자 안내 문자가 만들어집니다.'],
  post:['승인된 수기로 블로그 · 인스타 · 홈페이지 게시물을 이미지와 함께 자동으로 만듭니다.','매월 둘째 주 홍보 게시 전','수기를 고르고 [복사] · [저장]만 누르면 됩니다. 이름 · 사진 공개 범위는 자동 적용됩니다.'],
@@ -862,7 +862,7 @@ function helpPost(t){var h2=$('#app h2');if(!h2&&t==='report'&&!$('#app .helpbox
   addTips();
   if(!$('#gls')){var rl=$('#role').parentNode;rl.insertAdjacentHTML('afterbegin','<button class="btn sm" id="gls" style="margin-right:6px">용어 사전</button>');$('#gls').onclick=glossary;}}
 function vCare(){var s=U.rsub||'risk',body=s==='weekly'?vWeekly():vRisk();
- var bar='<div class="rsub"><button data-rs="risk" class="'+(s==='risk'?'on':'')+'">위험 학생 <small>판정 전 미리 챙기기</small></button><button data-rs="weekly" class="'+(s==='weekly'?'on':'')+'">이번 주 누락 점검 <small>매주 월요일 · 안내 발송</small></button></div>';
+ var bar='<div class="rsub"><button data-rs="risk" class="'+(s==='risk'?'on':'')+'">위험 학생 <small>판정 전 미리 챙기기</small></button><button data-rs="weekly" class="'+(s==='weekly'?'on':'')+'">이번 주 누락 점검 <small>매주 월요일 · 누락자 안내</small></button></div>';
  return body.replace(/(<h2>)[^<]*(<\/h2>)/,'$1관리 필요 학생$2').replace(/(<\/h2>(?:\s*<p class="sub">[\s\S]*?<\/p>)?)/,'$1'+bar);}
 
 /* ---- 자료 올리기 ---- */
