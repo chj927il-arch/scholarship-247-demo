@@ -489,10 +489,10 @@ function vQs(){
   return h;
 }
 
-var ADDQ=[];try{ADDQ=JSON.parse(sessionStorage.getItem('addq247')||'[]');}catch(e){}
-function addqSave(){try{sessionStorage.setItem('addq247',JSON.stringify(ADDQ));}catch(e){}}
+var ADDQ=[];try{ADDQ=JSON.parse(localStorage.getItem('addq247')||'[]');}catch(e){}
+function addqSave(){try{localStorage.setItem('addq247',JSON.stringify(ADDQ));}catch(e){}}
 function addqModal(){var stg=STG.map(function(g){return g[1];}),cards={'진단':'1. 목표와 계획','설계':'1. 목표와 계획','학습':'2. 학습과 피드백','피드백·코칭':'2. 학습과 피드백','피드백 · 코칭':'2. 학습과 피드백','성장 확인':'3. 결과와 다음 계획','재설계':'3. 결과와 다음 계획'};
- var m=document.createElement('div');m.className='mask';m.innerHTML='<div class="modal" style="max-width:640px"><h3 style="font-size:22px;margin:0 0 4px">시기별 질문 추가</h3><p class="cs" style="margin:0 0 14px">적용 월에는 이 질문이 같은 단계의 기본 질문보다 먼저 학생에게 나갑니다. 학생 화면에는 단계명이 보이지 않습니다.</p>'
+ var m=document.createElement('div');m.className='mask';m.innerHTML='<div class="modal" style="max-width:640px"><h3 style="font-size:22px;margin:0 0 4px">시기별 질문 추가</h3><p class="cs" style="margin:0 0 14px">적용 월에는 이 질문이 같은 단계의 기본 질문보다 먼저 학생에게 나갑니다. (시연: 11월을 고르면 같은 브라우저의 학생 화면 11월 수기에 바로 보입니다) 학생 화면에는 단계명이 보이지 않습니다.</p>'
  +'<div class="aq"><label>단계</label><select id="aq-s">'+stg.map(function(s){return '<option>'+s+'</option>';}).join('')+'</select><small id="aq-c"></small>'
  +'<label>적용 월</label><div class="aq-m">'+[3,4,5,6,7,8,9,10,11].map(function(x){return '<label><input type="checkbox" value="'+x+'">'+x+'월</label>';}).join('')+'</div>'
  +'<label>카테고리 (선택)</label><select id="aq-k"><option value="">선택 안 함</option><option>모평 분석</option><option>수능 직전</option><option>신규 · 개편 과목</option><option>컨디션 · 멘탈</option><option>학기 시작</option></select>'

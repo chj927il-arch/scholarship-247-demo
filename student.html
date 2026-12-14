@@ -266,6 +266,9 @@ var STAGES=[
 var QMAP={};STAGES.forEach(function(s){s.qs.forEach(function(q){q.st=s;QMAP[q.id]=q;});});
 // 담당자 추가 질문: 질문 시트에서 단계(stage) · 카테고리(cat) · 적용 월(months) 지정
 function addQs(list){(list||[]).forEach(function(q){if(QMAP[q.id])return;var s=STAGES.filter(function(x){return x.k===q.stage;})[0];if(!s)return;q.st=s;s.qs.push(q);QMAP[q.id]=q;});}
+/* 시연: 관리자 화면 [시기별 질문 추가]로 등록한 질문 반영 (같은 브라우저) */
+(function(){try{var L=JSON.parse(localStorage.getItem('addq247')||'[]'),nz=function(s){return String(s).replace(/\s/g,'');};
+ addQs(L.map(function(a,i){var s=STAGES.filter(function(x){return nz(x.nm)===nz(a.stg);})[0];return s?{id:'add'+i+'_'+nz(a.txt).length,q:a.txt.replace(/○월/g,'{M}월'),tip:a.cat?a.cat+' 관련 · 구체적인 과목 · 수치와 함께 작성':'구체적인 과목 · 수치와 함께 작성',stage:s.k,cat:a.cat,months:a.mo.split(',').map(function(m){return parseInt(m,10);})}:null;}).filter(Boolean));}catch(e){}})();
 var TAG_GROUPS=[
  ['학습 단계',['개념 정리','기출 분석','N제 · 심화','실전 모의고사']],
  ['보완',['취약 과목 보완','고난도 문항','실수 · 시간 관리','신규 · 개편 과목']],
