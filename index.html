@@ -136,7 +136,7 @@ ol.sc{background:var(--glass)!important;border-radius:24px!important;border:1px 
 .rb{flex:1;min-width:180px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}.rb b{display:block;font-size:14.5px}.rb small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.55}
 .rb.warn{border-color:#f5a3ae}.rb.dark{background:#0F172A;color:#fff;border-color:#0F172A}.rb.dark small{color:#cbd5e1}
 .ra{align-self:center;font-size:12px;font-weight:700;color:var(--mute);text-align:center;width:80px}.ra:after{content:'→';display:block;font-size:18px}
-@media(max-width:900px){.arch{grid-template-columns:1fr}.arch .arr{transform:rotate(90deg)}.tl{grid-template-columns:1fr 1fr}.ra{width:100%}}</style>
+@media(max-width:900px){.arch{grid-template-columns:1fr}.arch .arr{transform:rotate(90deg)}.tl{grid-template-columns:1fr 1fr}.ra{width:100%}}.easy{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;align-items:stretch;gap:0}.ez{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}.ez.on{border-color:var(--o);background:var(--ol)}.ez span{font-size:11.5px;font-weight:800;color:var(--o)}.ez>b{display:block;font-size:16px;margin:2px 0 4px}.ez small{font-size:13px;color:#33353a;line-height:1.6}.ezp,.ezq{align-self:center;text-align:center;font-size:22px;font-weight:800;color:var(--mute)}@media(max-width:900px){.easy{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <div class="top"><div class="in"><div class="brand">ETOOS<span>247</span><small>시스템 시연</small></div></div></div>
@@ -155,7 +155,8 @@ ol.sc{background:var(--glass)!important;border-radius:24px!important;border:1px 
 </div>
 
 <h2>시스템 구조 (어떻게 작동하나요)</h2>
-<p class="note" style="margin:-2px 0 12px">데이터가 들어오는 곳 → 모아서 계산하는 곳 → 화면 · 결과물, 3단계로 움직입니다. 실선은 시연판에서 동작, 점선은 실제 운영 때 연결이 필요한 부분입니다.</p>
+<div class="easy"><div class="ez"><span>창고</span><b>구글 시트 · 드라이브</b><small>회사 구글 계정 안에 모든 자료가 <b>저장</b>됩니다.<br>학생 글 · 앱 기록 · 명단 · 동의 · 판정 결과 · 사진</small></div><div class="ezp">+</div><div class="ez on"><span>관리 화면</span><b>이번에 만든 어드민</b><small>창고의 자료를 불러와 <b>계산하고 보여줍니다</b>.<br>승인 · 확정한 결과는 다시 창고에 저장됩니다.</small></div><div class="ezq">=</div><div class="ez"><span>효과</span><b>시트를 직접 열 필요 없음</b><small>담당자는 화면에서 누르기만 하면<br>판정 · 관리 학생 · 홍보 · 보고서가 자동으로 나옵니다.</small></div></div>
+<p class="note" style="margin:8px 0 12px">쉽게 말해 <b>구글 시트는 "창고", 어드민은 "창고 물건을 꺼내 쓰는 계산대"</b>입니다. 시트만 있으면 사람이 일일이 찾아 계산해야 하고, 어드민만 있으면 저장이 안 됩니다. 둘이 함께 움직입니다. 아래 그림의 실선은 시연판에서 동작, 점선은 실제 운영 때 연결이 필요한 부분입니다.</p>
 <div class="arch">
  <div class="col"><div class="ch">① 들어오는 데이터</div>
   <div class="nd"><b>학생 수기 제출폼</b><small>매월 · 학생 직접 입력<br>선택 항목 · 질문 6개 · 사진</small><i class="ok">시연 동작</i></div>
@@ -165,8 +166,8 @@ ol.sc{background:var(--glass)!important;border-radius:24px!important;border:1px 
  </div>
  <div class="arr">→</div>
  <div class="col"><div class="ch">② 모으고 계산하는 곳</div>
-  <div class="nd core"><b>통합 데이터 (구글 시트)</b><small>학생 고유번호(수강번호)로<br>모든 자료를 한 학생에 연결</small></div>
-  <div class="nd core"><b>자동 계산</b><small>· 월 충족 / 미달 판정<br>· 누적 횟수 · 장학 중단 예정<br>· 관리 필요 학생 신호 7종<br>· 제출률 · 승인률 · 키워드 집계<br>· 동의 범위에 맞춘 이름 가림</small></div>
+  <div class="nd core"><b>창고: 구글 시트 · 드라이브</b><small>회사 구글 계정에 원본 저장<br>학생 번호(수강번호)로 한 학생에 연결<br>사진은 드라이브 폴더</small></div>
+  <div class="nd core"><b>계산대: 어드민이 자동 계산</b><small>· 월 충족 / 미달 판정<br>· 누적 횟수 · 장학 중단 예정<br>· 관리 필요 학생 신호 7종<br>· 제출률 · 승인률 · 키워드 집계<br>· 동의 범위에 맞춘 이름 가림</small></div>
   <div class="nd"><b>사람이 결정하는 것</b><small>수기 승인 / 반려 (담당자)<br>판정 확정 (원장)</small></div>
  </div>
  <div class="arr">→</div>
