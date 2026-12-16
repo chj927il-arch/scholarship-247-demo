@@ -9,6 +9,8 @@
 <script>
 /* ───── 시연용 모의 서버 : Apps Script 배포 시 google.script.run 이 존재하므로 이 블록은 동작하지 않음 ───── */
 var BQ=(new URLSearchParams(location.search).get('b')||'daechi');var BMAP={daechi:['대치','박지훈'],bundang:['분당','정다은'],icheon:['이천(기숙)','오세진'],gwangju:['경기광주(기숙)','장민호']};var BINFO=BMAP[BQ]||BMAP.daechi;
+var ROSTER_DEF=[['대치','김하늘','010-1111-1234','프리패스','100','박지훈'],['대치','이준서','010-2222-5678','스페셜','50','이서연'],['분당','김하늘','010-3333-1234','골드','30','정다은'],['분당','최민준','010-4444-2468','스페셜','50','정다은'],['이천(기숙)','김하늘','010-5555-1234','프리패스','100','오세진'],['이천(기숙)','한서진','010-6666-1357','골드','30','윤태호'],['경기광주(기숙)','김하늘','010-7777-1234','스페셜','50','장민호'],['경기광주(기숙)','정우진','010-8888-9876','프리패스','100','홍성민']].map(function(r,i){return {no:'S'+(1001+i),branch:r[0],name:r[1],phone:r[2],pass:r[3],rate:r[4],teacher:r[5]};});
+function getRoster(){try{var r=JSON.parse(localStorage.getItem('roster247')||'null');if(r&&r.length)return r;}catch(e){}return ROSTER_DEF;}
 if(!window.google||!google.script){
   var MOCK={
     me:{name:'김하늘',branch:BINFO[0]+'점',pass:'프리패스',no:'1',teacher:BINFO[1]},
@@ -21,7 +23,7 @@ if(!window.google||!google.script){
   };
   window.google={script:{run:{withSuccessHandler:function(s){var o={};o.withFailureHandler=function(){return o;};
     o.rpc=function(a,t,p){setTimeout(function(){var r={};
-      if(a==='login'){MOCK.me.name=(p.name||'').trim()||'김하늘';r={token:'demo'};}
+      if(a==='login'){var nm=(p.name||'').replace(/\s/g,''),l4=String(p.last4||'').trim(),hit=getRoster().filter(function(x){return x.branch===BINFO[0]&&String(x.name).replace(/\s/g,'')===nm&&String(x.phone).replace(/\D/g,'').slice(-4)===l4;})[0];if(!hit){s({ok:false,error:'장학생 명단에 없는 학생입니다. 이름과 번호 뒷 4자리를 확인하거나 지점 담당자에게 문의해 주세요.'});return;}MOCK.me.name=hit.name;MOCK.me.pass=hit.pass||MOCK.me.pass;if(hit.teacher)MOCK.me.teacher=hit.teacher;r={token:'demo'};}
       else if(a==='home')r=MOCK;
       else if(a==='submitMonthly'){var x=MOCK.rounds.filter(function(y){return y.id===p.roundId;})[0];x.status='SUBMITTED';x.submittedAt='2026-11-29 21:30';x.data=p.data;r={done:true};}
       s({ok:true,data:r});},120);};return o;}}}};
@@ -277,7 +279,7 @@ var TAGS=[].concat.apply([],TAG_GROUPS.map(function(g){return g[1];}));
 var HELPS=['담임 상담','메디컬 멘토','과목 Q&A','실모데이','원내 모의고사','나만의 시간표','자습 환경'];
 var RATE=['50% 미만','50~70%','70~90%','90% 이상'];
 var TREND=['상승','유지','하락','응시 없음'];
-var SUBJ=['국어','수학','영어','탐구1','탐구2'];
+var SUBJ=['국어','수학','영어','통사','통과'];
 var SHOW=['실명','성+OO','익명'];
 var UPS=[{k:'u1',t:'나만의 시간표',d:'월간 화면 캡처',req:true}];
 var STAT={SUBMITTED:['✓ 제출 완료','b-sub'],APPROVED:['승인','b-ok'],REJECTED:['반려','b-rej']};
@@ -293,7 +295,7 @@ function resize(file){return new Promise(function(res,rej){var img=new Image(),u
 
 function renderLogin(){
   $('#who').innerHTML='';
-  $('#app').innerHTML='<div class="login"><p class="sub" style="margin:0 0 6px;color:var(--od);font-weight:800">이투스247 '+esc(BINFO[0])+'점</p><h1>학습 수기 제출</h1><p class="sub">이름과 휴대폰 번호 뒷 4자리로 접속하여 주십시오.<br><small>시연용: 아무 이름과 숫자 4자리로 접속됩니다.</small></p>'
+  $('#app').innerHTML='<div class="login"><p class="sub" style="margin:0 0 6px;color:var(--od);font-weight:800">이투스247 '+esc(BINFO[0])+'점</p><h1>학습 수기 제출</h1><p class="sub">이름과 휴대폰 번호 뒷 4자리로 접속하여 주십시오.<br><small>지점이 올린 <b>장학생 명단</b>에 있는 학생만 접속할 수 있습니다.<br>시연용: 김하늘 / 1234</small></p>'
   +'<div class="fld"><label class="f">이름</label><input type="text" id="ln" placeholder="이름"></div>'
   +'<div class="fld"><label class="f">휴대폰 번호 뒷 4자리</label><input type="tel" id="lp" maxlength="4" inputmode="numeric" placeholder="예) 5678"></div>'
   +'<button class="btn primary" style="width:100%" id="lb">접속</button></div>';
@@ -330,7 +332,7 @@ function monthQs(r){
   return STAGES.map(function(s,i){
     var timed=s.qs.filter(function(q){return q.months&&q.months.indexOf(r.month)>=0&&used.indexOf(q.id)<0;});
     if(timed.length)return timed[0].id;
-    var base=s.qs.filter(function(q){return !q.months;}),pool=base.filter(function(q){return used.indexOf(q.id)<0;});
+    var QX=[];try{QX=JSON.parse(localStorage.getItem('qexcl247')||'[]');}catch(e){}var base=s.qs.filter(function(q){return !q.months&&QX.indexOf(q.id)<0;});if(!base.length)base=s.qs.filter(function(q){return !q.months;}),pool=base.filter(function(q){return used.indexOf(q.id)<0;});
     if(!pool.length)pool=base;return pool[(r.month+i)%pool.length].id;});
 }
 function qOf(r,k){var ids=monthQs(r);return ids.filter(function(id){return QMAP[id].st.k===k;})[0];}
@@ -360,7 +362,7 @@ function renderRound(){
   h+='<div class="fld"><label class="f">{M}월 모의고사 성적 흐름</label>'+opts('trend',TREND,D.trend)+'</div>';
   if(D.trend&&D.trend!=='응시 없음'){
     h+='<div class="fld"><label class="f">{M}월 모의고사 성적</label><table class="sc"><tr><th></th>'+SUBJ.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr>'
-    +['등급','백분위'].map(function(t){return '<tr><th style="border-top:0">'+t+'</th>'+SUBJ.map(function(x){return '<td><input type="text" data-sc="'+x+t+'" value="'+esc(D.score[x+t]||'')+'"></td>';}).join('')+'</tr>';}).join('')+'</table></div>';
+    +['등급','백분위'].map(function(t){return '<tr><th style="border-top:0">'+t+'</th>'+SUBJ.map(function(x){if(x==='영어'&&t==='백분위')return '<td style="font-size:12px;color:var(--mute);text-align:center">절대평가</td>';return '<td><input type="text" data-sc="'+x+t+'" value="'+esc(D.score[x+t]||'')+'"></td>';}).join('')+'</tr>';}).join('')+'</table></div>';
   }
   h+='</div>';
   /* PART 2 {M}월 돌아보기 : 3개 카드 × 2문항 = 6단계(학생 화면에는 단계명 미표시) */
