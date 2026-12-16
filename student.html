@@ -23,7 +23,7 @@ if(!window.google||!google.script){
   };
   window.google={script:{run:{withSuccessHandler:function(s){var o={};o.withFailureHandler=function(){return o;};
     o.rpc=function(a,t,p){setTimeout(function(){var r={};
-      if(a==='login'){var nm=(p.name||'').replace(/\s/g,''),l4=String(p.last4||'').trim(),hit=getRoster().filter(function(x){return x.branch===BINFO[0]&&String(x.name).replace(/\s/g,'')===nm&&String(x.phone).replace(/\D/g,'').slice(-4)===l4;})[0];if(!hit){s({ok:false,error:'장학생 명단에 없습니다. 지점에 문의해 주세요.'});return;}MOCK.me.name=hit.name;MOCK.me.pass=hit.pass||MOCK.me.pass;if(hit.teacher)MOCK.me.teacher=hit.teacher;r={token:'demo'};}
+      if(a==='login'){var nm=(p.name||'').replace(/\s/g,''),l4=String(p.last4||'').trim(),hit=getRoster().filter(function(x){return x.branch===BINFO[0]&&String(x.name).replace(/\s/g,'')===nm&&String(x.phone).replace(/\D/g,'').slice(-4)===l4;})[0];if(!hit){s({ok:false,error:'이름 또는 휴대폰 뒷 4자리가 맞지 않습니다. 계속 안 되면 지점에 문의해 주세요.'});return;}MOCK.me.name=hit.name;MOCK.me.pass=hit.pass||MOCK.me.pass;if(hit.teacher)MOCK.me.teacher=hit.teacher;r={token:'demo'};}
       else if(a==='home')r=MOCK;
       else if(a==='submitMonthly'){var x=MOCK.rounds.filter(function(y){return y.id===p.roundId;})[0];x.status='SUBMITTED';x.submittedAt='2026-11-29 21:30';x.data=p.data;r={done:true};}
       s({ok:true,data:r});},120);};return o;}}}};
