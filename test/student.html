@@ -433,7 +433,7 @@ function check(){
   var parts=[common].concat(cardOk).concat([fin]);
   $('#bc').innerHTML='작성 완료 <em>'+parts.filter(Boolean).length+'</em> / 5';
   $('#bs').innerHTML=parts.map(function(p){return '<i class="'+(p?'on':'')+'"></i>';}).join('');
-  $('#sb').disabled=parts.indexOf(false)>=0;
+  $('#sb').disabled=window.TEST?false:parts.indexOf(false)>=0;if(window.TEST){var tn=$('#tnote');if(!tn){$('#bc').insertAdjacentHTML('afterend','<small id="tnote" style="display:block;font-size:11px;color:#b45309">테스트판: 덜 써도 · 사진 없이도 제출됩니다</small>');}}
 }
 (function(){TOKEN=null;if(TOKEN)loadHome().catch(renderLogin);else renderLogin();})();
 </script>
