@@ -364,7 +364,7 @@ function renderRound(){
   if(r.status==='REJECTED')h+='<div class="warn"><b>반려 사유</b> '+esc(r.reason)+' · 재제출 기한 '+esc(fmtDT(r.redoDeadline))+'</div>';
   if(!edit){
     var b=r.status?STAT[r.status]:['미제출','b-rej'],d=r.data||{};
-    h+='<p><span class="badge '+b[1]+'">'+b[0]+'</span> '+(r.submittedAt?'<span class="sub">제출 '+esc(fmtDT(r.submittedAt))+'</span>':'')+'</p>';
+    h+=(window.TEST&&r.status?'<div style="margin:10px 0"><button class="btn sm" id="tredo">테스트: 처음부터 다시 작성하기</button></div>':'')+'<p><span class="badge '+b[1]+'">'+b[0]+'</span> '+(r.submittedAt?'<span class="sub">제출 '+esc(fmtDT(r.submittedAt))+'</span>':'')+'</p>';
     (d.picks||[]).forEach(function(id){var q=QMAP[id];if(q&&(d.ans||{})[id])h+='<div class="qa"><b>'+esc(q.q)+'</b><p>'+esc(d.ans[id])+'</p></div>';});
     if(d.summary)h+='<div class="qa"><b>한 줄 요약</b><p>'+esc(d.summary)+'</p></div>';
     if(!r.data)h+='<div class="note">제출 기간이 종료되었습니다.</div>';
@@ -437,5 +437,5 @@ function check(){
 }
 (function(){TOKEN=null;if(TOKEN)loadHome().catch(renderLogin);else renderLogin();})();
 </script>
-<div id="tbar">테스트판 · 빈 데이터</div></body>
+<div id="tbar">테스트판 · 빈 데이터</div><script>document.addEventListener('click',function(e){var t=e.target;if(t&&t.matches&&t.matches('input[type=file]'))t.value='';},true);</script><script>document.addEventListener('click',function(e){if(!e.target||e.target.id!=='tredo')return;if(!confirm('이 학생의 11월 제출 기록을 지우고 다시 작성할까요? (테스트판 전용)'))return;var h=tMe(),SUB={};try{SUB=JSON.parse(localStorage.getItem('t_subs247')||'{}');}catch(_){}var k=tKey(h);delete SUB[k];localStorage.setItem('t_subs247',JSON.stringify(SUB));try{Object.keys(localStorage).filter(function(x){return /draft|m247_d/i.test(x);}).forEach(function(x){localStorage.removeItem(x);});}catch(_){}try{sessionStorage.setItem('t_start',Date.now());}catch(_){}loadHome().then(function(){var b=document.querySelector('[data-go="M2026-11"]');if(b)b.click();});});</script></body>
 </html>

@@ -981,5 +981,5 @@ window.tAppBind=function(){var ap=$('[data-up="app"]');if(!ap)return;ap.onchange
 <script>(function(){var f;function g(){if(!f){f=document.createElement('div');f.id='tipf';document.body.appendChild(f);}return f;}
 document.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('.tip');if(!t)return;var d=g();d.textContent=t.getAttribute('data-tip');d.style.display='block';var r=t.getBoundingClientRect(),w=d.offsetWidth,h=d.offsetHeight,x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;d.style.left=x+'px';d.style.top=y+'px';});
 document.addEventListener('mouseout',function(e){if(e.target.closest&&e.target.closest('.tip')&&f)f.style.display='none';});
-addEventListener('scroll',function(){if(f)f.style.display='none';},true);})();</script></body>
+addEventListener('scroll',function(){if(f)f.style.display='none';},true);})();</script><script>document.addEventListener('click',function(e){var t=e.target;if(t&&t.matches&&t.matches('input[type=file]'))t.value='';},true);</script></body>
 </html>
