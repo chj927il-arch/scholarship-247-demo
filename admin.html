@@ -306,9 +306,9 @@ var SUBST={NONE:['미제출','b-rej'],DRAFT:['작성 중','b-blue'],SUBMITTED:['
 var JUD={OK:['충족','b-ok'],FAIL:['미충족 1회','b-rej'],END:['누적 2회 · 해제','b-dark'],PENDING:['검수 진행 중','b-sub']};
 
 /* ============ 상태 / 권한 ============ */
-var ROLES=[{k:'hq',nm:'본사 기획팀',tabs:['dash','insight','roi','risk','review','judge','post','lib','report','data','consent','qs']},{k:'dir',nm:'지점 원장',tabs:['dash','insight','roi','risk','review','judge','post','lib','report','data','consent','qs']},{k:'mgr',nm:'지점 장학관리 담당',tabs:['review','dash','insight','risk','judge','post','lib','report','data','consent','qs']},{k:'tch',nm:'학생별 담당자',tabs:['risk','review']}];
-var TABN={dash:'전체 현황',insight:'학생 수기 분석',roi:'장학 효과 분석',weekly:'주간 점검',risk:'관리 필요 학생',review:'수기 검수',judge:'장학 유지 판정',post:'홍보 콘텐츠 만들기',lib:'우수 수기 모음',report:'월간 결과보고서',data:'자료 올리기',consent:'자료 활용 동의',qs:'수기 질문 관리'};
-var TDESC={dash:'지점별 제출 · 판정 한눈에',insight:'학생 글에서 고민 · 효과 찾기',roi:'장학금이 무엇을 남겼나',weekly:'매주 월요일 누락 확인',risk:'주간 누락 · 위험 학생 한 번에',review:'제출된 수기 승인 · 반려',judge:'매월 유지 · 해제 결정',post:'블로그 · 인스타 글과 이미지',lib:'홍보에 쓸 수 있는 수기',report:'인쇄용 보고서 자동 작성',data:'앱 기록 · 장학 명단 · 동의서 엑셀',consent:'사진 · 이름 공개 범위',qs:'학생에게 낼 질문 편집'};
+var ROLES=[{k:'hq',nm:'본사 기획팀',tabs:['dash','insight','roi','risk','review','judge','post','lib','report','data','consent','qs','acct']},{k:'dir',nm:'지점 원장',tabs:['dash','insight','roi','risk','review','judge','post','lib','report','data','consent','qs','acct']},{k:'mgr',nm:'지점 장학관리 담당',tabs:['review','dash','insight','risk','judge','post','lib','report','data','consent','qs']},{k:'tch',nm:'학생별 담당자',tabs:['risk','review']}];
+var TABN={dash:'전체 현황',insight:'학생 수기 분석',roi:'장학 효과 분석',weekly:'주간 점검',risk:'관리 필요 학생',review:'수기 검수',judge:'장학 유지 판정',post:'홍보 콘텐츠 만들기',lib:'우수 수기 모음',report:'월간 결과보고서',data:'자료 올리기',consent:'자료 활용 동의',qs:'수기 질문 관리',acct:'계정 · 담당자 관리'};
+var TDESC={dash:'지점별 제출 · 판정 한눈에',insight:'학생 글에서 고민 · 효과 찾기',roi:'장학금이 무엇을 남겼나',weekly:'매주 월요일 누락 확인',risk:'주간 누락 · 위험 학생 한 번에',review:'제출된 수기 승인 · 반려',judge:'매월 유지 · 해제 결정',post:'블로그 · 인스타 글과 이미지',lib:'홍보에 쓸 수 있는 수기',report:'인쇄용 보고서 자동 작성',data:'앱 기록 · 장학 명단 · 동의서 엑셀',consent:'사진 · 이름 공개 범위',qs:'학생에게 낼 질문 편집',acct:'우리 지점 계정 직접 관리'};
 var U={role:'hq',branch:'전체',month:CUR,tab:'dash',sel:null,f:{st:'SUBMITTED',kw:'',stage:'',trend:'',star:false,cons:false},teacher:null};
 function $(s,r){return (r||document).querySelector(s);}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -326,7 +326,7 @@ function header(){
   $('#br').innerHTML=brs.map(function(b){return '<option'+(b===U.branch?' selected':'')+'>'+b+'</option>';}).join('');
   $('#mo').innerHTML=MONTHS.map(function(m){return '<option value="'+m+'"'+(m===U.month?' selected':'')+'>2026년 '+m+'월</option>';}).join('');
   var pend=scope().filter(function(s){return s.m[U.month].sub.status==='SUBMITTED';}).length;
-  var GRP=[['현황',['dash','insight','roi']],['운영',['risk','review','judge']],['마케팅',['post','lib']],['보고 · 관리',['report','data','consent','qs']]],rt=role().tabs;
+  var GRP=[['현황',['dash','insight','roi']],['운영',['risk','review','judge']],['마케팅',['post','lib']],['보고 · 관리',['report','data','consent','qs','acct']]],rt=role().tabs;
   $('#nav').innerHTML=GRP.map(function(g){var its=g[1].filter(function(t){return rt.indexOf(t)>=0;});if(!its.length)return '';return '<div class="ng">'+g[0]+'</div>'+its.map(function(t){return '<button data-t="'+t+'" class="'+(t===U.tab?'on':'')+'"><span class="nt"><b>'+TABN[t]+'</b><small>'+TDESC[t]+'</small></span>'+(t==='review'&&pend?'<span class="n">'+pend+'</span>':'')+(t==='risk'&&riskN()?'<span class="n">'+riskN()+'</span>':'')+'</button>';}).join('');}).join('');
   $$('#nav button').forEach(function(b){b.onclick=function(){U.tab=b.dataset.t;U.sel=null;render();};});
 }
@@ -397,9 +397,9 @@ function detail(s,mo){
   h+=phHtml(s);
   h+='<div style="margin-top:8px;font-size:12px">활용 동의 범위 · <span class="pill">'+s.consent.name+'</span><span class="pill '+(s.consent.face?'yes':'no')+'">얼굴 '+(s.consent.face?'동의':'부동의')+'</span><span class="pill '+(s.consent.score?'yes':'no')+'">성적 '+(s.consent.score?'공개':'비공개')+'</span></div>';
   if(x.status==='REJECTED'||x.status==='REJ_FAIL')h+='<div class="rj"><b style="color:var(--red)">반려 사유</b> · '+esc((x.reason||[]).join(', '))+(x.status==='REJECTED'?' · 재제출 기한 '+(mo%12+1)+'월 '+(x.redo||'4')+'일 23:59':'')+'</div>';
-  var can=(U.role==='mgr'||U.role==='hq')&&(x.status==='SUBMITTED'||x.status==='REJECTED');
+  var can=(U.role==='mgr'||U.role==='hq'||U.role==='dir')&&(x.status==='SUBMITTED'||x.status==='REJECTED');
   if(can){h+='<div class="rj"><b>반려 사유 선택</b> <span style="font-size:12px;color:var(--mute)">(학생 화면에 그대로 표시)</span><div style="margin-top:6px">'+REJ.map(function(r){return '<label><input type="checkbox" value="'+r+'" class="rjc">'+r+'</label>';}).join('')+'</div><input type="text" id="rjm" placeholder="보완 안내 (선택) 예) 2번 카드 사진이 흐려 식별이 어렵습니다."></div>';}
-  h+='<div class="acts">'+((U.role==='mgr'||U.role==='hq')&&x.status==='APPROVED'?'<button class="btn" id="star">'+(x.star?'★ 우수 수기 해제':'☆ 우수 수기 추천')+'</button>':'')+'<button class="btn" id="sheet">6단계 결과지 보기</button>'+(can?'<button class="btn red" id="rej">반려 · 재제출 요청</button><button class="btn" id="apst">승인 + ★ 추천</button><button class="btn green" id="ap">승인</button>':'')+(U.role==='tch'?'<span class="cs" style="align-self:center">학생별 담당자는 열람 · 4단계(피드백) 사실 확인만 가능합니다.</span>':'')+'</div></div>';
+  h+='<div class="acts">'+((U.role==='mgr'||U.role==='hq'||U.role==='dir')&&x.status==='APPROVED'?'<button class="btn" id="star">'+(x.star?'★ 우수 수기 해제':'☆ 우수 수기 추천')+'</button>':'')+'<button class="btn" id="sheet">6단계 결과지 보기</button>'+(can?'<button class="btn red" id="rej">반려 · 재제출 요청</button><button class="btn" id="apst">승인 + ★ 추천</button><button class="btn green" id="ap">승인</button>':'')+(U.role==='tch'?'<span class="cs" style="align-self:center">학생별 담당자는 열람 · 4단계(피드백) 사실 확인만 가능합니다.</span>':'')+'</div></div>';
   return h;
 }
 function bindReview(){
@@ -423,7 +423,7 @@ function vJudge(){
   var mo=U.month,L=scope(),key=(U.branch==='전체'?'':U.branch)+'_'+mo,conf=U.branch!=='전체'&&CONF[U.branch+'_'+mo];
   var pend=L.filter(function(s){return judge(s,mo)==='PENDING';}).length;
   var h='<h2>장학 유지 판정</h2><p class="sub">앱 기록(자동 연동)과 수기 승인 결과로 충족 여부와 누적 횟수가 자동 계산됩니다. 담당자는 확인만 하고, 원장이 확정하면 통보 문자가 생성됩니다.</p>';
-  if(conf)h+='<div class="lock">'+U.branch+'점 '+mo+'월 판정은 원장 확정 완료 상태입니다. 수정이 필요하면 본사 기획팀에 요청하세요.</div>';
+  if(conf)h+='<div class="lock">'+U.branch+'점 '+mo+'월 판정은 원장 확정 완료 상태입니다. '+(U.role==='dir'?'수정이 필요하면 [확정 취소] 후 고쳐서 다시 확정하세요. <button class="btn sm" id="uncf" style="margin-left:8px">확정 취소 (원장)</button>':'수정이 필요하면 지점 원장에게 요청하세요 (원장이 직접 취소 · 재확정).')+'</div>';
   h+='<div class="filters"><span class="badge b-ok">충족 '+L.filter(function(s){return judge(s,mo)==='OK';}).length+'</span><span class="badge b-rej">미충족 1회 '+L.filter(function(s){return judge(s,mo)==='FAIL';}).length+'</span><span class="badge b-dark">누적 2회 · 해제 '+L.filter(function(s){return judge(s,mo)==='END';}).length+'</span><span class="badge b-sub">검수 진행 중 '+pend+'</span><span style="margin-left:auto"></span>'
    +(U.branch==='전체'?'<span class="cs" style="font-size:14px">통보 문자 미리보기 · 원장 확정은 상단 <b>접속 권한</b>에서 지점을 고르면 보입니다</span>':'')+(U.branch!=='전체'&&!conf?'<button class="btn" id="msg">통보 문자 미리보기</button>'+(U.role==='dir'?'<button class="btn primary" id="cf"'+(pend?' disabled title="검수 진행 중인 학생이 있습니다"':'')+'>원장 확정</button>':'<button class="btn primary" id="cf" disabled title="원장 권한">원장 확정 (원장 권한)</button>'):'')+'</div>';
   h+='<div class="card" style="padding:0;overflow:auto"><table><tr><th>학생</th><th>지점 · 담당</th><th class="c">시간표<br>(3주↑)</th><th class="c">출결 누락<br>(2회↓)</th><th class="c">진단</th><th class="c">목표대학</th><th class="c">앱 판정</th><th class="c">수기</th>'+MONTHS.filter(function(m){return m<mo;}).map(function(m){return '<th class="c">'+m+'월</th>';}).join('')+'<th class="c">'+mo+'월 판정</th><th class="c">누적</th><th>담당자 확인</th></tr>';
@@ -442,6 +442,7 @@ function smsList(){var mo=U.month,L=scope().filter(function(s){var j=judge(s,mo)
     return '<div style="font-size:12px;font-weight:700;margin:10px 0 4px">'+esc(s.name)+' · 학생 · 보호자 <span class="badge '+JUD[j][1]+'">'+JUD[j][0]+'</span></div><div class="sms">'+esc(t)+'</div>';}).join('')||'<p class="cs">통보 대상이 없습니다.</p>';}
 function bindJudge(){
   if($('#msg'))$('#msg').onclick=function(){var m=document.createElement('div');m.className='mask';m.innerHTML='<div class="modal"><h3>'+U.branch+'점 '+U.month+'월 통보 문자 미리보기</h3><p class="cs">운영안 문자 예시 기준 자동 생성 · 원장 확정 후 지점에서 문자 · 유선전화로 안내</p>'+smsList()+'<div class="acts"><button class="btn" data-x>닫기</button></div></div>';document.body.appendChild(m);m.querySelector('[data-x]').onclick=function(){m.remove();};};
+  if($('#uncf'))$('#uncf').onclick=function(){if(!confirm(U.branch+'점 '+U.month+'월 판정 확정을 취소할까요?'))return;delete CONF[U.branch+'_'+U.month];if(window.TEST)tSet('t_conf247',CONF);toast('확정 취소 · 수정 후 다시 확정하세요');render();};
   if($('#cf')&&!$('#cf').disabled)$('#cf').onclick=function(){CONF[U.branch+'_'+U.month]=true;toast(U.branch+'점 '+U.month+'월 판정 확정 · 통보 문구 생성(지점에서 문자 · 전화 안내) · 7일 본사 보고 자동 반영');render();};
 }
 
@@ -634,10 +635,31 @@ var rn=$('#rnote');if(rn)rn.oninput=function(){RNOTE[U.branch+'_'+U.month]=rn.in
 var ACC={hq:['본사 기획팀','hq','전체']};
 [['daechi','대치'],['bundang','분당'],['icheon','이천(기숙)'],['gwangju','경기광주(기숙)']].forEach(function(b){ACC[b[0]]=[b[1]+'점 원장','dir',b[1]];ACC[b[0]+'-mgr']=[b[1]+'점 장학관리 담당','mgr',b[1]];ACC[b[0]+'-t']=[b[1]+'점 학생별 담당자','tch',b[1]];});
 var PW='247demo',ME=null;
+/* ============ 계정 관리 (지점 자체) ============ */
+var AK=(window.TEST?'t_':'')+'acct247';
+(function(){try{var a=JSON.parse(localStorage.getItem(AK)||'[]');a.forEach(function(r){ACC[r.id]=[r.nm,r.role,r.b];if(r.role==='tch'&&TEACH[r.b]&&TEACH[r.b].indexOf(r.t)<0)TEACH[r.b].push(r.t);});}catch(e){}})();
+function vAcct(){var bs=U.branch==='전체'?BR:[U.branch],RN={dir:'원장',mgr:'장학관리 담당',tch:'학생별 담당자',hq:'본사'};
+ var add=[];try{add=JSON.parse(localStorage.getItem(AK)||'[]');}catch(e){}
+ var h='<h2>계정 · 담당자 관리</h2><p class="sub">본사를 거치지 않고 지점 원장이 직접 담당자 계정을 만들고 정리합니다. 담당자가 바뀌면 여기서 추가 · 삭제하고, 장학생 명단의 담당자 칸도 같은 이름으로 맞춰 다시 올리세요.</p>';
+ h+='<div class="card" style="padding:0;overflow:auto"><table><tr><th>지점</th><th>아이디</th><th>이름 · 역할</th><th>할 수 있는 일</th><th></th></tr>';
+ var CAN={dir:'전체 메뉴 · 검수 · 판정 확정/취소 · 계정 관리',mgr:'자료 올리기 · 검수 · 판정 준비 · 콘텐츠 · 보고서',tch:'관리 필요 학생 · 수기 검수 (내 담당 학생)'};
+ Object.keys(ACC).forEach(function(id){var a=ACC[id];if(a[1]==='hq'||bs.indexOf(a[2])<0)return;var mine=add.some(function(r){return r.id===id;});
+  h+='<tr><td>'+esc(a[2])+'</td><td><b>'+esc(id)+'</b></td><td>'+esc(a[0])+' <span class="badge">'+RN[a[1]]+'</span></td><td style="font-size:12px;color:var(--mute)">'+CAN[a[1]]+'</td><td>'+(mine?'<button class="btn sm" data-del="'+id+'">삭제</button>':'<button class="btn sm" data-pw="'+id+'">비밀번호 초기화</button>')+'</td></tr>';});
+ h+='</table></div>';
+ h+='<div class="card"><h3 style="margin-top:0">담당자 추가</h3><div class="filters">'+(U.branch==='전체'?'<select id="ac-b">'+BR.map(function(b){return '<option>'+b+'</option>';}).join('')+'</select>':'')+'<select id="ac-r"><option value="tch">학생별 담당자</option><option value="mgr">장학관리 담당</option></select><input id="ac-n" placeholder="이름 (예: 김하늘)" style="height:36px;border:1px solid var(--line);border-radius:8px;padding:0 10px"><input id="ac-i" placeholder="아이디 (예: daechi-kim)" style="height:36px;border:1px solid var(--line);border-radius:8px;padding:0 10px"><button class="btn primary" id="ac-add">추가</button></div><p class="legend" style="margin:6px 0 0">시연: 초기 비밀번호 247demo · 이 브라우저에만 저장됩니다. 실제 운영에서는 계정 시트에 기록되고, 퇴사 · 교체 시 원장이 바로 삭제합니다.</p></div>';
+ return h;}
+function bindAcct(){var add=[];try{add=JSON.parse(localStorage.getItem(AK)||'[]');}catch(e){}
+ var save=function(){localStorage.setItem(AK,JSON.stringify(add));};
+ if($('#ac-add'))$('#ac-add').onclick=function(){var b=U.branch==='전체'?$('#ac-b').value:U.branch,r=$('#ac-r').value,n=$('#ac-n').value.trim(),id=$('#ac-i').value.trim();
+  if(!n||!id){toast('이름과 아이디를 입력하세요');return;}if(ACC[id]){toast('이미 있는 아이디입니다');return;}if(!/^[a-z0-9-]+$/.test(id)){toast('아이디는 영문 소문자 · 숫자 · - 만');return;}
+  var nm=b.replace('(기숙)','')+'점 '+n+' ('+(r==='tch'?'학생별 담당자':'장학관리 담당')+')';add.push({id:id,nm:nm,role:r,b:b,t:n});ACC[id]=[nm,r,b];if(r==='tch'&&TEACH[b]&&TEACH[b].indexOf(n)<0)TEACH[b].push(n);save();toast(id+' 계정 추가 · 초기 비밀번호 247demo');render();};
+ $$('[data-del]').forEach(function(x){x.onclick=function(){var id=x.dataset.del;if(!confirm(id+' 계정을 삭제할까요?'))return;add=add.filter(function(r){return r.id!==id;});delete ACC[id];save();toast('삭제했습니다');render();};});
+ $$('[data-pw]').forEach(function(x){x.onclick=function(){toast(x.dataset.pw+' 비밀번호를 247demo로 초기화했습니다 (시연)');};});}
+
 function login(){
   document.querySelector('.top').style.display='none';document.querySelector('.nav').style.display='none';
   var rows=Object.keys(ACC).map(function(k){return '<tr data-id="'+k+'"><td><b>'+k+'</b></td><td>'+ACC[k][0]+'</td></tr>';}).join('');
-  $('#app').innerHTML='<div class="lg"><p style="margin:0 0 6px;font-weight:800;color:var(--od)">ETOOS247 장학유지 통합 관리</p><h1>관리자 로그인</h1><p class="sub">지점 계정은 자기 지점만, 본사 계정은 전 지점을 조회합니다.</p><label>아이디</label><input id="uid" placeholder="예) daechi-mgr"><label>비밀번호</label><input id="upw" type="password" placeholder="시연용 비밀번호 247demo"><button class="btn primary" id="ulg">로그인</button><table class="acc"><tr><th>시연 계정</th><th>권한</th></tr>'+rows+'</table><p class="legend">시연 계정을 누르면 자동 입력됩니다 · 비밀번호 247demo</p><a class="homeb" href="index.html" style="margin:14px 0 0">← 시연 홈으로</a></div>';
+  $('#app').innerHTML='<div class="lg"><p style="margin:0 0 6px;font-weight:800;color:var(--od)">ETOOS247 장학유지 통합 관리</p><h1>관리자 로그인</h1><p class="sub">지점 계정은 자기 지점을 직접 운영(검수 · 판정 · 안내 · 계정 관리)하고, 본사 계정은 전 지점 현황과 보고서를 조회합니다.</p><label>아이디</label><input id="uid" placeholder="예) daechi-mgr"><label>비밀번호</label><input id="upw" type="password" placeholder="시연용 비밀번호 247demo"><button class="btn primary" id="ulg">로그인</button><table class="acc"><tr><th>시연 계정</th><th>권한</th></tr>'+rows+'</table><p class="legend">시연 계정을 누르면 자동 입력됩니다 · 비밀번호 247demo</p><a class="homeb" href="index.html" style="margin:14px 0 0">← 시연 홈으로</a></div>';
   $$('.acc tr[data-id]').forEach(function(r){r.onclick=function(){$('#uid').value=r.dataset.id;$('#upw').value=PW;};});
   var go=function(){var id=$('#uid').value.trim(),a=ACC[id];if(!a||$('#upw').value!==PW){toast('아이디 또는 비밀번호가 올바르지 않습니다.');return;}
     ME={id:id,nm:a[0]};U.role=a[1];U.branch=a[2];U.tab=role().tabs[0];U.teacher=a[1]==='tch'?TEACH[a[2]][0]:null;U.sel=null;
@@ -753,7 +775,7 @@ function vConsent(){var L=scope();var f=CS.f,show=L.filter(function(s){var st=cS
   var h='<h2>자료 활용 동의</h2><p class="sub">지점이 <b>서명한 동의서 스캔본을 올리면 동의로 인정</b>됩니다. 스캔본이 없는 학생은 "동의서 미등록"으로 홍보 자료에서 빠집니다. 학생별 활용 동의 범위 · 동의일 · 만료일(3년)을 관리합니다. <b>철회 처리하면 마케팅 라이브러리와 콘텐츠 스튜디오에서 즉시 제외</b>되고, 게시된 콘텐츠 목록이 함께 표시되어 삭제 · 비공개 처리를 안내합니다.</p>';
   h+='<div class="kpis" style="grid-template-columns:repeat(5,1fr)"><div class="kpi ok"><span>유효 동의</span><b>'+c(function(s){return cStat(s)[0]==='유효';})+'</b><small>명</small></div><div class="kpi"><span>만료 임박 (90일)</span><b>'+c(function(s){return cStat(s)[0]==='만료 임박';})+'</b><small>명 · 재동의 필요</small></div><div class="kpi warn"><span>철회</span><b>'+c(function(s){return s.consent.withdrawn&&!s.consent.noscan;})+'</b><small>명</small></div><div class="kpi"><span>얼굴 비공개</span><b>'+c(function(s){return !s.consent.face;})+'</b><small>명</small></div><div class="kpi"><span>성적 비공개</span><b>'+c(function(s){return !s.consent.score;})+'</b><small>명</small></div></div>';
   h+='<div class="filters">'+[['all','전체'],['exp','만료 · 임박'],['wd','철회'],['face','얼굴 비공개'],['name','익명']].map(function(z){return '<button class="chip'+(f===z[0]?' on':'')+'" data-cf="'+z[0]+'">'+z[1]+'</button>';}).join('')+'</div>';
-  var can=U.role==='hq'||U.role==='mgr';
+  var can=U.role==='hq'||U.role==='mgr'||U.role==='dir';
   h+='<div class="card" style="padding:8px"><table><tr><th>학생</th><th>지점</th><th>동의서 스캔본</th><th>동의일</th><th>만료일</th><th class="c">이름 표기</th><th class="c">얼굴</th><th class="c">성적</th><th class="c">출신고교</th><th class="c">활용 건수</th><th class="c">상태</th><th class="c">처리</th></tr>'+show.map(function(s){var cc=s.consent,st=cStat(s),yn=function(v){return v?'<span class="v">동의</span>':'<span class="x">부동의</span>';};
     return '<tr><td><b class="stu" data-stu="'+s.id+'">'+esc(s.name)+'</b></td><td style="color:var(--mute);font-size:14px">'+s.branch+'</td><td style="font-size:13px">'+(cc.noscan?'<span class="x">미등록</span>':'📎 '+esc(cc.scan||''))+'</td><td>'+(cc.noscan?'-':ymd(cc.date))+'</td><td>'+(cc.noscan?'-':ymd(cc.exp))+'</td><td class="c">'+cc.name+'</td><td class="c">'+yn(cc.face)+'</td><td class="c">'+yn(cc.score)+'</td><td class="c">'+yn(cc.school)+'</td><td class="c">'+useN(s)+'건</td><td class="c"><span class="badge '+st[1]+'">'+st[0]+'</span></td><td class="c">'+(can?(cc.noscan?'<button class="btn sm" data-goup="1">스캔본 올리기</button>':cc.withdrawn?'<button class="btn sm" data-wd="'+s.id+'">철회 취소</button>':st[0]==='만료 임박'?'<button class="btn sm" data-re="'+s.id+'">재동의 안내 문구</button>':'<button class="btn sm red" data-wd="'+s.id+'">철회 처리</button>'):'-')+'</td></tr>';}).join('')+'</table></div><p class="legend">근거: 장학유지조건 서약 및 학습자료 활용 동의서 제3조 (보유 · 활용 기간 동의일로부터 3년 또는 철회 시까지, 철회 시 온라인 게시물 지체 없이 삭제 · 비공개)</p>';
   return h;}
@@ -923,7 +945,7 @@ function vCare(){var s=U.rsub||'risk',body=s==='weekly'?vWeekly():vRisk();
 /* ---- 자료 올리기 ---- */
 var ROSTER_DEF=[['대치','김하늘','010-1111-1234','프리패스','100','박지훈'],['대치','이준서','010-2222-5678','스페셜','50','이서연'],['분당','김하늘','010-3333-1234','골드','30','정다은'],['분당','최민준','010-4444-2468','스페셜','50','정다은'],['이천(기숙)','김하늘','010-5555-1234','프리패스','100','오세진'],['이천(기숙)','한서진','010-6666-1357','골드','30','윤태호'],['경기광주(기숙)','김하늘','010-7777-1234','스페셜','50','장민호'],['경기광주(기숙)','정우진','010-8888-9876','프리패스','100','홍성민']].map(function(r,i){return {no:'S'+(1001+i),branch:r[0],name:r[1],phone:r[2],pass:r[3],rate:r[4],teacher:r[5]};});
 function getRoster(){try{var r=JSON.parse(localStorage.getItem('roster247')||'null');if(r&&r.length)return r;}catch(e){}return ROSTER_DEF;}
-var UPH=[['2026-12-01 10:12','my247 앱 기록 · 11월','대치 · 장학관리 담당','16명 반영 · 오류 0'],['2026-12-01 10:30','my247 앱 기록 · 11월','분당 · 장학관리 담당','14명 반영 · 오류 0'],['2026-12-02 09:05','my247 앱 기록 · 11월','이천(기숙) · 장학관리 담당','20명 반영 · 학생 번호 확인 1건'],['2026-11-20 14:40','활용 동의서 변경','경기광주(기숙) · 행정','1명 · 얼굴 비공개로 변경'],['2026-03-04 11:00','장학 명단 · 2026학년도','본사 · 행정','68명 등록']];
+var UPH=[['2026-12-01 10:12','my247 앱 기록 · 11월','대치 · 장학관리 담당','16명 반영 · 오류 0'],['2026-12-01 10:30','my247 앱 기록 · 11월','분당 · 장학관리 담당','14명 반영 · 오류 0'],['2026-12-02 09:05','my247 앱 기록 · 11월','이천(기숙) · 장학관리 담당','20명 반영 · 학생 번호 확인 1건'],['2026-11-20 14:40','활용 동의서 변경','경기광주(기숙) · 행정','1명 · 얼굴 비공개로 변경'],['2026-03-04 11:00','장학 명단 · 2026학년도','각 지점 · 장학관리 담당','68명 등록']];
 var UPK=[{k:'adm',t:'① 장학생 명단 (가장 먼저)',when:'장학 확정 때 · 추가 · 퇴원 시 다시 올리기',src:'지점 장학 확정 명단 (지점마다 장학 규정 · 대상이 달라 지점별로 올림)',col:'학생번호 · 이름 · 연락처 · 지점 · 장학 구분 · 장학률 · 적용 기간 · 담당자',use:'<b>이 명단에 있는 학생만 학생 수기 화면에 로그인</b>(이름 + 연락처 뒷 4자리) · 판정 · 보고서 대상'},
  {k:'app',t:'② my247 앱 기록',when:'매월 1~3일 · 지점 장학관리 담당',src:'my247 관리자 화면 → 시간표 · 출결 현황 엑셀 내려받기',col:'학생번호 · 이름 · 시간표 등록 주 수 · 출결 누락 횟수 · 진단 응시 · 목표대학 입력 · 순공시간',use:'장학 유지 판정, 관리 필요 학생'},
  {k:'con',t:'③ 활용 동의서 스캔본',when:'서약서 · 동의서 받은 직후 · 학생당 1회',src:'학생 · 보호자가 서명한 종이 동의서를 스캔 (PDF · 사진)',col:'학생 선택 → 스캔 파일 → 동의서에 체크된 공개 범위',use:'<b>스캔본을 올리면 "동의"로 인정</b> · 자료 활용 동의, 홍보 콘텐츠 이름 가림'}];
@@ -955,9 +977,9 @@ function bindData(){var TPL={app:{f:'my247_앱기록_양식.csv',h:['학생번�
   box.innerHTML='<div class="upok"><b>검사 완료 · '+esc(i.files[0].name)+'</b><div>'+n+'명 확인 · 학생 번호 일치 '+(n-1)+'명 · <span style="color:var(--red)">확인 필요 1건</span> (학생 번호 없음: 3행)</div><div style="margin-top:8px"><button class="btn primary sm" data-ap="'+k+'">'+(n-1)+'명 반영하기</button></div></div>';
   $('[data-ap="'+k+'"]').onclick=function(){box.innerHTML='<div class="upok"><b>반영 완료</b><div>'+(n-1)+'명 반영 · 판정과 관리 필요 학생이 다시 계산되었습니다.</div></div>';toast((n-1)+'명 반영 완료');};};});}
 /* ============ 렌더 ============ */
-function render(){header();if(U.tab==='weekly'){U.tab='risk';U.rsub='weekly';}var t=U.tab,v={dash:vDash,review:vReview,judge:vJudge,weekly:vWeekly,lib:vLib,qs:vQs,data:vData,post:vPost,report:vReport,risk:vCare,roi:vRoi,consent:vConsent,insight:vInsight}[t]();$('#app').innerHTML=v;
+function render(){header();if(U.tab==='weekly'){U.tab='risk';U.rsub='weekly';}var t=U.tab,v={dash:vDash,review:vReview,judge:vJudge,weekly:vWeekly,lib:vLib,qs:vQs,data:vData,post:vPost,report:vReport,risk:vCare,roi:vRoi,consent:vConsent,insight:vInsight,acct:vAcct}[t]();$('#app').innerHTML=v;
   if(t==='post')bindPost();if(t==='insight')bindInsight();setTimeout(function(){drillBind(t);helpPost(t);},0);if(t==='risk'){$$('[data-rs]').forEach(function(b){b.onclick=function(){U.rsub=b.dataset.rs;render();};});if(U.rsub==='weekly')bindWeekly();else bindRisk();}if(t==='consent')bindConsent();if(t==='dash')addSpark();if(t==='report')bindReport();
-  if(t==='review')bindReview();if(t==='judge')bindJudge();if(t==='lib')bindLib();if(t==='data')bindData();
+  if(t==='review')bindReview();if(t==='judge')bindJudge();if(t==='lib')bindLib();if(t==='data')bindData();if(t==='acct')bindAcct();
   if($('#csv'))$('#csv').onclick=function(){toast('본사 보고 CSV 내려받기');};if($('#addq'))$('#addq').onclick=addqModal;$$('[data-qoff]').forEach(function(b){b.onclick=function(){var id=b.dataset.qoff,X=qxGet(),left=Q[id[0]].filter(function(q,i){return X.indexOf(id[0]+(i+1))<0;}).length;if(left<=2){toast('단계별로 최소 2개 질문은 남겨야 합니다 (월별 순환용)');return;}X.push(id);qxSet(X);toast('질문을 뺐습니다 · 다음 회차부터 학생 화면에 나오지 않습니다');render();};});$$('[data-qon]').forEach(function(b){b.onclick=function(){qxSet(qxGet().filter(function(x){return x!==b.dataset.qon;}));toast('질문을 되살렸습니다');render();};});$$('[data-delq]').forEach(function(b){b.onclick=function(){ADDQ.splice(+b.dataset.delq,1);addqSave();toast('추가 질문을 삭제했습니다');render();};});}
 (function(){var id=null;try{id=sessionStorage.getItem('adm_id');}catch(e){}var a=id&&ACC[id];if(a){ME={id:id,nm:a[0]};U.role=a[1];U.branch=a[2];U.tab=role().tabs[0];U.teacher=a[1]==='tch'?TEACH[a[2]][0]:null;render();}else login();})();
 </script>
