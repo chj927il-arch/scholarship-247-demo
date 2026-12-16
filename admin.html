@@ -306,7 +306,7 @@ var SUBST={NONE:['미제출','b-rej'],DRAFT:['작성 중','b-blue'],SUBMITTED:['
 var JUD={OK:['충족','b-ok'],FAIL:['미충족 1회','b-rej'],END:['누적 2회 · 해제','b-dark'],PENDING:['검수 진행 중','b-sub']};
 
 /* ============ 상태 / 권한 ============ */
-var ROLES=[{k:'hq',nm:'본사 기획팀',tabs:['dash','insight','roi','risk','review','judge','post','lib','report','data','consent','qs']},{k:'dir',nm:'지점 원장',tabs:['judge','dash','insight','roi','risk','review','lib','report']},{k:'mgr',nm:'지점 장학관리 담당',tabs:['review','dash','insight','risk','judge','post','lib','report','data','consent','qs']},{k:'tch',nm:'학생별 담당자',tabs:['risk','review']}];
+var ROLES=[{k:'hq',nm:'본사 기획팀',tabs:['dash','insight','roi','risk','review','judge','post','lib','report','data','consent','qs']},{k:'dir',nm:'지점 원장',tabs:['dash','insight','roi','risk','review','judge','post','lib','report','data','consent','qs']},{k:'mgr',nm:'지점 장학관리 담당',tabs:['review','dash','insight','risk','judge','post','lib','report','data','consent','qs']},{k:'tch',nm:'학생별 담당자',tabs:['risk','review']}];
 var TABN={dash:'전체 현황',insight:'학생 수기 분석',roi:'장학 효과 분석',weekly:'주간 점검',risk:'관리 필요 학생',review:'수기 검수',judge:'장학 유지 판정',post:'홍보 콘텐츠 만들기',lib:'우수 수기 모음',report:'월간 결과보고서',data:'자료 올리기',consent:'자료 활용 동의',qs:'수기 질문 관리'};
 var TDESC={dash:'지점별 제출 · 판정 한눈에',insight:'학생 글에서 고민 · 효과 찾기',roi:'장학금이 무엇을 남겼나',weekly:'매주 월요일 누락 확인',risk:'주간 누락 · 위험 학생 한 번에',review:'제출된 수기 승인 · 반려',judge:'매월 유지 · 해제 결정',post:'블로그 · 인스타 글과 이미지',lib:'홍보에 쓸 수 있는 수기',report:'인쇄용 보고서 자동 작성',data:'앱 기록 · 장학 명단 · 동의서 엑셀',consent:'사진 · 이름 공개 범위',qs:'학생에게 낼 질문 편집'};
 var U={role:'hq',branch:'전체',month:CUR,tab:'dash',sel:null,f:{st:'SUBMITTED',kw:'',stage:'',trend:'',star:false,cons:false},teacher:null};
