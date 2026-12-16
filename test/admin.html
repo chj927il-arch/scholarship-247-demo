@@ -461,7 +461,23 @@ function vWeekly(){
 }
 function bindWeekly(){if($('#tc'))$('#tc').onchange=function(e){U.teacher=e.target.value;render();};
   if($('#all'))$('#all').onchange=function(e){$$('.wk').forEach(function(c){c.checked=e.target.checked;});};
-  if($('#send'))$('#send').onclick=function(){var n=$$('.wk').filter(function(c){return c.checked;}).length;toast(n+'명 안내 문구 생성 · 지점에서 문자 · 전화로 안내하세요');};}
+  if($('#send'))$('#send').onclick=function(){var ids=$$('.wk').filter(function(c){return c.checked;}).map(function(c){return c.value;});if(!ids.length){toast('안내할 학생을 먼저 체크하세요');return;}
+  var mo=U.month,bn={daechi:'대치',bundang:'분당',icheon:'이천',gwangju:'경기광주'};
+  var rows=ids.map(function(id){var s=STU.filter(function(z){return z.id===id;})[0];if(!s)return '';var x=s.m[mo],r=[];
+    if(x.app.weeks<3)r.push('이번 주 나만의 시간표가 아직 등록되지 않았어요. 일요일까지 my247 앱에서 등록해 주세요.');
+    if(x.app.miss>2)r.push('이번 달 출결 태그 누락이 '+x.app.miss+'회예요. 등원·하원 때 태그를 꼭 찍어 주세요.');
+    if(x.sub.status==='NONE')r.push(mo+'월 학습 수기가 아직 제출되지 않았어요. 마감 전까지 제출해 주세요.');
+    if(x.sub.status==='DRAFT')r.push(mo+'월 학습 수기가 임시저장 상태예요. 마무리해서 제출해 주세요.');
+    if(x.sub.status==='REJECTED')r.push(mo+'월 학습 수기가 반려되었어요. 사유 확인 후 기한 내 다시 제출해 주세요.');
+    if(!r.length)r.push('이번 주 누락된 항목은 없어요. 지금처럼 꾸준히 이어가요.');
+    var t='[이투스247 '+(bn[s.branch]||s.branch||'')+'점] '+s.name+' 학생, 장학 유지 조건 안내입니다.\n'+r.map(function(z){return '- '+z;}).join('\n')+'\n문의: 담당 '+(s.teacher||'')+' 선생님';
+    return '<div style="border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>'+esc(s.name)+' <span style="font-weight:400;color:var(--mute);font-size:12px">담당 '+esc(s.teacher||'')+'</span></b><button class="btn" data-cp>복사</button></div><textarea rows="5" style="width:100%;box-sizing:border-box;font:inherit;font-size:13px">'+esc(t)+'</textarea></div>';}).join('');
+  var m=document.createElement('div');m.className='mask';m.innerHTML='<div class="modal" style="max-width:640px"><h3 style="font-size:22px;margin:0 0 4px">안내 문구 ('+ids.length+'명)</h3><p class="cs" style="margin:0 0 14px">시스템이 자동 발송하지 않습니다. 문구를 복사해 지점에서 문자로 보내거나 전화 안내 시 참고하세요. 필요하면 바로 고쳐 쓸 수 있어요.</p><div style="max-height:60vh;overflow:auto">'+rows+'</div><div class="acts"><button class="btn" id="cp-all">전체 복사</button><button class="btn primary" data-x>닫기</button></div></div>';
+  document.body.appendChild(m);
+  var cp=function(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('복사했어요');},function(){toast('복사 실패 · 직접 선택해 복사하세요');});};
+  m.querySelectorAll('[data-cp]').forEach(function(b){b.onclick=function(){cp(b.closest('div').parentNode.querySelector('textarea').value);};});
+  m.querySelector('#cp-all').onclick=function(){cp([].map.call(m.querySelectorAll('textarea'),function(t){return t.value;}).join('\n\n'));};
+  m.querySelector('[data-x]').onclick=function(){m.remove();};m.onclick=function(e){if(e.target===m)m.remove();};};}
 
 /* ============ 5. 마케팅 라이브러리 ============ */
 function vLib(){
