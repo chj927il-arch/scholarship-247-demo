@@ -287,7 +287,7 @@ var QMAP={};STAGES.forEach(function(s){s.qs.forEach(function(q){q.st=s;QMAP[q.id
 // 담당자 추가 질문: 질문 시트에서 단계(stage) · 카테고리(cat) · 적용 월(months) 지정
 function addQs(list){(list||[]).forEach(function(q){if(QMAP[q.id])return;var s=STAGES.filter(function(x){return x.k===q.stage;})[0];if(!s)return;q.st=s;s.qs.push(q);QMAP[q.id]=q;});}
 /* 시연: 관리자 화면 [시기별 질문 추가]로 등록한 질문 반영 (같은 브라우저) */
-(function(){try{var L=JSON.parse(localStorage.getItem('t_addq247')||'[]'),nz=function(s){return String(s).replace(/\s/g,'');};
+(function(){try{var L=JSON.parse(localStorage.getItem('t_addq247_'+BINFO[0])||'[]'),nz=function(s){return String(s).replace(/\s/g,'');};
  addQs(L.map(function(a,i){var s=STAGES.filter(function(x){return nz(x.nm)===nz(a.stg);})[0];return s?{id:'add'+i+'_'+nz(a.txt).length,q:a.txt.replace(/○월/g,'{M}월'),tip:a.cat?a.cat+' 관련 · 구체적인 과목 · 수치와 함께 작성':'구체적인 과목 · 수치와 함께 작성',stage:s.k,cat:a.cat,months:a.mo.split(',').map(function(m){return parseInt(m,10);})}:null;}).filter(Boolean));}catch(e){}})();
 var TAG_GROUPS=[
  ['학습 단계',['개념 정리','기출 분석','N제 · 심화','실전 모의고사']],
@@ -350,7 +350,7 @@ function monthQs(r){
   return STAGES.map(function(s,i){
     var timed=s.qs.filter(function(q){return q.months&&q.months.indexOf(r.month)>=0&&used.indexOf(q.id)<0;});
     if(timed.length)return timed[0].id;
-    var QX=[];try{QX=JSON.parse(localStorage.getItem('t_qexcl247')||'[]');}catch(e){}var base=s.qs.filter(function(q){return !q.months&&QX.indexOf(q.id)<0;});if(!base.length)base=s.qs.filter(function(q){return !q.months;});var pool=base.filter(function(q){return used.indexOf(q.id)<0;});
+    var QX=[];try{QX=JSON.parse(localStorage.getItem('t_qexcl247_'+BINFO[0])||'[]');}catch(e){}var base=s.qs.filter(function(q){return !q.months&&QX.indexOf(q.id)<0;});if(!base.length)base=s.qs.filter(function(q){return !q.months;});var pool=base.filter(function(q){return used.indexOf(q.id)<0;});
     if(!pool.length)pool=base;return pool[(r.month+i)%pool.length].id;});
 }
 function qOf(r,k){var ids=monthQs(r);return ids.filter(function(id){return QMAP[id].st.k===k;})[0];}
