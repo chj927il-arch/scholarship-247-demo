@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>[테스트판] 247 장학유지 · 학습수기 관리 시스템</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{--o:#F39C12;--od:#D9820A;--ol:#FFF6E8;--ink:#1d1d1f;--mute:#6b6f76;--line:#e3e5e8;--hair:#eef0f2}
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,'Malgun Gothic',sans-serif;color:var(--ink);background:#fafafa;font-size:14px;line-height:1.6;word-break:keep-all}
+.top{background:#fff;border-bottom:1px solid var(--line)}.top .in{max-width:1040px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center}
+.brand{font-weight:800;font-size:16px}.brand span{color:var(--o)}.brand small{font-weight:500;color:var(--mute);font-size:12px;margin-left:10px;padding-left:10px;border-left:1px solid var(--line)}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 24px 60px}
+.lbl{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--o);margin:0 0 4px}
+h1{font-size:26px;margin:0 0 6px}.sub{color:var(--mute);margin:0 0 22px}
+h2{font-size:17px;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.flow{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;align-items:stretch}
+.flow .ar{display:flex;align-items:center;justify-content:center;color:var(--mute);font-weight:800}
+.box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.box b{display:block;font-size:15px;margin-bottom:4px}.box .no{font-size:11px;font-weight:800;color:var(--o);letter-spacing:.12em}
+.box ul{margin:6px 0 0;padding-left:16px;font-size:13px;color:#33353a}.box li{margin:2px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+a.lk{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+a.lk:hover{border-color:var(--o);background:var(--ol)}a.lk b{display:block;font-size:15px}a.lk span{font-size:12px;color:var(--mute);word-break:break-all}
+a.big{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:8px;padding:18px 22px;text-decoration:none;font-weight:800;font-size:16px}
+a.big span{font-weight:500;font-size:13px;color:#ccc}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+th{text-align:left;font-size:12px;color:var(--mute);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:8px 10px}
+td{border-bottom:1px solid var(--hair);padding:8px 10px;vertical-align:top}
+code{background:#f2f2f2;border-radius:4px;padding:1px 6px;font-size:12.5px}
+ol.sc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px 16px 36px;margin:0}ol.sc li{margin:4px 0}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.flow .ar{transform:rotate(90deg);height:24px}}
+
+
+/* ===== THEME v3 · SaaS ===== */
+:root{--o:#4F6BFF;--od:#3B55E6;--ol:rgba(79,107,255,.10);--ink:#0F172A;--mute:#64748B;--line:rgba(15,23,42,.08);--hair:rgba(15,23,42,.06);--grey:rgba(15,23,42,.05);--warm:rgba(255,255,255,.6);--red:#F0435A;--redl:rgba(240,67,90,.10);--green:#10B981;--greenl:rgba(16,185,129,.12);--blue:#4F6BFF;--bluel:rgba(79,107,255,.10);--glass:rgba(255,255,255,.66);--sh:0 1px 2px rgba(15,23,42,.04),0 12px 40px rgba(15,23,42,.08);--grad:linear-gradient(135deg,#4F6BFF 0%,#7B61FF 100%)}
+body{font-size:16.5px;letter-spacing:-.015em;color:var(--ink);background:#F3F5FB;background-image:radial-gradient(1000px 600px at 0% 0%,rgba(79,107,255,.20),transparent 60%),radial-gradient(900px 600px at 100% 10%,rgba(123,97,255,.18),transparent 60%),radial-gradient(900px 700px at 60% 110%,rgba(16,185,129,.10),transparent 60%);background-attachment:fixed;min-height:100vh}
+.top{background:rgba(255,255,255,.6)!important;backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border-bottom:1px solid rgba(255,255,255,.7)!important}
+.top .in{height:72px!important}
+.brand{font-size:20px!important;letter-spacing:-.03em}.brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important}.brand small{font-size:14px!important}
+.wrap{padding-top:30px!important}
+h2{font-size:34px!important;font-weight:800!important;letter-spacing:-.04em!important;margin:4px 0 8px!important}
+.sub{font-size:16px!important;color:var(--mute)!important}
+.card,.kpi,.list,.det,.lc,.out,.box,a.lk,.login,.lg,.item,.ans,.flow,.empty{background:var(--glass)!important;backdrop-filter:saturate(170%) blur(26px);-webkit-backdrop-filter:saturate(170%) blur(26px);border:1px solid rgba(255,255,255,.85)!important;border-radius:24px!important;box-shadow:var(--sh)!important}
+.card{padding:26px 28px!important;margin-bottom:20px!important}.card h3{font-size:19px!important;letter-spacing:-.025em}.card .cs{font-size:14px!important}
+.kpis{gap:16px!important}
+.kpi{padding:22px 24px 16px!important;position:relative;overflow:hidden}
+.kpi span{font-size:14.5px!important;font-weight:600;color:var(--mute)!important}
+.kpi b{font-size:40px!important;font-weight:800;letter-spacing:-.045em;line-height:1.15}
+.kpi.ok b{color:var(--ink)!important}.kpi.warn b{color:var(--red)!important}
+.kpi small{font-size:14.5px!important}
+.spark{display:block;margin-top:8px;width:100%;height:36px}
+.kchg{position:absolute;top:20px;right:20px;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 9px}
+.kchg.u{background:var(--greenl);color:#0E9F6E}.kchg.d{background:var(--redl);color:var(--red)}
+.flow div{padding:16px 20px!important;font-size:13.5px!important}.flow b{font-size:16px!important}
+.flow div.now{background:linear-gradient(135deg,rgba(79,107,255,.14),rgba(123,97,255,.06))!important}
+table{font-size:15.5px!important}th{font-size:13.5px!important;padding:13px 12px!important;border-top:0!important;background:transparent!important}td{padding:14px 12px!important}
+.btn{height:46px!important;border-radius:14px!important;font-size:15px!important;background:rgba(255,255,255,.9)!important;border:1px solid rgba(15,23,42,.08)!important}
+.btn.primary{background:var(--grad)!important;color:#fff!important;border:0!important;box-shadow:0 8px 22px rgba(79,107,255,.32)}
+.btn.green{background:#10B981!important;color:#fff!important;border:0!important}
+.btn.sm{height:36px!important;font-size:13.5px!important;border-radius:11px!important}
+.badge{height:28px!important;padding:0 12px!important;border-radius:999px!important;font-size:13px!important}
+.b-sub{background:var(--ol)!important;color:var(--od)!important;border:0!important}.b-open{background:var(--grad)!important;color:#fff!important}
+.chip{height:38px!important;padding:0 17px!important;border-radius:999px!important;font-size:14.5px!important;background:rgba(255,255,255,.75)!important;border:1px solid rgba(255,255,255,.9)!important}
+.chip.on{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+select{height:42px!important;border-radius:12px!important;font-size:15px!important;background:rgba(255,255,255,.9)!important;border:1px solid rgba(15,23,42,.08)!important}
+.bar{background:rgba(15,23,42,.07)!important;border-radius:999px!important}.bar i{background:var(--grad)!important;border-radius:999px}
+.hb{grid-template-columns:150px 1fr 100px!important;font-size:15px!important;margin-bottom:12px!important}.hb .bar{height:12px!important}
+.li{padding:17px 20px!important}.li b{font-size:16.5px!important}.li span{font-size:13.5px!important}.li.sel{background:var(--ol)!important;box-shadow:inset 4px 0 0 var(--o)!important}
+.det{padding:28px 30px!important}.info{background:rgba(255,255,255,.6);border:0!important;border-radius:18px;padding:8px 18px}.info b{font-size:16px!important}
+.auto div{border-radius:16px!important;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9)!important}.auto div b{font-size:24px!important}
+.note{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.9);border-radius:18px!important;font-size:15px!important}
+.qa p{font-size:16px!important;line-height:1.8}.qa .q{font-size:16px!important}
+.phs{gap:10px!important}.phs img{width:150px;height:104px;object-fit:cover;border-radius:14px;box-shadow:0 4px 14px rgba(15,23,42,.12)}
+.lc{padding:0!important;overflow:hidden}.lc>*:not(.lci){margin-left:22px;margin-right:22px}.lc>div:first-of-type{margin-top:16px}.lc>div:last-child{margin-bottom:20px}
+.lci{width:100%;height:170px;object-fit:cover;display:block}
+.lc .qt{font-size:18px!important;border-left:3px solid var(--o)!important}.lc p{font-size:14.5px!important}
+.tag{border-radius:999px!important;background:var(--ol)!important;border:0!important;color:var(--od)!important;padding:2px 10px!important;font-size:12.5px!important}
+.pill{border-radius:999px!important;padding:2px 10px!important;font-size:12px!important}
+.modal{border-radius:26px!important;background:rgba(255,255,255,.9)!important;backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px)}
+.mask{background:rgba(15,23,42,.35)!important;backdrop-filter:blur(6px)}
+.toast{border-radius:999px!important;background:rgba(15,23,42,.9)!important;height:50px!important;padding:0 26px!important;font-size:15.5px!important}
+.lock{border-radius:18px!important;background:var(--ink)!important}
+.legend{font-size:13.5px!important}
+/* 사이드바 (관리자) */
+body:has(.nav:not([style*="none"])) .wrap{max-width:none!important;margin-left:272px!important;margin-right:0!important;padding:30px 36px 80px!important}
+body:has(.nav) .top .in{max-width:none!important;padding:0 28px!important}
+.nav{position:fixed!important;top:88px;left:16px;bottom:16px;width:240px;z-index:19;background:rgba(255,255,255,.6)!important;backdrop-filter:saturate(170%) blur(26px);-webkit-backdrop-filter:saturate(170%) blur(26px);border:1px solid rgba(255,255,255,.85)!important;border-radius:24px;box-shadow:var(--sh);padding:14px 12px}
+.nav .in{flex-direction:column!important;padding:0!important;gap:4px!important;max-width:none!important;overflow:visible!important}
+.nav .in:before{content:'MENU';font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--mute);padding:6px 14px 8px}
+.nav button{width:100%;text-align:left;height:48px!important;padding:0 16px!important;border-radius:14px!important;background:transparent!important;border:0!important;box-shadow:none!important;font-size:15.5px!important;font-weight:650!important;color:#334155!important;display:flex;align-items:center;justify-content:space-between;backdrop-filter:none!important}
+.nav button:hover{background:rgba(15,23,42,.05)!important}
+.nav button.on{background:var(--grad)!important;color:#fff!important;box-shadow:0 8px 20px rgba(79,107,255,.3)!important}
+.nav button .n{background:#F0435A!important;margin-left:auto!important}
+.nav button.on .n{background:rgba(255,255,255,.28)!important}
+@media(max-width:1100px){.nav{position:sticky!important;top:72px;left:auto;bottom:auto;width:auto;margin:10px 16px;border-radius:20px}.nav .in{flex-direction:row!important;overflow-x:auto!important}.nav .in:before{display:none}.nav button{width:auto}body:has(.nav:not([style*="none"])) .wrap{margin-left:0!important;padding:20px 16px 80px!important}}
+/* 결과보고서: 흑백 문서 */
+.rep{background:#fff!important;backdrop-filter:none!important;border-radius:8px!important;box-shadow:var(--sh)!important;border:1px solid #ddd!important;font-size:14.5px!important;color:#000}
+.rep th{background:#f2f2f2!important;color:#000!important;border-top:1.5px solid #000!important}.rep td{border-bottom:1px solid #bbb!important;padding:9px 8px!important;font-size:13.5px!important}
+.rep .tb div{background:#555!important}
+/* 학생 */
+.wrap>h1{font-size:32px!important;letter-spacing:-.04em}
+.item{min-height:88px!important;padding:0 24px!important}.item .t{font-size:18px!important}.item.now{border:1.5px solid rgba(79,107,255,.55)!important}
+input[type=text],input[type=tel],input[type=password],input[type=number],textarea,.lg input{border-radius:14px!important;border:1px solid rgba(15,23,42,.1)!important;background:rgba(255,255,255,.9)!important;height:54px;font-size:16.5px!important}
+textarea{height:auto!important}
+input:focus,textarea:focus{border-color:var(--o)!important;box-shadow:0 0 0 4px rgba(79,107,255,.15)}
+.part{border-top:0!important;padding-top:32px!important}.part .nm{font-size:24px!important;letter-spacing:-.035em}.part .no{color:var(--o)!important}
+.opts label{border-radius:999px!important;min-height:44px!important;padding:6px 17px!important;font-size:15.5px!important;background:rgba(255,255,255,.8);border:1px solid rgba(15,23,42,.08)!important}
+.opts label.on{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.ans{border-left:0!important;padding:24px!important}.ans .q{font-size:19px!important}.sq b{font-size:17px!important}.sq small{font-size:13.5px!important}
+.pu{border-radius:18px!important;background:rgba(255,255,255,.55)}
+#app>.bar{background:rgba(255,255,255,.88)!important;backdrop-filter:blur(22px);border-radius:0!important;border-top:1px solid rgba(255,255,255,.8)!important}
+#app>.bar .steps i{background:rgba(15,23,42,.12)!important}#app>.bar .steps i.on{background:var(--grad)!important}
+/* 안내 */
+.wrap>h1{background:linear-gradient(135deg,#0F172A,#4F46E5);-webkit-background-clip:text;background-clip:text;color:transparent}
+a.big{border-radius:24px!important;background:var(--grad)!important;box-shadow:0 16px 40px rgba(79,107,255,.35)!important;font-size:20px!important;padding:26px 30px!important}a.big span{color:rgba(255,255,255,.8)!important}
+ol.sc{background:var(--glass)!important;border-radius:24px!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:var(--sh);font-size:16px}
+.lbl{color:var(--o)!important}
+@media print{body{background:#fff!important}.nav{display:none!important}body .wrap{margin-left:0!important}}
+.wrap>h2{font-size:24px!important;border-bottom:0!important;margin:42px 0 14px!important}.wrap>h1{font-size:38px!important}.arch{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;gap:0;align-items:start}
+.arch .arr{align-self:center;text-align:center;font-weight:800;color:var(--mute);font-size:18px}
+.arch .ch{font-size:12px;font-weight:800;color:var(--o);letter-spacing:.06em;margin:0 0 8px}
+.arch .nd{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.arch .nd b{display:block;font-size:14.5px}.arch .nd small{display:block;font-size:12.5px;color:var(--mute);line-height:1.55;margin-top:3px}
+.arch .nd.dash{border-style:dashed;border-color:#b8c0cc;background:rgba(255,255,255,.55)}
+.arch .nd.core{border-color:var(--o);background:var(--ol)}
+.arch .nd i{position:absolute;top:10px;right:10px;font-style:normal;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:#eef0f4;color:#64748B}
+.arch .nd i.ok{background:rgba(16,185,129,.12);color:#059669}
+.tl{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.tc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;border-top:3px solid var(--o)}
+.tc em{display:block;font-style:normal;font-weight:800;font-size:13.5px}.tc b{display:block;font-size:12px;color:var(--o);margin:4px 0 2px}.tc span{font-size:12.5px;color:#33353a;line-height:1.5}
+.tc.hl{background:var(--ol)}
+.rule{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.rb{flex:1;min-width:180px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}.rb b{display:block;font-size:14.5px}.rb small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.55}
+.rb.warn{border-color:#f5a3ae}.rb.dark{background:#0F172A;color:#fff;border-color:#0F172A}.rb.dark small{color:#cbd5e1}
+.ra{align-self:center;font-size:12px;font-weight:700;color:var(--mute);text-align:center;width:80px}.ra:after{content:'→';display:block;font-size:18px}
+@media(max-width:900px){.arch{grid-template-columns:1fr}.arch .arr{transform:rotate(90deg)}.tl{grid-template-columns:1fr 1fr}.ra{width:100%}}.easy{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;align-items:stretch;gap:0}.ez{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}.ez.on{border-color:var(--o);background:var(--ol)}.ez span{font-size:11.5px;font-weight:800;color:var(--o)}.ez>b{display:block;font-size:16px;margin:2px 0 4px}.ez small{font-size:13px;color:#33353a;line-height:1.6}.ezp,.ezq{align-self:center;text-align:center;font-size:22px;font-weight:800;color:var(--mute)}@media(max-width:900px){.easy{grid-template-columns:1fr}}.tbox{background:#FFF8E1;border:1.5px solid #F2C94C;border-radius:16px;padding:18px 22px;margin:0 0 26px}.tbox>b{font-size:17px}.tbox p{margin:6px 0 10px;font-size:14px}.tbox ol{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.9}#treset{border:0;border-radius:999px;background:#F0435A;color:#fff;font:700 14px Pretendard,sans-serif;padding:9px 16px;cursor:pointer}.tlink{margin-left:10px;font-size:14px}</style>
+</head>
+<body>
+<div class="top"><div class="in"><div class="brand">ETOOS<span>247</span><small>테스트판 · 빈 데이터</small></div></div></div>
+<div class="wrap">
+<p class="lbl">247 SOLUTION · 장학유지 조건 운영</p>
+<h1>직영점 장학생 학습수기 수집 · 관리 시스템 (테스트판)</h1>
+<p class="sub">학생은 매월 지점 링크에서 수기를 작성하고, 지점은 검수 · 판정하며, 본사는 전 지점을 한 화면에서 관리하고 콘텐츠와 보고서를 바로 만듭니다.</p>
+
+<div class="tbox"><b>테스트판 · 데이터가 비어 있는 상태에서 시작합니다</b><p>노트북 한 대의 같은 브라우저(크롬)에서 학생 화면과 관리자 화면을 <b>탭 두 개</b>로 열어 진행하세요. 한쪽에서 한 일이 다른 쪽에 바로 반영됩니다. 입력한 내용은 이 브라우저에만 저장되며 실제 학생 정보는 넣지 마세요.</p>
+<ol><li><b>명단 올리기</b> · 관리자 <code>daechi-mgr</code> 로그인 → 자료 올리기 → ① 장학생 명단 [양식 내려받기] → 이름 · 연락처를 채워 CSV로 저장 → [파일 선택] → [명단 반영]</li>
+<li><b>질문 바꾸기</b> · 수기 질문 관리 → [시기별 질문 추가](적용 월 <b>11월</b>) · 필요 없는 질문 [빼기]</li>
+<li><b>동의서 올리기</b> · 자료 올리기 → ③ 학생 선택 → 공개 범위 체크 → 스캔본(PDF · 사진) 등록</li>
+<li><b>학생 작성</b> · 아래 대치점 학생 링크 → 명단의 이름 + 연락처 뒷 4자리 → 11월 수기 작성(추가한 질문 확인 · 빠진 질문 미표시) → 제출</li>
+<li><b>검수</b> · 관리자 수기 검수 → 반려(사유 선택) → 학생 탭 새로고침 시 반려 사유 확인 · 수정 후 재제출 → 승인 · ★</li>
+<li><b>앱 기록</b> · 자료 올리기 → ② [양식 내려받기](명단 학생이 미리 채워짐) → 숫자 입력 후 올리기</li>
+<li><b>판정 · 보고</b> · 장학 유지 판정 확인 → 원장 <code>daechi</code> 로그인 → 원장 확정 → 전체 현황 · 월간 결과보고서 · 홍보 콘텐츠 확인</li></ol>
+<button id="treset">테스트 초기화 (모두 비우기)</button> <a href="../index.html" class="tlink">← 가상 데이터 시연판으로</a></div>
+<h2>운영 흐름</h2>
+<div class="flow">
+ <div class="box"><span class="no">STEP 1 · 학생</span><b>월간 학습수기 작성</b><ul><li>지점별 링크 접속 (MY247 앱 알림 · 문자)</li><li>이름 + 휴대폰 뒷 4자리 로그인</li><li>공통 선택 항목 + 질문 6개 + 사진</li><li>작성 15분 내외 · 자동 임시저장</li></ul></div>
+ <div class="ar">→</div>
+ <div class="box"><span class="no">STEP 2 · 지점</span><b>검수 · 판정 · 통보</b><ul><li>관리 필요 학생 (주간 누락 · 위험 학생)</li><li>1~3일 수기 승인 / 반려</li><li>앱 기록 + 수기로 충족 여부 자동 판정</li><li>원장 확정 → 통보 문자 자동 생성</li></ul></div>
+ <div class="ar">→</div>
+ <div class="box"><span class="no">STEP 3 · 본사</span><b>통합 관리 · 활용</b><ul><li>전체 현황 · 지점 비교</li><li>블로그 · 인스타 · 홈페이지 글 자동 생성</li><li>월간 결과보고서 (인쇄 · PDF)</li><li>우수 수기 모음 (동의 범위 자동 적용)</li></ul></div>
+</div>
+
+<h2>시스템 구조 (어떻게 작동하나요)</h2>
+<div class="easy"><div class="ez"><span>1</span><b>학생 · 담당자가 입력</b><small>학생은 수기를 쓰고,<br>담당자는 엑셀을 올립니다.</small></div><div class="ezp">→</div><div class="ez"><span>2</span><b>회사 구글 시트에 저장</b><small>입력한 내용이 자동으로<br>엑셀 같은 표에 차곡차곡 쌓입니다.</small></div><div class="ezq">→</div><div class="ez on"><span>3</span><b>관리자 화면에서 확인</b><small>쌓인 표를 읽어서 현황 · 판정 · 보고서로<br>보기 좋게 보여줍니다. (이번에 만든 화면)</small></div></div>
+<p class="note" style="margin:8px 0 12px">표를 직접 열어 볼 필요 없이, 관리자 화면에서 보고 누르기만 하면 됩니다. 아래 그림의 실선 칸은 바로 사용 가능, 점선 칸은 실제 운영 전에 연결 방법을 정해야 하는 부분입니다.</p>
+<div class="arch">
+ <div class="col"><div class="ch">① 들어오는 데이터</div>
+  <div class="nd"><b>학생 수기 제출폼</b><small>매월 · 학생 직접 입력<br>선택 항목 · 질문 6개 · 사진</small><i class="ok">바로 사용 가능</i></div>
+  <div class="nd dash"><b>my247 앱 기록</b><small>시간표 · 출결 · 진단 · 목표대학<br>엑셀 업로드 또는 자동 연동</small><i>연결 방법 확인 중</i></div>
+  <div class="nd dash"><b>행정 · 수납 자료</b><small>장학 구분 · 수강료 · 재원 · 합격<br>입학 때 1회 · 월 1회</small><i>연결 방법 확인 중</i></div>
+  <div class="nd dash"><b>활용 동의서</b><small>이름 · 얼굴 · 성적 공개 범위<br>행정 담당 입력</small><i>받는 방법 결정 필요</i></div>
+ </div>
+ <div class="arr">→</div>
+ <div class="col"><div class="ch">② 모으고 계산하는 곳</div>
+  <div class="nd core"><b>회사 구글 시트 (저장)</b><small>회사 구글 계정에 원본 저장<br>학생 번호(수강번호)로 한 학생에 연결<br>사진은 드라이브 폴더</small></div>
+  <div class="nd core"><b>관리자 화면이 자동 계산</b><small>· 월 충족 / 미달 판정<br>· 누적 횟수 · 장학 중단 예정<br>· 관리 필요 학생 신호 7종<br>· 제출률 · 승인률 · 키워드 집계<br>· 동의 범위에 맞춘 이름 가림</small></div>
+  <div class="nd"><b>사람이 결정하는 것</b><small>수기 승인 / 반려 (담당자)<br>판정 확정 (원장)</small></div>
+ </div>
+ <div class="arr">→</div>
+ <div class="col"><div class="ch">③ 화면 · 결과물</div>
+  <div class="nd"><b>지점 운영</b><small>관리 필요 학생 · 수기 검수 · 장학 유지 판정</small></div>
+  <div class="nd"><b>본사 현황</b><small>전체 현황 · 학생 수기 분석 · 장학 효과 분석</small></div>
+  <div class="nd"><b>홍보</b><small>블로그 · 인스타 · 홈페이지 글과 이미지 · 우수 수기 모음</small></div>
+  <div class="nd"><b>보고</b><small>월간 결과보고서 (인쇄 · PDF)</small></div>
+  <div class="nd"><b>학생 · 보호자 안내</b><small>리마인드 · 반려 · 판정 통보 문구는 화면에서 자동 작성<br>발송은 지점에서 문자 · 유선전화로 안내</small><i class="ok">바로 사용 가능</i></div>
+ </div>
+</div>
+
+<h2>한 달 운영 흐름 (누가 · 언제 · 무엇을)</h2>
+<div class="tl">
+ <div class="tc"><em>20일</em><b>본사</b><span>다음 달 질문 확정</span></div>
+ <div class="tc"><em>매주 월요일</em><b>학생별 담당</b><span>앱 입력 · 수기 누락 점검, 안내 발송</span></div>
+ <div class="tc"><em>25일 · 말일 오전</em><b>시스템</b><span>미제출 학생 자동 리마인드</span></div>
+ <div class="tc"><em>말일 23:59</em><b>학생</b><span>수기 제출 마감</span></div>
+ <div class="tc"><em>1~3일</em><b>장학관리 담당</b><span>수기 승인 / 반려, 앱 기록 반영</span></div>
+ <div class="tc hl"><em>5일</em><b>원장</b><span>판정 확정 → 학생 · 보호자 통보</span></div>
+ <div class="tc"><em>7일</em><b>본사</b><span>결과보고서 · 홍보 콘텐츠 제작</span></div>
+</div>
+
+<h2>장학 유지 판정 규칙 (자동 계산)</h2>
+<div class="rule">
+ <div class="rb"><b>이번 달 충족</b><small>앱: 시간표 월 3주 이상 · 출결 누락 2회 이하 · 진단 · 목표대학 입력<br>수기: 마감 내 제출 + 승인 (반려 시 2일 안 재제출)</small></div>
+ <div class="ra">하나라도 못 지키면</div>
+ <div class="rb warn"><b>미달 1회</b><small>관리 필요 학생에 "장학 중단까지 1회 남음"으로 표시</small></div>
+ <div class="ra">한 번 더 미달</div>
+ <div class="rb dark"><b>누적 2회 → 다음 달부터 장학 중단</b><small>원장 확정 후 통보</small></div>
+</div>
+
+<h2>1. 학생 작성 화면 (지점별 링크)</h2>
+<div class="grid">
+ <a class="lk" href="student.html?b=daechi" target="_blank"><b>대치점</b><span>student.html?b=daechi</span></a>
+ <a class="lk" href="student.html?b=bundang" target="_blank"><b>분당점</b><span>student.html?b=bundang</span></a>
+ <a class="lk" href="student.html?b=icheon" target="_blank"><b>이천(기숙)</b><span>student.html?b=icheon</span></a>
+ <a class="lk" href="student.html?b=gwangju" target="_blank"><b>경기광주(기숙)</b><span>student.html?b=gwangju</span></a>
+</div>
+<p class="note">관리자 화면에서 올린 장학생 명단의 학생만 접속됩니다.</p>
+
+<h2>2. 관리자 어드민 (지점 · 본사 계정)</h2>
+<a class="big" href="admin.html" target="_blank">관리자 로그인 열기 <span>admin.html · 비밀번호 247demo</span></a>
+<table style="margin-top:12px">
+<tr><th>계정</th><th>아이디</th><th>보이는 범위</th><th>주요 메뉴</th></tr>
+<tr><td><b>본사 기획팀</b></td><td><code>hq</code></td><td>전 지점 (지점 전환 가능)</td><td>전체 현황, 학생 수기 분석, 장학 효과 분석, 홍보 콘텐츠 만들기, 우수 수기 모음, 월간 결과보고서, 판정, 검수, 동의, 질문 관리</td></tr>
+<tr><td>지점 원장</td><td><code>daechi</code> <code>bundang</code> <code>icheon</code> <code>gwangju</code></td><td>자기 지점만</td><td>장학 유지 판정 확정, 전체 현황, 월간 결과보고서</td></tr>
+<tr><td>지점 장학관리 담당</td><td><code>daechi-mgr</code> 등 (지점코드-mgr)</td><td>자기 지점만</td><td>수기 검수, 장학 유지 판정, 관리 필요 학생, 홍보 콘텐츠, 질문 관리</td></tr>
+<tr><td>학생별 담당자</td><td><code>daechi-t</code> 등 (지점코드-t)</td><td>자기 지점 · 담당 학생</td><td>관리 필요 학생, 수기 검수</td></tr>
+</table>
+
+<h2>3. 보고 시연 순서 (약 5분)</h2>
+<ol class="sc">
+ <li><b>학생</b> · 대치점 링크 접속 → 11월 학습 수기 → 공통 항목(선택형) · 질문 6개 · 사진 구성 확인</li>
+ <li><b>지점 담당</b> · <code>daechi-mgr</code> 로그인 → 수기 검수(자동 점검 지표 · 승인 / 반려) → 장학 유지 판정 · 통보 문자 미리보기</li>
+ <li><b>원장</b> · <code>daechi</code> 로그인 → 판정 확정 (확정 후 잠금)</li>
+ <li><b>본사</b> · <code>hq</code> 로그인 → 전체 현황(지점 비교) → 홍보 콘텐츠 만들기(블로그 · 인스타) → 월간 결과보고서(인쇄 · PDF)</li>
+</ol>
+<p class="note">※ 시연판입니다. 학생 · 담당자 이름과 모든 수치는 가상 데이터이며, 입력 내용은 저장되지 않습니다. 실제 운영 시 구글 Apps Script + 구글시트로 연동하고, 계정은 본사가 계정 시트에서 일괄 관리합니다.</p>
+</div>
+<script>document.getElementById('treset').onclick=function(){if(!confirm('테스트로 입력한 내용을 모두 지울까요?'))return;Object.keys(localStorage).filter(function(k){return /^t_/.test(k);}).forEach(function(k){localStorage.removeItem(k);});try{sessionStorage.clear();}catch(e){}alert('초기화했습니다. 빈 상태에서 다시 시작하세요.');};</script></body>
+</html>
