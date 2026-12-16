@@ -425,12 +425,12 @@ function vJudge(){
   var h='<h2>장학 유지 판정</h2><p class="sub">앱 기록(자동 연동)과 수기 승인 결과로 충족 여부와 누적 횟수가 자동 계산됩니다. 담당자는 확인만 하고, 원장이 확정하면 통보 문자가 생성됩니다.</p>';
   if(conf)h+='<div class="lock">'+U.branch+'점 '+mo+'월 판정은 원장 확정 완료 상태입니다. '+(U.role==='dir'?'수정이 필요하면 [확정 취소] 후 고쳐서 다시 확정하세요. <button class="btn sm" id="uncf" style="margin-left:8px">확정 취소 (원장)</button>':'수정이 필요하면 지점 원장에게 요청하세요 (원장이 직접 취소 · 재확정).')+'</div>';
   h+='<div class="filters"><span class="badge b-ok">충족 '+L.filter(function(s){return judge(s,mo)==='OK';}).length+'</span><span class="badge b-rej">미충족 1회 '+L.filter(function(s){return judge(s,mo)==='FAIL';}).length+'</span><span class="badge b-dark">누적 2회 · 해제 '+L.filter(function(s){return judge(s,mo)==='END';}).length+'</span><span class="badge b-sub">검수 진행 중 '+pend+'</span><span style="margin-left:auto"></span>'
-   +(U.branch==='전체'?'<span class="cs" style="font-size:14px">통보 문자 미리보기 · 원장 확정은 상단 <b>접속 권한</b>에서 지점을 고르면 보입니다</span>':'')+(U.branch!=='전체'&&!conf?'<button class="btn" id="msg">통보 문자 미리보기</button>'+(U.role==='dir'?'<button class="btn primary" id="cf"'+(pend?' disabled title="검수 진행 중인 학생이 있습니다"':'')+'>원장 확정</button>':'<button class="btn primary" id="cf" disabled title="원장 권한">원장 확정 (원장 권한)</button>'):'')+'</div>';
-  h+='<div class="card" style="padding:0;overflow:auto"><table><tr><th>학생</th><th>지점 · 담당</th><th class="c">시간표<br>(3주↑)</th><th class="c">출결 누락<br>(2회↓)</th><th class="c">진단</th><th class="c">목표대학</th><th class="c">앱 판정</th><th class="c">수기</th>'+MONTHS.filter(function(m){return m<mo;}).map(function(m){return '<th class="c">'+m+'월</th>';}).join('')+'<th class="c">'+mo+'월 판정</th><th class="c">누적</th><th>담당자 확인</th></tr>';
+   +(U.branch==='전체'?'<span class="cs" style="font-size:14px">통보 문자 미리보기 · 원장 확정은 상단 <b>접속 권한</b>에서 지점을 고르면 보입니다</span>':'')+(U.branch!=='전체'&&!conf?'<button class="btn" id="msg">통보 문자 미리보기</button>'+(U.role==='dir'?'<button class="btn primary" id="cf"'+(pend?' disabled title="검수 진행 중인 학생이 있습니다"':'')+'>전체 원장 확정</button>':'<button class="btn primary" id="cf" disabled title="원장 권한">원장 확정 (원장 권한)</button>'):'')+'</div>';
+  h+='<div class="card" style="padding:0;overflow:auto"><table><tr><th>학생</th><th>지점 · 담당</th><th class="c">시간표<br>(3주↑)</th><th class="c">출결 누락<br>(2회↓)</th><th class="c">진단</th><th class="c">목표대학</th><th class="c">앱 판정</th><th class="c">수기</th>'+MONTHS.filter(function(m){return m<mo;}).map(function(m){return '<th class="c">'+m+'월</th>';}).join('')+'<th class="c">'+mo+'월 판정</th><th class="c">누적</th><th class="c">원장 확정</th></tr>';
   L.slice().sort(function(a,b){var o={END:0,FAIL:1,PENDING:2,OK:3};return o[judge(a,mo)]-o[judge(b,mo)];}).forEach(function(s){var x=s.m[mo],a=x.app,j=judge(s,mo);
     h+='<tr><td><b class="stu" data-stu="'+s.id+'">'+esc(s.name)+'</b></td><td style="font-size:12px;color:var(--mute)">'+s.branch+' · '+s.teacher+'</td><td class="c '+(a.weeks>=3?'':'x')+'">'+a.weeks+'주</td><td class="c '+(a.miss<=2?'':'x')+'">'+a.miss+'회</td><td class="c">'+(a.diag?'<span class="v">✓</span>':'<span class="x">✕</span>')+'</td><td class="c">'+(a.goal?'<span class="v">✓</span>':'<span class="x">✕</span>')+'</td><td class="c">'+(appOk(a)?'<span class="badge b-ok">충족</span>':'<span class="badge b-rej">미충족</span>')+'</td><td class="c"><span class="badge '+SUBST[x.sub.status][1]+'">'+SUBST[x.sub.status][0]+'</span></td>'
      +MONTHS.filter(function(m){return m<mo;}).map(function(m){return '<td class="c">'+(monthFail(s,m)?'<span class="x">✕</span>':'<span class="v">○</span>')+'</td>';}).join('')
-     +'<td class="c"><span class="badge '+JUD[j][1]+'">'+JUD[j][0]+'</span></td><td class="c"><b>'+(j==='PENDING'?'-':cum(s,mo)+'회')+'</b></td></tr>';});
+     +'<td class="c"><span class="badge '+JUD[j][1]+'">'+JUD[j][0]+'</span></td><td class="c"><b>'+(j==='PENDING'?'-':cum(s,mo)+'회')+'</b></td><td class="c" style="white-space:nowrap">'+(conf?'<span class="badge b-ok">확정</span>':CONF[s.branch+'_'+mo+'_'+s.id]?'<span class="badge b-ok">확정</span>'+(U.role==='dir'?' <button class="btn sm" data-ucf="'+s.id+'">취소</button>':''):j==='PENDING'?'<span class="cs">검수 중</span>':(U.role==='dir'?'<button class="btn sm primary" data-scf="'+s.id+'">확정</button>':'<span class="cs">대기</span>'))+'</td></tr>';});
   h+='</table></div><p class="legend">판정 기준: 운영안 월별 판정 기준 · 같은 달 여러 조건 미충족도 1회 산정 · 누적 2회 시 익월 수강료부터 해제 · 서약서 미제출은 장학 적용 보류(횟수 산정 없음)</p>';
   return h;
 }
@@ -441,8 +441,10 @@ function smsList(){var mo=U.month,L=scope().filter(function(s){var j=judge(s,mo)
       :'[이투스247 '+s.branch+'점] '+s.name+' 학생의 '+mo+'월 장학유지 조건 중 \''+why.join(', ')+'\' 항목이 충족되지 않아 미충족 1회로 산정되었습니다. 누적 2회 시 익월부터 장학이 중단되니 '+(mo%12+1)+'월에는 기한 내 제출을 부탁드립니다.';
     return '<div style="font-size:12px;font-weight:700;margin:10px 0 4px">'+esc(s.name)+' · 학생 · 보호자 <span class="badge '+JUD[j][1]+'">'+JUD[j][0]+'</span></div><div class="sms">'+esc(t)+'</div>';}).join('')||'<p class="cs">통보 대상이 없습니다.</p>';}
 function bindJudge(){
+  $$('[data-scf]').forEach(function(b){b.onclick=function(){var s=STU.filter(function(x){return x.id===b.dataset.scf;})[0];CONF[U.branch+'_'+U.month+'_'+s.id]=true;var left=scope().filter(function(z){return !CONF[U.branch+'_'+U.month+'_'+z.id];}).length;if(!left)CONF[U.branch+'_'+U.month]=true;if(window.TEST)tSet('t_conf247',CONF);toast(s.name+' 학생 '+U.month+'월 판정 확정'+(left?' · 남은 학생 '+left+'명':' · 전원 확정 완료'));render();};});
+  $$('[data-ucf]').forEach(function(b){b.onclick=function(){delete CONF[U.branch+'_'+U.month+'_'+b.dataset.ucf];if(window.TEST)tSet('t_conf247',CONF);toast('확정을 취소했습니다');render();};});
   if($('#msg'))$('#msg').onclick=function(){var m=document.createElement('div');m.className='mask';m.innerHTML='<div class="modal"><h3>'+U.branch+'점 '+U.month+'월 통보 문자 미리보기</h3><p class="cs">운영안 문자 예시 기준 자동 생성 · 원장 확정 후 지점에서 문자 · 유선전화로 안내</p>'+smsList()+'<div class="acts"><button class="btn" data-x>닫기</button></div></div>';document.body.appendChild(m);m.querySelector('[data-x]').onclick=function(){m.remove();};};
-  if($('#uncf'))$('#uncf').onclick=function(){if(!confirm(U.branch+'점 '+U.month+'월 판정 확정을 취소할까요?'))return;delete CONF[U.branch+'_'+U.month];if(window.TEST)tSet('t_conf247',CONF);toast('확정 취소 · 수정 후 다시 확정하세요');render();};
+  if($('#uncf'))$('#uncf').onclick=function(){if(!confirm(U.branch+'점 '+U.month+'월 판정 확정을 취소할까요?'))return;delete CONF[U.branch+'_'+U.month];Object.keys(CONF).forEach(function(k){if(k.indexOf(U.branch+'_'+U.month+'_')===0)delete CONF[k];});if(window.TEST)tSet('t_conf247',CONF);toast('확정 취소 · 수정 후 다시 확정하세요');render();};
   if($('#cf')&&!$('#cf').disabled)$('#cf').onclick=function(){CONF[U.branch+'_'+U.month]=true;if(window.TEST)tSet('t_conf247',CONF);toast(U.branch+'점 '+U.month+'월 판정 확정 · 통보 문구 생성(지점에서 문자 · 전화 안내) · 7일 본사 보고 자동 반영');render();};
 }
 
@@ -493,7 +495,18 @@ function vLib(){
 function bindLib(){var f=U.f;$('#fs').onclick=function(){f.star=!f.star;render();};$('#fc').onclick=function(){f.cons=!f.cons;render();};
   $$('[data-tr]').forEach(function(b){b.onclick=function(){f.trend=b.dataset.tr;render();};});$$('[data-kw]').forEach(function(b){b.onclick=function(){f.kw=b.dataset.kw;render();};});
   $$('[data-sh]').forEach(function(b){b.onclick=function(){var p=b.dataset.sh.split('|');sheet(STU.filter(function(s){return s.id===p[0];})[0],Number(p[1]));};});
-  $$('[data-dl]').forEach(function(b){b.onclick=function(){var s=STU.filter(function(x){return x.id===b.dataset.dl;})[0];toast('이름 '+dispName(s)+' · '+(s.consent.score?'성적 포함':'성적 제외')+' · '+(s.consent.face?'원본 사진':'얼굴 가림 처리')+'로 내려받기 (활용 이력 기록)');};});}
+  $$('[data-dl]').forEach(function(b){b.onclick=function(){var s=STU.filter(function(x){return x.id===b.dataset.dl;})[0],sh=b.parentNode.querySelector('[data-sh]'),m=sh?Number(sh.dataset.sh.split('|')[1]):U.month;libExport(s,m);};});}
+function toData(u){return fetch(u).then(function(r){return r.blob();}).then(function(bl){return new Promise(function(res){var fr=new FileReader();fr.onload=function(){res(fr.result);};fr.readAsDataURL(bl);});}).catch(function(){return '';});}
+function libExport(s,m){var x=s.m[m].sub,nm=dispName(s),c=s.consent,ph=(x.phd&&x.phd.length?x.phd:(window.TEST?[]:[0,1,2].map(function(k){return PHS[(parseInt(String(s.id).slice(1),10)+k)%4];})));
+ toast('내려받는 중…');Promise.all(ph.map(toData)).then(function(imgs){
+  var sc=x.score&&c.score?'<h3>성적</h3><p>'+Object.keys(x.score).map(function(k){return k+' '+x.score[k]+'등급';}).join(' · ')+'</p>':'';
+  var qa=STG.map(function(g){var k=g[0];var q=(x.qt&&x.qt[k])||(x.qi?qtext(k,x.qi[k],m):'');var a=x.ans&&x.ans[k];if(!a)return '';return '<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>';}).join('');
+  var im=imgs.filter(Boolean).map(function(d){return '<img src="'+d+'">';}).join('');
+  var html='<!doctype html><meta charset="utf-8"><title>'+esc(nm)+' '+m+'월 학습 수기</title><style>body{font-family:"Malgun Gothic",sans-serif;max-width:760px;margin:30px auto;line-height:1.75;color:#111;padding:0 20px}h1{font-size:22px;border-bottom:2px solid #111;padding-bottom:8px}h3{font-size:15px;margin:22px 0 4px}.meta{font-size:13px;color:#555}.box{border:1px solid #999;padding:10px 14px;font-size:12.5px;margin:14px 0}img{max-width:48%;margin:4px 1%;vertical-align:top}</style>'
+   +'<h1>'+esc(nm)+' · '+m+'월 학습 수기</h1><p class="meta">이투스247 '+esc(s.branch)+'점 · 키워드 '+esc((x.tags||[]).join(', '))+' · 성적 흐름 '+esc(x.trend||'-')+'</p>'
+   +'<div class="box"><b>활용 동의 범위 (자동 적용)</b> · 이름 '+esc(c.name)+' → "'+esc(nm)+'" · 성적 '+(c.score?'공개':'비공개(제외함)')+' · 얼굴 '+(c.face?'노출 가능':'비동의 – 사진에 얼굴이 있으면 게시 전 모자이크')+'<br>내려받은 날짜 '+new Date().toLocaleDateString('ko-KR')+' · 동의 만료 '+ymd(c.exp)+' 이후 사용 금지</div>'
+   +'<h3>한 줄 요약</h3><p><b>'+esc(x.summary||'')+'</b></p>'+sc+qa+(im?'<h3>학습 기록 사진</h3>'+im:'');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=(nm+'_'+m+'월_학습수기.html').replace(/\s/g,'');document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},500);toast('내려받기 완료 · 이름 '+nm+(c.score?' · 성적 포함':' · 성적 제외'));});}
 
 /* ============ 6. 질문 관리 ============ */
 function vQs(){addqLoad();
@@ -770,7 +783,7 @@ STU.forEach(function(s,i){var drop=R2()<.07?6+Math.floor(R2()*5):null;var mo=(dr
   var d=new Date(2026,1,10+Math.floor(R2()*24));if(i%23===5)d=new Date(2023,11,10+Math.floor(R2()*20));
   s.consent.date=d;s.consent.exp=new Date(d.getFullYear()+3,d.getMonth(),d.getDate());s.consent.withdrawn=false;});
 var TODAY=new Date(2026,11,2);
-function ymd(d){return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');}
+function ymd(d){if(!d||!d.getFullYear)return '-';return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');}
 function man(v){return v>=10000?(Math.round(v/1000)/10)+'억':v.toLocaleString()+'만';}
 
 /* ---- 위험 학생 조기 경보 ---- */
