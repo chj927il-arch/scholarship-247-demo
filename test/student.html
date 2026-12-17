@@ -18,16 +18,17 @@ function tKey(h){return h.no?String(h.no):h.branch+'|'+h.name;}
 function tRounds(){var h=tMe(),SUB={};try{SUB=JSON.parse(localStorage.getItem('t_subs247')||'{}');}catch(e){}var x=h?SUB[tKey(h)]||{}:{};
  if(h){MOCK.me.name=h.name;MOCK.me.pass=h.pass||'-';if(h.teacher)MOCK.me.teacher=h.teacher;}
  var st=x.status==='REJ_FAIL'?'REJECTED':(x.status||'');
- MOCK.rounds=[{id:'M2026-11',title:'11월 학습 수기',month:11,deadline:'2026-11-30 23:59',phase:'OPEN',status:st,reason:(x.reason||[]).join(', '),redoDeadline:(x.redoAt||'2026-12-04 23:59'),requiredStage:'',history:[],data:x.data||null,submittedAt:x.subAt||''}];}
-function tSubmit(p){var D=p.data,h=tMe();if(!h)return '다시 로그인해 주세요.';var k=tKey(h),SUB={};try{SUB=JSON.parse(localStorage.getItem('t_subs247')||'{}');}catch(e){}var old=SUB[k]||{};
- var ans={},qt={};(D.picks||[]).forEach(function(id){var q=QMAP[id];if(!q)return;ans[q.st.k]=(D.ans||{})[id]||'';qt[q.st.k]=String(q.q).replace(/\{M\}/g,'11');});
+ var MS=[11];try{MS=JSON.parse(localStorage.getItem('t_months247')||'[11]');}catch(e){}var JR={};try{JR=JSON.parse(localStorage.getItem('t_judres247')||'{}');}catch(e){}var last=MS[MS.length-1];
+ MOCK.rounds=MS.slice().reverse().map(function(m){var y=m===11?x:(h?SUB[tKey(h)+'@'+m]||{}:{}),s2=y.status==='REJ_FAIL'?'REJECTED':(y.status||''),dl=m===12?31:new Date(2026,m,0).getDate();return {id:'M2026-'+m,title:m+'월 학습 수기',month:m,deadline:'2026-'+('0'+m).slice(-2)+'-'+dl+' 23:59',phase:m===last?'OPEN':'CLOSED',status:s2,reason:(y.reason||[]).join(', '),redoDeadline:(y.redoAt||'2026-12-04 23:59'),requiredStage:'',history:[],data:y.data||null,submittedAt:y.subAt||'',judge:h?JR[tKey(h)+'@'+m]||null:null};});}
+function tSubmit(p){var D=p.data,h=tMe();if(!h)return '다시 로그인해 주세요.';var mm=+String(p.roundId||'M2026-11').split('-')[1]||11,k=tKey(h)+(mm===11?'':'@'+mm),SUB={};try{SUB=JSON.parse(localStorage.getItem('t_subs247')||'{}');}catch(e){}var old=SUB[k]||{};
+ var ans={},qt={};(D.picks||[]).forEach(function(id){var q=QMAP[id];if(!q)return;ans[q.st.k]=(D.ans||{})[id]||'';qt[q.st.k]=String(q.q).replace(/\{M\}/g,String(mm));});
  var sc={};SUBJ.forEach(function(x){var v=D.score&&D.score[x+'등급'];if(v)sc[x]=+v||v;});
  var n=0;Object.keys(D.photo||{}).forEach(function(c){var v=D.photo[c];n+=(Array.isArray(v)?v:[v]).filter(Boolean).length;});
  var now=new Date(),t0=+(sessionStorage.getItem('t_start')||now),hm=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);
  var rec={status:'SUBMITTED',subAt:now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2)+' '+hm,at:(now.getMonth()+1)+'월 '+now.getDate()+'일 '+hm,tags:D.tags||[],rate:D.rate,help:D.help||[],trend:D.trend,summary:D.summary,show:D.show,ans:ans,qt:qt,qi:{},score:sc,photos:n,min:Math.max(1,Math.round((now-t0)/60000)),sim:0,ai:0,star:false,reason:null,resub:old.status==='REJECTED',data:D};
  SUB[k]=rec;try{localStorage.setItem('t_subs247',JSON.stringify(SUB));}catch(e){rec.data=JSON.parse(JSON.stringify(D));rec.data.photo={};rec.photos=n;try{localStorage.setItem('t_subs247',JSON.stringify(SUB));}catch(e2){return '저장 공간이 부족합니다. 사진 수를 줄여 다시 제출해 주세요.';}}
  return '';}
-addEventListener('storage',function(e){if(e.key==='t_subs247'&&tMe()&&typeof loadHome==='function'&&!document.querySelector('#ln')){try{loadHome();}catch(_){}}});
+addEventListener('storage',function(e){if(/^t_(subs|judres|months)247/.test(e.key||'')&&tMe()&&typeof loadHome==='function'&&!document.querySelector('#ln')){try{loadHome();}catch(_){}}});
 
 if(!window.google||!google.script){
   var MOCK={
@@ -329,7 +330,7 @@ function renderHome(){
   var h='<h1>'+esc(S.me.name)+' 학생</h1><p class="sub">매월 말일까지 해당 월 학습 수기를 제출하여 주십시오. 공통 항목은 선택형이며, 월별 목표와 계획 · 실행 · 결과를 짧게 돌아보는 6개 질문에 답합니다.</p>';
   S.rounds.forEach(function(r){
     var b=r.status?STAT[r.status]:(r.phase==='OPEN'?['작성 필요','b-open']:['미제출','b-rej']);
-    h+='<div class="item'+(r.phase==='OPEN'?' now':'')+'" data-go="'+r.id+'"><div><div class="t">'+esc(r.title)+'</div><div class="d">마감 '+esc(fmtDT(r.deadline))+(r.submittedAt?' · 제출 '+esc(fmtDT(r.submittedAt)):'')+'</div></div><span class="badge '+b[1]+'">'+b[0]+'</span></div>';
+    h+='<div class="item'+(r.phase==='OPEN'?' now':'')+'" data-go="'+r.id+'"><div><div class="t">'+esc(r.title)+'</div><div class="d">마감 '+esc(fmtDT(r.deadline))+(r.submittedAt?' · 제출 '+esc(fmtDT(r.submittedAt)):'')+(r.judge?'<div class="d" style="margin-top:4px;color:'+(r.judge.code==='OK'?'#15803d':'#b91c1c')+'"><b>판정: '+esc(r.judge.j)+'</b>'+(r.judge.why&&r.judge.why.length?' · '+esc(r.judge.why.join(', ')):'')+'</div>':'')+'</div></div><span class="badge '+b[1]+'">'+b[0]+'</span></div>';
   });
   h+='<p class="sub" style="margin-top:24px;font-size:12px">'+esc(S.settings.notice)+'</p>';
   $('#app').innerHTML=h;
@@ -361,6 +362,7 @@ function renderRound(){
   var edit=r.phase==='OPEN'&&(!r.status||r.status==='REJECTED');
   var h='<div style="margin-top:18px"><button class="btn sm" id="bk">← 목록</button></div><h1>'+esc(r.title)+'</h1>';
   h+='<div class="info"><div><span>지점</span><b>'+esc(S.me.branch)+'</b></div><div><span>장학 구분</span><b>'+esc(S.me.pass)+'</b></div><div><span>담당자</span><b>'+esc(S.me.teacher)+'</b></div><div><span>제출 마감</span><b>'+esc(fmtDT(r.deadline))+'</b></div></div>';
+  if(r.judge){var J=r.judge,ok=J.code==='OK';h+='<div class="'+(ok?'note':'warn')+'" style="margin:12px 0;padding:14px 16px;border-radius:12px;'+(ok?'background:#f0fdf4;border:1px solid #bbf7d0':'')+'"><b>'+r.month+'월 장학 유지 판정: '+esc(J.j)+'</b><div style="margin-top:6px;font-size:14px;line-height:1.6">'+(ok?'이번 달 장학 유지 조건을 모두 지켰습니다.':'사유: '+esc((J.why||[]).join(', ')||'-'))+'<br>미충족 누적: '+J.cum+'회 (누적 2회가 되면 다음 달 수강료부터 장학 혜택이 중단됩니다)'+(J.stop?'<br><b>'+esc(J.stop)+'</b>':'')+'<br><span style="font-size:12px;opacity:.75">원장 확정 '+esc(J.at)+' · 문의는 담당 선생님께</span></div></div>';}
   if(r.status==='REJECTED')h+='<div class="warn"><b>반려 사유</b> '+esc(r.reason)+' · 재제출 기한 '+esc(fmtDT(r.redoDeadline))+'</div>';
   if(!edit){
     var b=r.status?STAT[r.status]:['미제출','b-rej'],d=r.data||{};
