@@ -318,12 +318,12 @@ function renderLogin(){
   +'<div class="fld"><label class="f">이름</label><input type="text" id="ln" placeholder="이름"></div>'
   +'<div class="fld"><label class="f">휴대폰 번호 뒷 4자리</label><input type="tel" id="lp" maxlength="4" inputmode="numeric" placeholder="예) 5678"></div>'
   +'<button class="btn primary" style="width:100%" id="lb">접속</button></div>';
-  var go=function(){rpc('login',{name:$('#ln').value,last4:$('#lp').value}).then(function(d){TOKEN=d.token;try{localStorage.setItem('t_m247_tk',TOKEN);}catch(e){}loadHome();}).catch(function(e){toast(e.message);});};
+  var go=function(){rpc('login',{name:$('#ln').value,last4:$('#lp').value}).then(function(d){TOKEN=d.token;try{localStorage.setItem('t_m247_tk',TOKEN);}catch(e){}try{sessionStorage.setItem('m247_ss',TOKEN||'demo');}catch(e){}loadHome();}).catch(function(e){toast(e.message);});};
   $('#lb').onclick=go;$('#lp').onkeydown=function(e){if(e.key==='Enter')go();};
 }
 function loadHome(){return rpc('home').then(function(d){S.me=d.me;S.settings=d.settings;addQs(d.settings.extraQs);S.rounds=d.rounds;
   $('#who').innerHTML='<span>'+esc(d.me.name)+'</span><button class="btn sm" id="lo">로그아웃</button>';
-  $('#lo').onclick=function(){try{localStorage.removeItem('t_m247_tk');}catch(e){}TOKEN=null;renderLogin();};
+  $('#lo').onclick=function(){try{localStorage.removeItem('t_m247_tk');sessionStorage.removeItem('m247_ss');sessionStorage.removeItem('t_me');}catch(e){}window.TME=null;S.rid=null;TOKEN=null;renderLogin();};
   S.rid?renderRound():renderHome();});}
 function renderHome(){
   S.rid=null;
@@ -411,7 +411,7 @@ function renderRound(){
       if(max){var a=D[name],i=a.indexOf(v);if(i>=0)a.splice(i,1);else{if(a.length>=max){toast('최대 '+max+'개까지 선택할 수 있습니다.');return;}a.push(v);}}
       else D[name]=D[name]===v?'':v;
       save();if(name==='trend')renderRound();else{$$('label',g).forEach(function(x){x.classList.toggle('on',max?D[name].indexOf(x.dataset.v)>=0:D[name]===x.dataset.v);});check();}};});});
-  $$('[data-sc]').forEach(function(i){i.oninput=function(){D.score[i.dataset.sc]=i.value;save();};});
+  $$('[data-sc]').forEach(function(i){i.setAttribute('inputmode','numeric');i.placeholder=/등급$/.test(i.dataset.sc)?'1~9':'0~100';i.oninput=function(){var v=i.value.replace(/\D/g,'');if(/등급$/.test(i.dataset.sc)){v=v.slice(-1);if(v==='0')v='';}else{v=v.replace(/^0+(?=\d)/,'').slice(0,3);if(+v>100)v='100';}if(i.value!==v)i.value=v;D.score[i.dataset.sc]=v;save();};});
   $$('textarea[data-a]').forEach(function(t){t.oninput=function(){D.ans[t.dataset.a]=t.value;save();check();};});
   $('#sum').oninput=function(e){D.summary=e.target.value;save();check();};
   $('#agree').onchange=function(e){D.agree=e.target.checked;save();check();};
@@ -437,7 +437,7 @@ function check(){
   $('#bs').innerHTML=parts.map(function(p){return '<i class="'+(p?'on':'')+'"></i>';}).join('');
   $('#sb').disabled=window.TEST?false:parts.indexOf(false)>=0;if(window.TEST){var tn=$('#tnote');if(!tn){$('#bc').insertAdjacentHTML('afterend','<small id="tnote" style="display:block;font-size:11px;color:#b45309">테스트판: 덜 써도 · 사진 없이도 제출됩니다</small>');}}
 }
-(function(){TOKEN=null;if(TOKEN)loadHome().catch(renderLogin);else renderLogin();})();
+(function(){TOKEN=null;try{if(sessionStorage.getItem('m247_ss')&&(!window.TEST||sessionStorage.getItem('t_me')))TOKEN=sessionStorage.getItem('m247_ss');}catch(e){}if(TOKEN)loadHome().catch(renderLogin);else renderLogin();})();
 </script>
 <div id="tbar">테스트판 · 빈 데이터</div><script>document.addEventListener('click',function(e){var t=e.target;if(t&&t.matches&&t.matches('input[type=file]'))t.value='';},true);</script><script>document.addEventListener('click',function(e){if(!e.target||e.target.id!=='tredo')return;if(!confirm('이 학생의 11월 제출 기록을 지우고 다시 작성할까요? (테스트판 전용)'))return;var h=tMe(),SUB={};try{SUB=JSON.parse(localStorage.getItem('t_subs247')||'{}');}catch(_){}var k=tKey(h);delete SUB[k];localStorage.setItem('t_subs247',JSON.stringify(SUB));try{Object.keys(localStorage).filter(function(x){return /draft|m247_d/i.test(x);}).forEach(function(x){localStorage.removeItem(x);});}catch(_){}try{sessionStorage.setItem('t_start',Date.now());}catch(_){}loadHome().then(function(){var b=document.querySelector('[data-go="M2026-11"]');if(b)b.click();});});</script><script>(function(){function zone(t){var e=t&&t.nodeType===1?t:t&&t.parentElement;while(e&&e!==document.body){var n=e.querySelectorAll('input[type=file]');if(n.length===1)return e;if(n.length>1)return null;e=e.parentElement;}return null;}
 var last=null;function off(){if(last){last.classList.remove('dz-on');last=null;}}
