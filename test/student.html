@@ -433,7 +433,7 @@ function check(){
   UPS.forEach(function(u){var e=$('[data-req="'+u.k+'"]');if(e)e.textContent=u.req&&!D.img[u.k]?'필수':'';});
   var fin=!!D.img.u1&&!!D.summary.trim()&&!!D.show&&D.agree&&phOk;
   var parts=[common].concat(cardOk).concat([fin]);
-  $('#bc').innerHTML='작성 완료 <em>'+parts.filter(Boolean).length+'</em> / 5';
+  $('#bc').innerHTML='작성 단계 <em>'+parts.filter(Boolean).length+'</em> / 5 완료 <small style="font-weight:500;opacity:.7">(공통 항목 · 카드 1~3 · 마무리)</small>';
   $('#bs').innerHTML=parts.map(function(p){return '<i class="'+(p?'on':'')+'"></i>';}).join('');
   $('#sb').disabled=window.TEST?false:parts.indexOf(false)>=0;if(window.TEST){var tn=$('#tnote');if(!tn){$('#bc').insertAdjacentHTML('afterend','<small id="tnote" style="display:block;font-size:11px;color:#b45309">테스트판: 덜 써도 · 사진 없이도 제출됩니다</small>');}}
 }
