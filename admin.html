@@ -363,7 +363,7 @@ function vDash(){
   h+='<div class="card"><h3>미충족 사유 분포</h3><p class="cs">'+mo+'월 · 사유 중복 집계 · 어느 조건에서 학생이 빠지는지 확인</p>'+hbars(why,n)+'</div></div>';
   // 인사이트
   var tg={},hp={},sl=L.filter(function(s){return s.m[mo].sub.tags;});
-  sl.forEach(function(s){s.m[mo].sub.tags.forEach(function(t){tg[t]=(tg[t]||0)+1;});s.m[mo].sub.help.forEach(function(t){hp[t]=(hp[t]||0)+1;});});
+  sl.forEach(function(s){s.m[mo].sub.tags.forEach(function(t){tg[t]=(tg[t]||0)+1;});(s.m[mo].sub.help||[]).forEach(function(t){hp[t]=(hp[t]||0)+1;});});
   var rt={};RATE.forEach(function(r){var g=sl.filter(function(s){return s.m[mo].sub.rate===r&&s.m[mo].sub.trend!=='응시 없음';});rt[r]=[g.filter(function(s){return s.m[mo].sub.trend==='상승';}).length,g.length];});
   h+='<div class="grid3"><div class="card"><h3>학습 키워드 Top</h3><p class="cs">이번 달 학생들이 집중한 주제 · 콘텐츠 기획 소재</p>'+hbars(tg,sl.length,6)+'</div>';
   h+='<div class="card"><h3>가장 도움된 관리</h3><p class="cs">"장학생 OO%가 꼽은 관리" 홍보 문구 근거</p>'+hbars(hp,sl.length,7)+'</div>';
@@ -560,7 +560,7 @@ function genInsta(o){var s=o.s,x=o.x,m=o.m;
    slides:[['표지',m+'월 장학생 학습 기록','c'],['문제',cut(x.ans.d,70)],['바꾼 것',cut(x.ans.l,70)],['결과',cut(x.ans.g,70)],['한 줄',x.summary,'c']]};}
 function genHome(o){var s=o.s,x=o.x,m=o.m;
   return '[학습 사례] '+x.summary+'\n\n· 학생: '+who(s)+' ('+s.branch+' · '+m+'월)\n· 키워드: '+x.tags.join(', ')+'\n'+(scoreLine(s,x)?'· '+scoreLine(s,x)+'\n':'')+'· 도움된 관리: '+x.help.join(', ')+'\n\nBEFORE  '+cut(x.ans.d,90)+'\nACTION  '+cut(x.ans.l,90)+'\nAFTER   '+cut(x.ans.g,90)+'\n\n"'+cut(x.ans.f,80)+'"';}
-function genTheme(){var mo=U.month,L=scope().filter(function(s){return s.m[mo].sub.tags;}),n=L.length,tg={},hp={};
+function genTheme(){var mo=U.month,L=scope().filter(function(s){return s.m[mo].sub.tags&&s.m[mo].sub.tags.length;}),n=L.length,tg={},hp={};if(!n)return '아직 제출된 수기가 없어 테마 포스팅을 만들 수 없습니다. 학생 수기가 제출 · 승인되면 자동으로 만들어집니다.';
   L.forEach(function(s){s.m[mo].sub.tags.forEach(function(t){tg[t]=(tg[t]||0)+1;});s.m[mo].sub.help.forEach(function(t){hp[t]=(hp[t]||0)+1;});});
   var tk=Object.keys(tg).sort(function(a,b){return tg[b]-tg[a];}),hk=Object.keys(hp).sort(function(a,b){return hp[b]-hp[a];});
   var up=L.filter(function(s){return s.m[mo].sub.trend==='상승';}).length,tested=L.filter(function(s){return s.m[mo].sub.trend!=='응시 없음';}).length;
